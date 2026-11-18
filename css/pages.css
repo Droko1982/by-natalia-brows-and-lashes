@@ -274,6 +274,8 @@ tr:last-child td { border-bottom: none; }
     .footer-cols > div:first-child { grid-column: 1 / -1; }
     .footer-legal { flex-direction: column; align-items: center; text-align: center; }
     .site-footer { padding-bottom: 24px; }
+    .route-table th:nth-child(4), .route-table td:nth-child(4) { display: none; }
+    .route-table th, .route-table td { padding: 12px 14px; }
     .hero-actions .btn { width: 100%; }
     .wa-float { display: none; }
     .sticky-cta {
