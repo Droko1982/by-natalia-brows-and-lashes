@@ -1,0 +1,118 @@
+{
+  "source": "Google",
+  "placeUrl": "https://www.google.com/maps/search/?api=1&query=Moritas%20Estudio%20de%20Belleza&query_place_id=ChIJT-CHQ1f1OI4RYqMkLMhXJBc",
+  "averageRating": "5,0",
+  "totalReviews": 19,
+  "checkedOn": "2026-12-01",
+  "note": "Textos copiados tal cual de Google (sin corregir, resumir ni traducir). 'featured': true = se muestra en la home sin desplegar. Tras editar este archivo, ejecuta: python tools/render_reviews.py",
+  "reviews": [
+    {
+      "name": "Yina Lorena Bermúdez Angarita",
+      "rating": 5,
+      "featured": true,
+      "text": "✨ Me quedaron las cejas increíbles, ¡me encantó el resultado! 😍 Me sentí muy segura, cómoda y feliz durante todo el proceso. La atención fue excelente y el resultado superó mis expectativas. Gracias por resaltar mi belleza y hacerme sentir tan bonita. 💖 ¡Súper recomendado! 🌸"
+    },
+    {
+      "name": "Diana Marcela Restrepo Castañeda",
+      "rating": 5,
+      "featured": true,
+      "text": "La atención de Morita es demasiado especial, te hacen sentir consentida desde que llegas. 🥰 El lugar es súper agradable y el proceso que hace Nathy es maravilloso. Se nota el amor, la dedicación y la calidad con la que trabaja, y sobre todo, lo bonito que es el trato que tiene con uno. ¡Me encanta la experiencia y siempre salgo feliz! 💖"
+    },
+    {
+      "name": "Lina Marcela Sánchez Candil",
+      "rating": 5,
+      "featured": true,
+      "text": "En Moritas estudio, piensan más que en un servicio, lo hacen en nuestro bienestar, en que me sienta cómoda y confiada en sus manos y conmigo misma, realzan mi autoestima y amor propio."
+    },
+    {
+      "name": "Sandra Largo",
+      "rating": 5,
+      "featured": true,
+      "text": "La mejor atención que he recibido; super detallista e impecable. Un 10/10"
+    },
+    {
+      "name": "Carolain Sánchez",
+      "rating": 5,
+      "featured": true,
+      "text": "Excelente atención, me encanta porque cuida muy bien mis pestañas naturales 💜"
+    },
+    {
+      "name": "Luz Nidia Martinez",
+      "rating": 5,
+      "featured": true,
+      "text": "Me gusto mucho la atención y la asesoría personalizada."
+    },
+    {
+      "name": "Gloria Martinez",
+      "rating": 5,
+      "featured": true,
+      "text": "Me encantó el servicio, totalmente profesional."
+    },
+    {
+      "name": "Mauricio Rodríguez",
+      "rating": 5,
+      "featured": true,
+      "text": "Muy Buen servicio. La novia quedó feliz.. Gracias."
+    },
+    {
+      "name": "Alexandra Ospina",
+      "rating": 5,
+      "featured": false,
+      "text": "Súper delicada, paciente y se nota que ama lo que hace ,quedé enamorada😍🌸las pestañas me quedaron perfectas el resultado se ve espectacular ... Totalmente recomendada ....AMO AQUI... 🌈🏵️"
+    },
+    {
+      "name": "Yinneth Escobar",
+      "rating": 5,
+      "featured": false,
+      "text": "Con Morritas estudio me siento feliz , porque siempre cumplen mis expectativas, escuchan mis deseos y se preocupan porque quedé completamente satisfecha , además de su profesionalismo y compromiso"
+    },
+    {
+      "name": "Magnolia Quintero Rendón",
+      "rating": 5,
+      "featured": false,
+      "text": "Excelente atención, lo recomiendo fue un trabajo impeca la señorita que atiende es muy profesional."
+    },
+    {
+      "name": "Natalia Ospina Martinez",
+      "rating": 5,
+      "featured": false,
+      "text": "Me gusta mucho el trabajo que hacen 🤍"
+    },
+    {
+      "name": "Alejandra Largo",
+      "rating": 5,
+      "featured": false,
+      "text": "Me encantó el resultado..💖✨"
+    },
+    {
+      "name": "Valeria Martinez Rojas",
+      "rating": 5,
+      "featured": false,
+      "text": "Hermosas, 100% recomendada"
+    },
+    {
+      "name": "Carolina Herrera Gómez",
+      "rating": 5,
+      "featured": false,
+      "text": "Super encantada 😍"
+    },
+    {
+      "name": "Maria Camila Ospina Martínez",
+      "rating": 5,
+      "featured": false,
+      "text": "Excelente trabajo"
+    },
+    {
+      "name": "Maria Ines Barrero",
+      "rating": 5,
+      "featured": false,
+      "text": "Muy bien"
+    },
+    {
+      "name": "Luz Nidia Martinez Betancurt",
+      "rating": 5,
+      "featured": false,
+      "text": "Excelente atención"
+    }
+  ]
+}
