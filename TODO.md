@@ -1,31 +1,53 @@
-# Pendientes tras la actualización de precios y textos (1 de diciembre de 2026)
+# Pendientes del sitio (actualizado el 6 de diciembre de 2026)
 
-## Confirmado por Nata por WhatsApp (1 de diciembre) y ya aplicado
+## Lo que se hizo el 6 de diciembre para conseguir más citas
 
-- Los 8 precios oficiales, sin combos ni retoque.
-- La frase "Un espacio para priorizarte y sentirte linda con un servicio personalizado."
-- Festivos con cita previa.
-- El banner de consulta gratis se reemplaza por reseñas reales.
-- Sin promo del 10 % en diciembre y sin día de puertas abiertas.
+- **Agendar en un toque.** Cada tarjeta de servicio y cada fila de precios tiene su botón "Agendar", que abre WhatsApp con el servicio y el precio ya escritos. Las tarjetas de precio de las subpáginas también.
+- **Formulario de reserva** en la home (`/#reservar`) y en `/novias-y-eventos/`: nombre, servicio, día y hora preferidos. Abre WhatsApp con el mensaje listo; no guarda datos en ningún servidor.
+- **Botones flotantes.** En móvil, la barra "Agendar Cita Ahora" aparece cuando la clienta pasa los botones de la portada, y el globo de chat ya no se muestra (duplicaba la barra). En escritorio, el globo aparece a los 4 segundos o al bajar, y si la clienta cierra el chat no se vuelve a abrir solo durante 7 días.
+- **Medición GA4** (en `js/moritas.js`, compartido por todas las páginas): `generate_lead` con `method` (whatsapp o formulario), `service`, `placement` (precios, portada, barra_fija, chat…), `page_path` y `utm_*`; además `booking_form_submit`, `directions_click` (`map`: google o waze), `review_click`, `instagram_click` y `phone_click`. GA se carga con la primera interacción o 3,5 s después de cargar la página, para que la página abra más rápido.
+- **Confianza.** Se quitaron frases que no se pueden demostrar ("el mejor centro", "preferido de Armenia", "bioseguridad certificada", "técnicas certificadas", "pocas citas disponibles esta semana", "en línea"). Una sola cifra: "500+ procedimientos realizados". Nuevas preguntas frecuentes: cambiar o cancelar la cita, alergias y piel sensible, embarazo y lactancia.
+- **Reseñas.** El número total ya no se muestra, porque crece cada semana y quedaba desactualizado. Se muestran la calificación, las reseñas copiadas de Google y el enlace "Ver todas en Google", que siempre está al día.
+- **Páginas nuevas:** `/novias-y-eventos/` y tres guías: precios en Armenia, laminado o henna, y cómo prepararte para tu cita. Están en el sitemap, en `llms.txt`, en el blog y en el pie de todas las páginas.
+- **Cómo llegar:** botón de Waze junto al de Google Maps.
+- **Enlace corto para pedir reseñas:** `cejasypestanasarmenia.com/resena` lleva directo a escribir la reseña en Google. Sirve para mandarlo por WhatsApp después de cada cita.
+- **Velocidad:** las formas animadas de la portada ya no se repintan en cada cuadro, el pulso del botón de WhatsApp se quitó, las fotos de servicios en móvil bajan la versión pequeña y los videos de antes y después tienen imagen de portada.
 
-## Resuelto con los datos de la página (Nata puede corregirlo cuando quiera)
+## Datos que faltan de Nata (no se inventaron)
 
-1. **Mantenimiento de extensiones.** No está en la lista oficial, así que no se ofrece en el sitio. El texto dice "cuando notes espacios, escríbenos y te asesoramos".
-2. **Costo en dos meses en `/blog/lash-lifting-vs-extensiones-de-pestanas/`.** Quedó como comparación sin monto total, porque sin precio de mantenimiento no se puede calcular. La fórmula está en un comentario HTML de esa sección (`90.000 + 2×M` a `90.000 + 3×M`). Si algún día hay precio de mantenimiento, se recalcula.
-3. **Lifting de $70.000.** El cuerpo de la página mantiene "incluye tinte", como ya decía; solo se quitó "con tinte" de títulos y etiquetas de precio.
-4. **Henna.** La FAQ de `/diseno-de-cejas-armenia/` dice que dura "en la piel, entre una y dos semanas; en el vello, varias semanas más".
-5. **Efectos.** Las descripciones nuevas de húmedo y wispy y la tabla por forma de ojo están en `/blog/efectos-de-pestanas/` y en `/extensiones-de-pestanas-armenia/`.
+1. **Quién te atiende.** Foto, nombre y formación o cursos, para una sección de equipo. Sin esos datos no se publicó nada.
+2. **Prueba de sensibilidad.** ¿Hace prueba de parche antes de extensiones o lifting? Si sí, se agrega a la pregunta de alergias.
+3. **Abono y cancelación.** ¿Pide abono para apartar la cita? ¿Cuánto y con cuántas horas hay que avisar? Hoy el sitio solo dice "avísanos con la mayor anticipación posible".
+4. **Novias y eventos.** Confirmar que atiende a varias personas para un mismo evento (la página lo dice como "organizamos los horarios según la disponibilidad") y si quiere ofrecer servicio a domicilio (hoy no se ofrece).
+5. **Promo de enero de 2027.** Con las condiciones definidas, se activa en `js/moritas.js` (bloque `PROMO`: `activa: true`, texto y fechas) y sale una franja en todas las páginas.
+6. **Preguntas de salud.** Que lea las respuestas sobre alergias y embarazo y diga si quiere cambiar algo.
+7. **Reseña de "Mauricio Rodríguez".** Sigue entre las 8 destacadas. Si es del desarrollador del sitio, conviene quitarle `featured` en `data/reviews.json`.
 
-## Pendiente
+## Para hacer una vez en Google Analytics 4
 
-- **Imagen de precios de Nata.** Cuando la envíe, revisar que coincida con la web. No va en la página: las imágenes con precios quedan desactualizadas.
-- **Enero de 2027: promo del 10 %.** Nata la quiere para enero. Faltan las condiciones (servicios, fechas) y entonces se agrega a la web.
-- **Google Business Profile.** Nata tiene que cargar ahí los precios nuevos y el horario "domingos y festivos solo con cita previa". Desde el código no se puede.
-- **Reseña de "Mauricio Rodríguez".** Está entre las 8 destacadas, como se pidió. Si es del desarrollador del sitio, conviene no destacarla.
-- **Después del deploy:** enviar las 11 URL del sitemap a IndexNow (clave en la raíz del sitio).
+- Administrar → Eventos: marcar `generate_lead` como **evento clave**.
+- Administrar → Definiciones personalizadas: crear dimensiones de evento `service`, `placement`, `method` y `map`.
+- Usar enlaces con UTM para saber de dónde llegan las clientas:
+  - Biografía de Instagram: `https://cejasypestanasarmenia.com/?utm_source=instagram&utm_medium=bio`
+  - Sitio web del perfil de Google: `https://cejasypestanasarmenia.com/?utm_source=google&utm_medium=perfil`
+  - Estados de WhatsApp: `https://cejasypestanasarmenia.com/?utm_source=whatsapp&utm_medium=estado`
+
+## Google Business Profile (solo Nata puede cambiarlo)
+
+- Cargar los precios nuevos y el horario "domingos y festivos solo con cita previa".
+- Mover el pin al nuevo local (Carrera 15 # 2N-09).
+- Poner como sitio web el enlace con UTM de arriba.
+- Pedir reseñas después de cada cita con el enlace corto o con el QR impreso.
 
 ## Mantenimiento del sitio
 
-- **Reseñas.** Se editan en `data/reviews.json` y después se ejecuta `python tools/render_reviews.py`. El script regenera el bloque y verifica que el HTML coincide letra por letra; `--check` solo verifica. Cuando cambie el número en Google, actualiza `totalReviews` (hoy 19; solo 18 reseñas tienen texto).
-- **Archivos públicos.** GitHub Pages publica todo el repositorio, así que este `TODO.md`, `data/` y `tools/` también quedan accesibles por URL.
-- **Inglés.** Solo existe en la home (toggle ES/EN). Las subpáginas y el blog están solo en español.
+- **Precios.** Aparecen en `index.html` (tarjetas, filas, formulario y JSON-LD), en cada subpágina, en `/blog/precios-cejas-y-pestanas-armenia/`, en la tabla y el formulario de `/novias-y-eventos/` y en `llms.txt`. Si cambian, hay que cambiarlos en todos.
+- **Reseñas.** Para agregar reseñas nuevas, se copian tal cual en `data/reviews.json` y se ejecuta `python tools/render_reviews.py` (con `--check` solo verifica). Si la calificación deja de ser 5,0, se cambia `averageRating`. Mostrar las reseñas automáticamente necesitaría una clave de la API de Google Places con facturación; por ahora no vale la pena.
+- **IndexNow.** Después de cada despliegue con páginas nuevas o cambiadas, enviar las URL (clave en la raíz del sitio).
+- **Archivos públicos.** GitHub Pages publica todo el repositorio, así que este `TODO.md`, `data/`, `js/` y `tools/` también quedan accesibles por URL.
+- **Inglés.** Solo existe en la home (botón ES/EN). Las subpáginas y el blog están solo en español.
+
+## Ya resuelto antes (1 de diciembre)
+
+- Los 8 precios oficiales, sin combos ni retoque; la frase de marca; festivos con cita previa; reseñas reales en lugar del banner de consulta gratis; sin promo en diciembre ni día de puertas abiertas.
+- Mantenimiento de extensiones: no se ofrece con precio; el texto dice "cuando notes espacios, escríbenos y te asesoramos".
