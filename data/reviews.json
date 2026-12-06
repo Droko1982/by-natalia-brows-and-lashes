@@ -2,9 +2,8 @@
   "source": "Google",
   "placeUrl": "https://www.google.com/maps/search/?api=1&query=Moritas%20Estudio%20de%20Belleza&query_place_id=ChIJT-CHQ1f1OI4RYqMkLMhXJBc",
   "averageRating": "5,0",
-  "totalReviews": 19,
   "checkedOn": "2026-12-01",
-  "note": "Textos copiados tal cual de Google (sin corregir, resumir ni traducir). 'featured': true = se muestra en la home sin desplegar. Tras editar este archivo, ejecuta: python tools/render_reviews.py",
+  "note": "Textos copiados tal cual de Google (sin corregir, resumir ni traducir). 'featured': true = se muestra en la home sin desplegar. El total de reseñas no se muestra en la web (cambia seguido); solo la calificación. Tras editar este archivo, ejecuta: python tools/render_reviews.py",
   "reviews": [
     {
       "name": "Yina Lorena Bermúdez Angarita",

@@ -6,7 +6,7 @@ Uso:
 
 El HTML queda estático (visible para Google y sin JavaScript); el JSON es la única fuente de verdad.
 Para agregar una reseña: añádela a "reviews" en data/reviews.json (texto tal cual), actualiza
-"totalReviews"/"averageRating" si cambiaron en Google y vuelve a ejecutar este script.
+"averageRating" si cambió en Google (el total ya no se muestra) y vuelve a ejecutar este script.
 """
 import html
 import json
@@ -55,9 +55,10 @@ def render(data):
     total_texts = len(reviews)
     avg = data["averageRating"]
     avg_en = avg.replace(",", ".")
-    count = data["totalReviews"]
-    score_es = f"{avg} ★ · {count} reseñas en Google"
-    score_en = f"{avg_en} ★ · {count} Google reviews"
+    # El número total de reseñas cambia cada semana y no se puede leer de Google sin API:
+    # solo se muestra la calificación, y el enlace "Ver todas en Google" lleva al conteo actual.
+    score_es = f"{avg} ★ en Google"
+    score_en = f"{avg_en} ★ on Google"
     lines = [
         START,
         f'            <p class="reviews-score" data-es="{score_es}" data-en="{score_en}">{score_es}</p>',
