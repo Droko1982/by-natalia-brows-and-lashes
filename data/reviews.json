@@ -48,16 +48,16 @@
       "text": "Me encantó el servicio, totalmente profesional."
     },
     {
-      "name": "Mauricio Rodríguez",
-      "rating": 5,
-      "featured": true,
-      "text": "Muy Buen servicio. La novia quedó feliz.. Gracias."
-    },
-    {
       "name": "Alexandra Ospina",
       "rating": 5,
-      "featured": false,
+      "featured": true,
       "text": "Súper delicada, paciente y se nota que ama lo que hace ,quedé enamorada😍🌸las pestañas me quedaron perfectas el resultado se ve espectacular ... Totalmente recomendada ....AMO AQUI... 🌈🏵️"
+    },
+    {
+      "name": "Mauricio Rodríguez",
+      "rating": 5,
+      "featured": false,
+      "text": "Muy Buen servicio. La novia quedó feliz.. Gracias."
     },
     {
       "name": "Yinneth Escobar",

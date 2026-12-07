@@ -1889,6 +1889,10 @@
         }
         @media (max-width: 480px) { .booking-row { grid-template-columns: 1fr; } }
         @media (max-width: 768px) { .scroll-top { display: none; } }
+
+        /* Velocidad: el navegador no diagrama las secciones de abajo hasta que la clienta se acerca a ellas */
+        .services, .before-after, .testimonials, .pricing, .booking, .about, .process,
+        .instagram-section, .guides, .faq, .location, .cta, footer { content-visibility: auto; contain-intrinsic-size: auto 900px; }
     </style>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-8YPLM0EDCZ');(function(){var d=0;function l(){if(d)return;d=1;var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-8YPLM0EDCZ';document.head.appendChild(s);}['pointerdown','keydown','scroll','touchstart'].forEach(function(t){addEventListener(t,l,{once:true,passive:true});});addEventListener('load',function(){setTimeout(l,3500);});})();</script><script src="/js/moritas.js" defer></script></head>
 <body>
@@ -2267,22 +2271,22 @@
                 </div>
                 <div class="testimonial-card review-card">
                     <div class="testimonial-stars" role="img" aria-label="5 de 5 estrellas">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-                    <p class="testimonial-text" lang="es">Muy Buen servicio. La novia quedó feliz.. Gracias.</p>
+                    <p class="testimonial-text" lang="es">Súper delicada, paciente y se nota que ama lo que hace ,quedé enamorada😍🌸las pestañas me quedaron perfectas el resultado se ve espectacular ... Totalmente recomendada ....AMO AQUI... 🌈🏵️</p>
                     <div class="testimonial-author">
-                        <div class="testimonial-avatar" aria-hidden="true">MR</div>
+                        <div class="testimonial-avatar" aria-hidden="true">AO</div>
                         <div>
-                            <div class="testimonial-name">Mauricio Rodríguez</div>
+                            <div class="testimonial-name">Alexandra Ospina</div>
                             <div class="testimonial-location" data-es="Rese&ntilde;a de Google" data-en="Rese&ntilde;a original de Google">Rese&ntilde;a de Google</div>
                         </div>
                     </div>
                 </div>
                 <div class="testimonial-card review-card review-extra">
                     <div class="testimonial-stars" role="img" aria-label="5 de 5 estrellas">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-                    <p class="testimonial-text" lang="es">Súper delicada, paciente y se nota que ama lo que hace ,quedé enamorada😍🌸las pestañas me quedaron perfectas el resultado se ve espectacular ... Totalmente recomendada ....AMO AQUI... 🌈🏵️</p>
+                    <p class="testimonial-text" lang="es">Muy Buen servicio. La novia quedó feliz.. Gracias.</p>
                     <div class="testimonial-author">
-                        <div class="testimonial-avatar" aria-hidden="true">AO</div>
+                        <div class="testimonial-avatar" aria-hidden="true">MR</div>
                         <div>
-                            <div class="testimonial-name">Alexandra Ospina</div>
+                            <div class="testimonial-name">Mauricio Rodríguez</div>
                             <div class="testimonial-location" data-es="Rese&ntilde;a de Google" data-en="Rese&ntilde;a original de Google">Rese&ntilde;a de Google</div>
                         </div>
                     </div>
@@ -3134,9 +3138,26 @@
                 if (href === '#') return;
                 e.preventDefault();
                 const target = document.querySelector(href);
-                if (target) target.scrollIntoView({ behavior: 'smooth' });
+                if (!target) return;
+                target.scrollIntoView({ behavior: 'smooth' });
+                // Las secciones de abajo se diagraman al acercarse (content-visibility): si el alto cambió en el camino, se corrige
+                setTimeout(() => {
+                    const want = (parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0)
+                        + (parseFloat(getComputedStyle(target).scrollMarginTop) || 0);
+                    if (Math.abs(target.getBoundingClientRect().top - want) > 4) target.scrollIntoView({ behavior: 'smooth' });
+                }, 900);
             });
         });
+
+        // Al llegar con un ancla desde otra página (p. ej. /#precios), se corrige la posición una vez si quedó corrida
+        if (location.hash.length > 1) {
+            window.addEventListener('load', () => setTimeout(() => {
+                const t = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+                if (!t) return;
+                const want = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+                if (Math.abs(t.getBoundingClientRect().top - want) > 4) t.scrollIntoView();
+            }, 400));
+        }
 
         // ===== WHATSAPP POPUP =====
         let waPopupOpen = false;

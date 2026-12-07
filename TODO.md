@@ -11,7 +11,8 @@
 - **Páginas nuevas:** `/novias-y-eventos/` y tres guías: precios en Armenia, laminado o henna, y cómo prepararte para tu cita. Están en el sitemap, en `llms.txt`, en el blog y en el pie de todas las páginas.
 - **Cómo llegar:** botón de Waze junto al de Google Maps.
 - **Enlace corto para pedir reseñas:** `cejasypestanasarmenia.com/resena` lleva directo a escribir la reseña en Google. Sirve para mandarlo por WhatsApp después de cada cita.
-- **Velocidad:** las formas animadas de la portada ya no se repintan en cada cuadro, el pulso del botón de WhatsApp se quitó, las fotos de servicios en móvil bajan la versión pequeña y los videos de antes y después tienen imagen de portada.
+- **Reseñas destacadas:** la de "Mauricio Rodríguez" salió de las 8 destacadas y en su lugar quedó la de Alexandra Ospina (la de Mauricio sigue en "Ver las 18 reseñas").
+- **Velocidad:** las secciones de abajo de la home se diagraman solo cuando la clienta se acerca (`content-visibility`), las formas animadas de la portada ya no se repintan en cada cuadro, el pulso del botón de WhatsApp se quitó, las fotos de servicios en móvil bajan la versión pequeña y los videos de antes y después tienen imagen de portada.
 
 ## Datos que faltan de Nata (no se inventaron)
 
@@ -21,7 +22,6 @@
 4. **Novias y eventos.** Confirmar que atiende a varias personas para un mismo evento (la página lo dice como "organizamos los horarios según la disponibilidad") y si quiere ofrecer servicio a domicilio (hoy no se ofrece).
 5. **Promo de enero de 2027.** Con las condiciones definidas, se activa en `js/moritas.js` (bloque `PROMO`: `activa: true`, texto y fechas) y sale una franja en todas las páginas.
 6. **Preguntas de salud.** Que lea las respuestas sobre alergias y embarazo y diga si quiere cambiar algo.
-7. **Reseña de "Mauricio Rodríguez".** Sigue entre las 8 destacadas. Si es del desarrollador del sitio, conviene quitarle `featured` en `data/reviews.json`.
 
 ## Para hacer una vez en Google Analytics 4
 
