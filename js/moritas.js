@@ -6,16 +6,17 @@
 
     var WA_NUMBER = '573028386938';
 
-    /* ===== PROMOCIÓN (apagada) =====
-       Nata planea un descuento para enero de 2027; faltan las condiciones.
-       Para activarla: activa = true, escribe el texto real con sus condiciones y revisa las fechas. */
+    /* ===== PROMOCIÓN =====
+       Activa: la franja sale sola en todas las páginas del 1 al 31 de enero de 2027 (fecha del dispositivo).
+       Condiciones completas en /terminos/#promociones; si cambian, cambiar las dos partes. */
     var PROMO = {
-        activa: false,
+        activa: true,
         desde: '2027-01-01',
         hasta: '2027-01-31',
-        texto: '',
+        texto: '🫐 Enero en Moritas: 10 % de descuento en todos los servicios de cejas y pestañas, para citas del 1 al 31 de enero.',
         boton: 'Quiero la promo',
-        mensaje: 'Hola Moritas 🫐 vi la promoción en la página web y quiero agendar'
+        mensaje: 'Hola Moritas 🫐 vi la promoción de enero (10 % de descuento) en la página web y quiero agendar.',
+        condiciones: '/terminos/#promociones'
     };
 
     var PAGE_SERVICE = {
@@ -161,6 +162,13 @@
         a.setAttribute('style', 'color:#fff;text-decoration:underline;white-space:nowrap');
         band.appendChild(span);
         band.appendChild(a);
+        if (PROMO.condiciones) {
+            var c = document.createElement('a');
+            c.href = PROMO.condiciones;
+            c.textContent = 'Ver condiciones';
+            c.setAttribute('style', 'color:#fff;opacity:.85;font-weight:400;font-size:.9em;margin-left:14px;text-decoration:underline;white-space:nowrap');
+            band.appendChild(c);
+        }
         anchor.parentNode.insertBefore(band, anchor.nextSibling);
     })();
 })();

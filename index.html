@@ -297,7 +297,15 @@
                 "name": "¿Puedo cambiar o cancelar mi cita?",
                 "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "Sí. Escríbenos por WhatsApp con la mayor anticipación posible para reprogramar y liberar el espacio para otra clienta. Si llegas tarde, es posible que debamos ajustar o reprogramar el servicio. Las condiciones de cada servicio te las confirmamos al agendar."
+                    "text": "Sí. Para separar tu cita pedimos un abono de $30.000, que se descuenta del valor del servicio; el saldo se paga al terminar la cita. Si nos avisas por WhatsApp con mínimo 6 horas de anticipación, cambiamos tu cita para otro día y el abono pasa a la nueva fecha. Si avisas con menos de 6 horas o no asistes, el abono no se devuelve. Si llegas tarde, es posible que debamos acortar o reprogramar el servicio."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "¿Atienden a domicilio?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Sí, con reserva previa y según la disponibilidad de la agenda y la zona. Escríbenos por WhatsApp con la dirección, el servicio y la fecha; te confirmamos si es posible y el valor del desplazamiento, que depende de la dirección y se suma al del servicio. También se pide el abono de $30.000 para separar la cita."
                 }
             },
             {
@@ -2464,6 +2472,9 @@
                         <li data-es="Lunes a s&aacute;bado, 8:00 a.m. a 6:00 p.m." data-en="Monday to Saturday, 8:00 AM to 6:00 PM">Lunes a s&aacute;bado, 8:00 a.m. a 6:00 p.m.</li>
                         <li data-es="Domingos y festivos, solo con cita previa" data-en="Sundays and public holidays, by appointment only">Domingos y festivos, solo con cita previa</li>
                         <li data-es="Carrera 15 # 2N-09, La Nueva Cecilia, Armenia" data-en="Carrera 15 # 2N-09, La Nueva Cecilia, Armenia">Carrera 15 # 2N-09, La Nueva Cecilia, Armenia</li>
+                        <li data-es="Abono de $30.000 para separar tu cita (se descuenta del total)" data-en="COP 30,000 deposit to hold your appointment (deducted from the total)">Abono de $30.000 para separar tu cita (se descuenta del total)</li>
+                        <li data-es="Cambios de fecha avisando con m&iacute;nimo 6 horas" data-en="Date changes with at least 6 hours&#39; notice">Cambios de fecha avisando con m&iacute;nimo 6 horas</li>
+                        <li data-es="Servicio a domicilio con reserva previa" data-en="Home service, booked in advance">Servicio a domicilio con reserva previa</li>
                     </ul>
                 </div>
                 <form class="booking-form animate-on-scroll" data-booking data-place="formulario" data-intro="Hola Moritas &#x1FAD0; quiero agendar una cita.">
@@ -2794,7 +2805,16 @@
                         <span class="faq-icon">+</span>
                     </button>
                     <div class="faq-answer">
-                        <p data-es="S&iacute;. Escr&iacute;benos por WhatsApp con la mayor anticipaci&oacute;n posible para reprogramar y liberar el espacio para otra clienta. Si llegas tarde, es posible que debamos ajustar o reprogramar el servicio. Las condiciones de cada servicio te las confirmamos al agendar." data-en="Yes. Message us on WhatsApp as early as possible so we can reschedule and free the slot for another client. If you arrive late, we may need to adjust or reschedule the service. We confirm each service&#39;s conditions when you book.">S&iacute;. Escr&iacute;benos por WhatsApp con la mayor anticipaci&oacute;n posible para reprogramar y liberar el espacio para otra clienta. Si llegas tarde, es posible que debamos ajustar o reprogramar el servicio. Las condiciones de cada servicio te las confirmamos al agendar.</p>
+                        <p data-es="S&iacute;. Para separar tu cita pedimos un abono de $30.000, que se descuenta del valor del servicio; el saldo se paga al terminar la cita. Si nos avisas por WhatsApp con m&iacute;nimo 6 horas de anticipaci&oacute;n, cambiamos tu cita para otro d&iacute;a y el abono pasa a la nueva fecha. Si avisas con menos de 6 horas o no asistes, el abono no se devuelve. Si llegas tarde, es posible que debamos acortar o reprogramar el servicio." data-en="Yes. To hold your appointment we ask for a COP 30,000 deposit, which is deducted from the service price; the balance is paid when the appointment ends. If you message us on WhatsApp at least 6 hours in advance, we move your appointment to another day and the deposit carries over. With less than 6 hours&#39; notice, or if you don&#39;t show up, the deposit is not refunded. If you arrive late, we may need to shorten or reschedule the service.">S&iacute;. Para separar tu cita pedimos un abono de $30.000, que se descuenta del valor del servicio; el saldo se paga al terminar la cita. Si nos avisas por WhatsApp con m&iacute;nimo 6 horas de anticipaci&oacute;n, cambiamos tu cita para otro d&iacute;a y el abono pasa a la nueva fecha. Si avisas con menos de 6 horas o no asistes, el abono no se devuelve. Si llegas tarde, es posible que debamos acortar o reprogramar el servicio.</p>
+                    </div>
+                </div>
+                <div class="faq-item animate-on-scroll">
+                    <button class="faq-question" onclick="toggleFaq(this)">
+                        <span data-es="&iquest;Atienden a domicilio?" data-en="Do you offer home service?">&iquest;Atienden a domicilio?</span>
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p data-es="S&iacute;, con reserva previa y seg&uacute;n la disponibilidad de la agenda y la zona. Escr&iacute;benos por WhatsApp con la direcci&oacute;n, el servicio y la fecha; te confirmamos si es posible y el valor del desplazamiento, que depende de la direcci&oacute;n y se suma al del servicio. Tambi&eacute;n se pide el abono de $30.000 para separar la cita." data-en="Yes, booked in advance and subject to availability and area. Message us on WhatsApp with the address, the service and the date; we confirm whether it is possible and the travel fee, which depends on the address and is added to the service price. The COP 30,000 deposit also applies to hold the appointment.">S&iacute;, con reserva previa y seg&uacute;n la disponibilidad de la agenda y la zona. Escr&iacute;benos por WhatsApp con la direcci&oacute;n, el servicio y la fecha; te confirmamos si es posible y el valor del desplazamiento, que depende de la direcci&oacute;n y se suma al del servicio. Tambi&eacute;n se pide el abono de $30.000 para separar la cita.</p>
                     </div>
                 </div>
                 <div class="faq-item animate-on-scroll">
