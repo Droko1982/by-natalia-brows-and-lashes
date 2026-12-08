@@ -17,7 +17,9 @@
 ## Lo que se hizo el 8 de diciembre (decisiones de Nata)
 
 - **Abono y cambios.** Abono de $30.000 para separar la cita, que se descuenta del total; el saldo se paga al terminar. Avisando con mínimo 6 horas se cambia la cita para otro día y el abono pasa a la nueva fecha; con menos de 6 horas o sin aviso, el abono no se devuelve. Está en `/terminos/#citas`, en la pregunta frecuente de la home (también en inglés y en el JSON-LD), en los puntos del formulario de reserva, en `/novias-y-eventos/`, en la guía "Cómo prepararte" y en `llms.txt`.
-- **Domicilio.** Se ofrece solo con reserva previa; el desplazamiento se cobra aparte según la dirección. Nueva pregunta frecuente en la home y en Novias, sección en Novias y campo "¿Dónde?" en su formulario.
+- **Abono por Nequi** al mismo número donde se agenda (302 838 6938). La cita cambiada debe quedar dentro del mismo mes; una fecha posterior solo si se acuerda con Natalia.
+- **Referidas.** La clienta que trae una amiga nueva (que dice su nombre al agendar y asiste) tiene 10 % en sus próximas 3 citas; no acumulable. En `/terminos/#referidas`, pregunta frecuente de la home, `llms.txt` y plantilla 5.
+- **Domicilio.** En Armenia y todo el Quindío, solo con reserva previa; el desplazamiento tiene un cargo extra que se acuerda directamente con Natalia. Nueva pregunta frecuente en la home y en Novias, sección en Novias y campo "¿Dónde?" en su formulario.
 - **Promo de enero de 2027 activada.** 10 % en todos los servicios de la lista para citas del 1 al 31 de enero de 2027; no acumulable y no aplica al desplazamiento. La franja sale sola en todas las páginas esas fechas (`js/moritas.js`, bloque `PROMO`) con enlace a `/terminos/#promociones`. Probada con fechas simuladas: no sale el 31 de diciembre ni el 1 de febrero.
 - **Términos y condiciones** reescritos para proteger al negocio y al desarrollador del sitio: abono, cambios, domicilio, promociones, salud (declaración de la clienta, menores con acudiente), datos (formulario y Google Analytics), responsabilidad (quienes hicieron el sitio no prestan los servicios) y, al final, "Página hecha con amor por FastLab".
 
@@ -28,11 +30,11 @@ Las preguntas abiertas están en `Preguntas para Nata.txt`, en la carpeta del cl
 
 1. **Quién te atiende** (para después). Foto, nombre y formación o cursos, para una sección de equipo.
 2. **Prueba de sensibilidad.** ¿Hace prueba de parche antes de extensiones o lifting?
-3. **Abono.** Por dónde se paga (Nequi, Daviplata o cuenta) y si hay un plazo máximo para usar el abono cuando se cambia la cita.
-4. **Puntualidad.** Cuántos minutos de tolerancia da si la clienta llega tarde.
-5. **Domicilio.** Zonas o municipios, valor del desplazamiento y servicios que hace a domicilio.
-6. **Grupos.** Cuántas personas puede atender para un mismo evento.
-7. **Confirmar** lo que se escribió por ella: condiciones de la promo de enero, menores con acudiente, y las respuestas sobre alergias y embarazo.
+3. **Puntualidad.** Cuántos minutos de tolerancia da si la clienta llega tarde.
+4. **Domicilio.** Qué servicios hace a domicilio.
+5. **Grupos.** Cuántas personas puede atender para un mismo evento.
+6. **Referidas.** Si se suman (2 amigas = 6 citas) y si tienen fecha límite.
+7. **Confirmar** lo que se escribió por ella: pérdida del abono con menos de 6 horas, condiciones de la promo de enero, menores con acudiente, y las respuestas sobre alergias y embarazo.
 
 ## Para hacer una vez en Google Analytics 4
 
