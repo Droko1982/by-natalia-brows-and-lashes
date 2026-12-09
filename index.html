@@ -1776,13 +1776,27 @@
         .reviews-track .testimonial-location { color: var(--text-accent); font-weight: 600; }
         @media (max-width: 640px) { .reviews-track .testimonial-card { flex-basis: 78vw; max-width: 300px; padding: 22px 20px 18px; } }
         .reviews-marquee.is-stopped .reviews-track { animation-play-state: paused; }
+        /* Controles discretos de la fila: un ícono pequeño de pausa en la esquina y un aviso que aparece y se va solo */
+        .reviews-stage { position: relative; }
         .reviews-pause {
-            display: inline-flex; align-items: center; gap: 8px; background: none; border: 1px solid var(--border);
-            border-radius: 999px; padding: 8px 16px; font: inherit; font-size: 0.84rem; font-weight: 600;
-            color: var(--text-accent); cursor: pointer; transition: var(--transition);
+            position: absolute; right: 10px; top: -22px; z-index: 3; width: 30px; height: 30px; padding: 0;
+            display: grid; place-items: center; border-radius: 50%; border: 1px solid var(--border);
+            background: var(--bg-card); color: var(--text-accent); cursor: pointer; opacity: 0.55;
+            user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent;
+            transition: opacity .25s ease, border-color .25s ease;
         }
+        .reviews-pause svg { width: 12px; height: 12px; display: block; pointer-events: none; }
+        .reviews-stage:hover .reviews-pause, .reviews-pause:hover, .reviews-pause:focus-visible, .reviews-pause[aria-pressed="true"] { opacity: 1; }
         .reviews-pause:hover { border-color: var(--accent); }
         .reviews-pause:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+        .reviews-hint {
+            position: absolute; left: 50%; top: -20px; z-index: 3; max-width: calc(100% - 90px); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+            padding: 5px 14px; border-radius: 999px; font-size: 0.76rem; font-weight: 500; line-height: 1.4;
+            text-align: center; color: var(--text-secondary); background: var(--bg-card); border: 1px solid var(--border);
+            box-shadow: 0 4px 14px rgba(80, 30, 70, 0.10); pointer-events: none; user-select: none;
+            opacity: 0; transform: translate(-50%, 4px); transition: opacity .4s ease, transform .4s ease;
+        }
+        .reviews-hint.is-on { opacity: 1; transform: translate(-50%, 0); }
         .reviews-actions {
             display: flex; justify-content: center; align-items: center; flex-wrap: wrap;
             gap: 14px 28px; margin-top: 28px;
@@ -3150,20 +3164,48 @@
             let t;
             box.addEventListener('touchstart', () => { clearTimeout(t); box.classList.add('is-paused'); }, { passive: true });
             box.addEventListener('touchend', () => { t = setTimeout(() => box.classList.remove('is-paused'), 3000); }, { passive: true });
-            const actions = document.querySelector('.reviews-actions');
-            if (actions) {
-                const b = document.createElement('button');
-                b.type = 'button'; b.className = 'reviews-pause'; b.setAttribute('aria-controls', 'reviewsMarquee');
-                const label = () => {
-                    const off = box.classList.contains('is-stopped');
-                    b.setAttribute('aria-pressed', off ? 'true' : 'false');
-                    b.setAttribute('data-es', off ? '&#9654; Mover rese&ntilde;as' : '&#10074;&#10074; Pausar rese&ntilde;as');
-                    b.setAttribute('data-en', off ? '&#9654; Play reviews' : '&#10074;&#10074; Pause reviews');
-                    b.innerHTML = b.getAttribute('data-' + (typeof currentLang !== 'undefined' ? currentLang : 'es'));
-                };
-                b.addEventListener('click', () => { box.classList.toggle('is-stopped'); label(); });
-                label(); actions.prepend(b);
-            }
+            // Envoltura para poner encima de la fila (fuera del desvanecido de los bordes) el ícono de pausa y el aviso
+            const stage = document.createElement('div');
+            stage.className = 'reviews-stage';
+            box.parentNode.insertBefore(stage, box); stage.appendChild(box);
+            const L = () => (typeof currentLang !== 'undefined' ? currentLang : 'es');
+            // Ícono pequeño de pausa / seguir (sin texto); el nombre para lectores de pantalla va en aria-label
+            const b = document.createElement('button');
+            b.type = 'button'; b.className = 'reviews-pause'; b.setAttribute('aria-controls', 'reviewsMarquee');
+            const ICON_PAUSE = '<svg viewBox="0 0 12 12" aria-hidden="true"><rect x="2" y="1.5" width="2.6" height="9" rx="1" fill="currentColor"/><rect x="7.4" y="1.5" width="2.6" height="9" rx="1" fill="currentColor"/></svg>';
+            const ICON_PLAY = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.6v8.8a.6.6 0 0 0 .9.5l7-4.4a.6.6 0 0 0 0-1L3.9 1.1a.6.6 0 0 0-.9.5z" fill="currentColor"/></svg>';
+            const label = () => {
+                const off = box.classList.contains('is-stopped');
+                b.setAttribute('aria-pressed', off ? 'true' : 'false');
+                const txt = L() === 'en' ? (off ? 'Play reviews' : 'Pause reviews') : (off ? 'Mover reseñas' : 'Pausar reseñas');
+                b.setAttribute('aria-label', txt); b.title = txt;
+                b.innerHTML = off ? ICON_PLAY : ICON_PAUSE;
+            };
+            // Aviso discreto: aparece la primera vez que la clienta se acerca a las reseñas y se va solo a los 3,5 s
+            const hint = document.createElement('div');
+            hint.className = 'reviews-hint'; hint.setAttribute('aria-hidden', 'true');
+            stage.appendChild(hint); stage.appendChild(b);
+            let hintTimer = 0;
+            const say = (es, en) => {
+                hint.textContent = L() === 'en' ? en : es;
+                hint.classList.add('is-on'); clearTimeout(hintTimer);
+                hintTimer = setTimeout(() => hint.classList.remove('is-on'), 3500);
+            };
+            let hinted = false;
+            const firstHint = touch => {
+                if (hinted) return; hinted = true;
+                say(touch ? 'Toca una reseña para verla en Google' : 'Haz clic en una reseña para leerla completa en Google',
+                    touch ? 'Tap a review to see it on Google' : 'Click a review to read it in full on Google');
+            };
+            box.addEventListener('mouseenter', () => firstHint(false));
+            box.addEventListener('touchstart', () => firstHint(true), { passive: true });
+            b.addEventListener('click', () => {
+                box.classList.toggle('is-stopped'); label();
+                if (box.classList.contains('is-stopped')) say('Reseñas en pausa', 'Reviews paused');
+                else say('Las reseñas siguen avanzando', 'Reviews are moving again');
+            });
+            b.addEventListener('mouseenter', label);
+            label();
         })();
 
         // ===== DARK MODE =====
