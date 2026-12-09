@@ -87,7 +87,7 @@
         ],
         "priceRange": "$$",
         "currenciesAccepted": "COP",
-        "paymentAccepted": "Cash, Nequi, Daviplata, Bank Transfer",
+        "paymentAccepted": "Cash, Bank Transfer",
         "openingHours": ["Mo-Sa 08:00-18:00"],
         "openingHoursSpecification": [
             {
@@ -273,7 +273,7 @@
                 "name": "Que metodos de pago aceptan en Moritas Estudio de Belleza?",
                 "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "En Moritas Estudio de Belleza en Armenia aceptamos efectivo, Nequi, Daviplata y transferencia bancaria."
+                    "text": "En Moritas Estudio de Belleza en Armenia aceptamos efectivo, transferencia a Bancolombia o Llave (Bre-B)."
                 }
             },
             {
@@ -297,7 +297,7 @@
                 "name": "¿Puedo cambiar o cancelar mi cita?",
                 "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "Sí. Para separar tu cita pedimos un abono de $30.000 por Nequi, que se descuenta del valor del servicio; el saldo se paga al terminar la cita. Si nos avisas por WhatsApp con mínimo 6 horas de anticipación, cambiamos tu cita para otro día del mismo mes (o más adelante, si lo acuerdas con Natalia) y el abono pasa a la nueva fecha. Si avisas con menos de 6 horas o no asistes, el abono no se devuelve. Si llegas tarde, es posible que debamos acortar o reprogramar el servicio."
+                    "text": "Sí. Para separar tu cita pedimos un abono de $30.000 por transferencia a Bancolombia o Llave (Bre-B), que se descuenta del valor del servicio; el saldo se paga al terminar la cita. Si nos avisas por WhatsApp con mínimo 12 horas de anticipación, cambiamos tu cita para otro día del mismo mes (o más adelante, si lo acuerdas con Natalia) y el abono sigue vigente. Si avisas con menos de 12 horas o no asistes, el abono no se devuelve. Te esperamos máximo 10 minutos; si llegas más tarde, es posible que debamos acortar o reprogramar el servicio."
                 }
             },
             {
@@ -305,7 +305,7 @@
                 "name": "¿Atienden a domicilio?",
                 "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "Sí, en Armenia y en todo el Quindío, con reserva previa y según la disponibilidad de la agenda. Escríbenos por WhatsApp con la dirección, el servicio y la fecha. El desplazamiento tiene un cargo extra que se acuerda directamente con Natalia y se suma al valor del servicio. También se pide el abono de $30.000 para separar la cita."
+                    "text": "No. Todos los servicios se hacen en el estudio, en la Carrera 15 # 2N-09, barrio La Nueva Cecilia, Armenia. Agendamos una persona por cita: los servicios de cejas toman de 30 minutos a hora y media, y los de pestañas, de hora y media a tres horas."
                 }
             },
             {
@@ -313,7 +313,7 @@
                 "name": "¿Tienen algún beneficio si recomiendo a una amiga?",
                 "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "Sí. Si una amiga llega recomendada por ti, es su primera vez en Moritas y asiste a su cita, tienes 10 % de descuento en tus próximas 3 citas. Pídele que diga tu nombre al agendar. No se acumula con otras promociones."
+                    "text": "Sí. Si una amiga nueva llega recomendada por ti y asiste a su cita, tienes 10 % de descuento en tus 2 citas siguientes, en cualquier servicio; si son 2 amigas, en tus 3 citas siguientes. Tienes 2 meses para usarlas. Pídeles que digan tu nombre al agendar. No se acumula con otras promociones."
                 }
             },
             {
@@ -321,7 +321,7 @@
                 "name": "¿Qué pasa si tengo alergias o piel sensible?",
                 "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "Cuéntanos antes de agendar si tienes alergias (por ejemplo, a adhesivos, tintes o cosméticos), piel u ojos sensibles, o si usas productos como retinol en la zona. Con esa información te decimos si el servicio es adecuado para ti. Si alguna vez tuviste una reacción a estos productos, consulta primero con tu médico o dermatólogo y cuéntanoslo al escribirnos."
+                    "text": "Cuéntanos antes de agendar si tienes alergias (por ejemplo, a adhesivos, tintes o cosméticos), piel u ojos sensibles, o si usas productos como retinol en la zona. Con esa información te decimos si el servicio es adecuado para ti. Si alguna vez tuviste una reacción a estos productos, consulta primero con tu médico o dermatólogo y cuéntanoslo al escribirnos. Si quieres, pídenos una prueba de alergia antes del servicio."
                 }
             },
             {
@@ -498,7 +498,7 @@
 
         *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
-        html { scroll-behavior: smooth; scroll-padding-top: 96px; }
+        html { scroll-behavior: smooth; scroll-padding-top: 96px; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 
         body {
             font-family: var(--font-body);
@@ -1905,6 +1905,26 @@
         }
         @media (max-width: 480px) { .booking-row { grid-template-columns: 1fr; } }
         @media (max-width: 768px) { .scroll-top { display: none; } }
+        /* Portada centrada en Safari/iPhone: la columna no puede crecer más que la pantalla,
+           las cifras se reparten en 3 columnas iguales y el sello ya no tapa la foto. */
+        @media (max-width: 968px) {
+            .hero-grid { grid-template-columns: minmax(0, 1fr); }
+            .hero-content { min-width: 0; max-width: min(620px, 100%); }
+            .hero-subtitle { max-width: min(560px, 100%); overflow-wrap: break-word; }
+            .hero-seal { left: -84px; bottom: -24px; width: 150px; height: 150px; }
+            .hero-seal img { inset: 26px; width: 98px; height: 98px; }
+            .hero-visual { margin-bottom: 24px; }
+        }
+        @media (max-width: 640px) {
+            .hero-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+            .hero-stats .stat-label { font-size: clamp(0.5rem, 2.5vw, 0.62rem); letter-spacing: 0.3px; overflow-wrap: break-word; }
+            .hero-seal { left: -44px; bottom: -60px; width: 112px; height: 112px; }
+            .hero-seal img { inset: 19px; width: 74px; height: 74px; }
+            .hero-visual { margin-bottom: 60px; }
+            .hero-buttons .btn { max-width: 100%; justify-content: center; }
+        }
+        @media (max-width: 1100px) { .about-seal { left: -16px; } }
+        @media (max-width: 360px) { .hero-buttons .btn { padding: 14px 18px; font-size: 0.82rem; gap: 8px; } }
 
         /* Velocidad: el navegador no diagrama las secciones de abajo hasta que la clienta se acerca a ellas */
         .services, .before-after, .testimonials, .pricing, .booking, .about, .process,
@@ -2481,8 +2501,8 @@
                         <li data-es="Domingos y festivos, solo con cita previa" data-en="Sundays and public holidays, by appointment only">Domingos y festivos, solo con cita previa</li>
                         <li data-es="Carrera 15 # 2N-09, La Nueva Cecilia, Armenia" data-en="Carrera 15 # 2N-09, La Nueva Cecilia, Armenia">Carrera 15 # 2N-09, La Nueva Cecilia, Armenia</li>
                         <li data-es="Abono de $30.000 para separar tu cita (se descuenta del total)" data-en="COP 30,000 deposit to hold your appointment (deducted from the total)">Abono de $30.000 para separar tu cita (se descuenta del total)</li>
-                        <li data-es="Cambios de fecha avisando con m&iacute;nimo 6 horas" data-en="Date changes with at least 6 hours&#39; notice">Cambios de fecha avisando con m&iacute;nimo 6 horas</li>
-                        <li data-es="Servicio a domicilio con reserva previa" data-en="Home service, booked in advance">Servicio a domicilio con reserva previa</li>
+                        <li data-es="Cambios de fecha avisando con m&iacute;nimo 12 horas" data-en="Date changes with at least 12 hours&#39; notice">Cambios de fecha avisando con m&iacute;nimo 12 horas</li>
+                        <li data-es="Citas en el estudio, una persona por cita" data-en="Appointments at the studio, one person per appointment">Citas en el estudio, una persona por cita</li>
                     </ul>
                 </div>
                 <form class="booking-form animate-on-scroll" data-booking data-place="formulario" data-intro="Hola Moritas &#x1FAD0; quiero agendar una cita.">
@@ -2786,7 +2806,7 @@
                         <span class="faq-icon">+</span>
                     </button>
                     <div class="faq-answer">
-                        <p data-es="En Moritas aceptamos efectivo, Nequi, Daviplata y transferencia bancaria." data-en="At Moritas we accept cash, Nequi, Daviplata and bank transfer.">En Moritas aceptamos efectivo, Nequi, Daviplata y transferencia bancaria.</p>
+                        <p data-es="En Moritas aceptamos efectivo, transferencia a Bancolombia o Llave (Bre-B)." data-en="At Moritas we accept cash, Bancolombia bank transfer or Llave (Bre-B).">En Moritas aceptamos efectivo, transferencia a Bancolombia o Llave (Bre-B).</p>
                     </div>
                 </div>
                 <div class="faq-item animate-on-scroll">
@@ -2813,7 +2833,7 @@
                         <span class="faq-icon">+</span>
                     </button>
                     <div class="faq-answer">
-                        <p data-es="S&iacute;. Para separar tu cita pedimos un abono de $30.000 por Nequi, que se descuenta del valor del servicio; el saldo se paga al terminar la cita. Si nos avisas por WhatsApp con m&iacute;nimo 6 horas de anticipaci&oacute;n, cambiamos tu cita para otro d&iacute;a del mismo mes (o m&aacute;s adelante, si lo acuerdas con Natalia) y el abono pasa a la nueva fecha. Si avisas con menos de 6 horas o no asistes, el abono no se devuelve. Si llegas tarde, es posible que debamos acortar o reprogramar el servicio." data-en="Yes. To hold your appointment we ask for a COP 30,000 deposit via Nequi, which is deducted from the service price; the balance is paid when the appointment ends. If you message us on WhatsApp at least 6 hours in advance, we move your appointment to another day in the same month (or later, if agreed with Natalia) and the deposit carries over. With less than 6 hours&#39; notice, or if you don&#39;t show up, the deposit is not refunded. If you arrive late, we may need to shorten or reschedule the service.">S&iacute;. Para separar tu cita pedimos un abono de $30.000 por Nequi, que se descuenta del valor del servicio; el saldo se paga al terminar la cita. Si nos avisas por WhatsApp con m&iacute;nimo 6 horas de anticipaci&oacute;n, cambiamos tu cita para otro d&iacute;a del mismo mes (o m&aacute;s adelante, si lo acuerdas con Natalia) y el abono pasa a la nueva fecha. Si avisas con menos de 6 horas o no asistes, el abono no se devuelve. Si llegas tarde, es posible que debamos acortar o reprogramar el servicio.</p>
+                        <p data-es="S&iacute;. Para separar tu cita pedimos un abono de $30.000 por transferencia a Bancolombia o Llave (Bre-B), que se descuenta del valor del servicio; el saldo se paga al terminar la cita. Si nos avisas por WhatsApp con m&iacute;nimo 12 horas de anticipaci&oacute;n, cambiamos tu cita para otro d&iacute;a del mismo mes (o m&aacute;s adelante, si lo acuerdas con Natalia) y el abono sigue vigente. Si avisas con menos de 12 horas o no asistes, el abono no se devuelve. Te esperamos m&aacute;ximo 10 minutos; si llegas m&aacute;s tarde, es posible que debamos acortar o reprogramar el servicio." data-en="Yes. To hold your appointment we ask for a COP 30,000 deposit by Bancolombia transfer or Llave (Bre-B), which is deducted from the service price; the balance is paid when the appointment ends. If you message us on WhatsApp at least 12 hours in advance, we move your appointment to another day in the same month (or later, if agreed with Natalia) and the deposit stays valid. With less than 12 hours&#39; notice, or if you don&#39;t show up, the deposit is not refunded. We wait up to 10 minutes; if you arrive later, we may need to shorten or reschedule the service.">S&iacute;. Para separar tu cita pedimos un abono de $30.000 por transferencia a Bancolombia o Llave (Bre-B), que se descuenta del valor del servicio; el saldo se paga al terminar la cita. Si nos avisas por WhatsApp con m&iacute;nimo 12 horas de anticipaci&oacute;n, cambiamos tu cita para otro d&iacute;a del mismo mes (o m&aacute;s adelante, si lo acuerdas con Natalia) y el abono sigue vigente. Si avisas con menos de 12 horas o no asistes, el abono no se devuelve. Te esperamos m&aacute;ximo 10 minutos; si llegas m&aacute;s tarde, es posible que debamos acortar o reprogramar el servicio.</p>
                     </div>
                 </div>
                 <div class="faq-item animate-on-scroll">
@@ -2822,7 +2842,7 @@
                         <span class="faq-icon">+</span>
                     </button>
                     <div class="faq-answer">
-                        <p data-es="S&iacute;, en Armenia y en todo el Quind&iacute;o, con reserva previa y seg&uacute;n la disponibilidad de la agenda. Escr&iacute;benos por WhatsApp con la direcci&oacute;n, el servicio y la fecha. El desplazamiento tiene un cargo extra que se acuerda directamente con Natalia y se suma al valor del servicio. Tambi&eacute;n se pide el abono de $30.000 para separar la cita." data-en="Yes, in Armenia and across Quind&iacute;o, booked in advance and subject to availability. Message us on WhatsApp with the address, the service and the date. Travel has an extra charge agreed directly with Natalia, added to the service price. The COP 30,000 deposit also applies to hold the appointment.">S&iacute;, en Armenia y en todo el Quind&iacute;o, con reserva previa y seg&uacute;n la disponibilidad de la agenda. Escr&iacute;benos por WhatsApp con la direcci&oacute;n, el servicio y la fecha. El desplazamiento tiene un cargo extra que se acuerda directamente con Natalia y se suma al valor del servicio. Tambi&eacute;n se pide el abono de $30.000 para separar la cita.</p>
+                        <p data-es="No. Todos los servicios se hacen en el estudio, en la Carrera 15 # 2N-09, barrio La Nueva Cecilia, Armenia. Agendamos una persona por cita: los servicios de cejas toman de 30 minutos a hora y media, y los de pesta&ntilde;as, de hora y media a tres horas." data-en="No. All services are done at the studio, Carrera 15 # 2N-09, La Nueva Cecilia, Armenia. We book one person per appointment: brow services take 30 minutes to an hour and a half, and lash services an hour and a half to three hours.">No. Todos los servicios se hacen en el estudio, en la Carrera 15 # 2N-09, barrio La Nueva Cecilia, Armenia. Agendamos una persona por cita: los servicios de cejas toman de 30 minutos a hora y media, y los de pesta&ntilde;as, de hora y media a tres horas.</p>
                     </div>
                 </div>
                 <div class="faq-item animate-on-scroll">
@@ -2831,7 +2851,7 @@
                         <span class="faq-icon">+</span>
                     </button>
                     <div class="faq-answer">
-                        <p data-es="S&iacute;. Si una amiga llega recomendada por ti, es su primera vez en Moritas y asiste a su cita, tienes 10 % de descuento en tus pr&oacute;ximas 3 citas. P&iacute;dele que diga tu nombre al agendar. No se acumula con otras promociones." data-en="Yes. If a friend comes recommended by you, it is her first time at Moritas and she attends her appointment, you get 10% off your next 3 appointments. Ask her to mention your name when booking. It cannot be combined with other promotions.">S&iacute;. Si una amiga llega recomendada por ti, es su primera vez en Moritas y asiste a su cita, tienes 10 % de descuento en tus pr&oacute;ximas 3 citas. P&iacute;dele que diga tu nombre al agendar. No se acumula con otras promociones.</p>
+                        <p data-es="S&iacute;. Si una amiga nueva llega recomendada por ti y asiste a su cita, tienes 10 % de descuento en tus 2 citas siguientes, en cualquier servicio; si son 2 amigas, en tus 3 citas siguientes. Tienes 2 meses para usarlas. P&iacute;deles que digan tu nombre al agendar. No se acumula con otras promociones." data-en="Yes. If a new friend comes recommended by you and attends her appointment, you get 10% off your next 2 appointments, on any service; with 2 friends, your next 3 appointments. You have 2 months to use them. Ask them to mention your name when booking. It cannot be combined with other promotions.">S&iacute;. Si una amiga nueva llega recomendada por ti y asiste a su cita, tienes 10 % de descuento en tus 2 citas siguientes, en cualquier servicio; si son 2 amigas, en tus 3 citas siguientes. Tienes 2 meses para usarlas. P&iacute;deles que digan tu nombre al agendar. No se acumula con otras promociones.</p>
                     </div>
                 </div>
                 <div class="faq-item animate-on-scroll">
@@ -2840,7 +2860,7 @@
                         <span class="faq-icon">+</span>
                     </button>
                     <div class="faq-answer">
-                        <p data-es="Cu&eacute;ntanos antes de agendar si tienes alergias (por ejemplo, a adhesivos, tintes o cosm&eacute;ticos), piel u ojos sensibles, o si usas productos como retinol en la zona. Con esa informaci&oacute;n te decimos si el servicio es adecuado para ti. Si alguna vez tuviste una reacci&oacute;n a estos productos, consulta primero con tu m&eacute;dico o dermat&oacute;logo y cu&eacute;ntanoslo al escribirnos." data-en="Tell us before booking if you have allergies (for example to adhesives, tints or cosmetics), sensitive skin or eyes, or if you use products such as retinol on the area. With that information we will tell you whether the service is right for you. If you have ever reacted to these products, check with your doctor or dermatologist first and let us know when you message us.">Cu&eacute;ntanos antes de agendar si tienes alergias (por ejemplo, a adhesivos, tintes o cosm&eacute;ticos), piel u ojos sensibles, o si usas productos como retinol en la zona. Con esa informaci&oacute;n te decimos si el servicio es adecuado para ti. Si alguna vez tuviste una reacci&oacute;n a estos productos, consulta primero con tu m&eacute;dico o dermat&oacute;logo y cu&eacute;ntanoslo al escribirnos.</p>
+                        <p data-es="Cu&eacute;ntanos antes de agendar si tienes alergias (por ejemplo, a adhesivos, tintes o cosm&eacute;ticos), piel u ojos sensibles, o si usas productos como retinol en la zona. Con esa informaci&oacute;n te decimos si el servicio es adecuado para ti. Si alguna vez tuviste una reacci&oacute;n a estos productos, consulta primero con tu m&eacute;dico o dermat&oacute;logo y cu&eacute;ntanoslo al escribirnos. Si quieres, p&iacute;denos una prueba de alergia antes del servicio." data-en="Tell us before booking if you have allergies (for example to adhesives, tints or cosmetics), sensitive skin or eyes, or if you use products such as retinol on the area. With that information we will tell you whether the service is right for you. If you have ever reacted to these products, check with your doctor or dermatologist first and let us know when you message us. If you&#39;d like, ask us for an allergy test before the service.">Cu&eacute;ntanos antes de agendar si tienes alergias (por ejemplo, a adhesivos, tintes o cosm&eacute;ticos), piel u ojos sensibles, o si usas productos como retinol en la zona. Con esa informaci&oacute;n te decimos si el servicio es adecuado para ti. Si alguna vez tuviste una reacci&oacute;n a estos productos, consulta primero con tu m&eacute;dico o dermat&oacute;logo y cu&eacute;ntanoslo al escribirnos. Si quieres, p&iacute;denos una prueba de alergia antes del servicio.</p>
                     </div>
                 </div>
                 <div class="faq-item animate-on-scroll">

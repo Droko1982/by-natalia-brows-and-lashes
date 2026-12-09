@@ -6,16 +6,16 @@
 
     var WA_NUMBER = '573028386938';
 
-    /* ===== PROMOCIÓN =====
-       Activa: la franja sale sola en todas las páginas del 1 al 31 de enero de 2027 (fecha del dispositivo).
-       Condiciones completas en /terminos/#promociones; si cambian, cambiar las dos partes. */
+    /* ===== PROMOCIÓN (apagada) =====
+       8 dic 2026: Nata prefiere anunciar las promociones en sus historias y no en la página.
+       Si algún día quiere una aquí: activa = true, texto, fechas, y sus condiciones en /terminos/#promociones. */
     var PROMO = {
-        activa: true,
-        desde: '2027-01-01',
-        hasta: '2027-01-31',
-        texto: '🫐 Enero en Moritas: 10 % de descuento en todos los servicios de cejas y pestañas, para citas del 1 al 31 de enero.',
+        activa: false,
+        desde: '',
+        hasta: '',
+        texto: '',
         boton: 'Quiero la promo',
-        mensaje: 'Hola Moritas 🫐 vi la promoción de enero (10 % de descuento) en la página web y quiero agendar.',
+        mensaje: 'Hola Moritas 🫐 vi la promoción en la página web y quiero agendar.',
         condiciones: '/terminos/#promociones'
     };
 
