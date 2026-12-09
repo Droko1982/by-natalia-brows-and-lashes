@@ -648,7 +648,20 @@
             box-shadow: var(--shadow-hover);
         }
 
+        /* Portada: la foto de pestañas de siempre, sin recortar ni acercar.
+           Solo un destello de luz que pasa por encima cada pocos segundos (siempre, como lo pidió el estudio). */
+        .hero-arch { position: relative; isolation: isolate; }
         .hero-arch img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .hero-arch::after {
+            content: ""; position: absolute; inset: -20%; z-index: 2; pointer-events: none;
+            background: linear-gradient(115deg, transparent 40%, rgba(255, 236, 246, 0.10) 45%, rgba(255, 255, 255, 0.30) 50%, rgba(255, 236, 246, 0.10) 55%, transparent 60%);
+            mix-blend-mode: screen; transform: translateX(-110%);
+            animation: lashShine 7.5s ease-in-out 1.8s infinite;
+        }
+        @keyframes lashShine {
+            0% { transform: translateX(-110%); }
+            30%, 100% { transform: translateX(110%); }
+        }
 
         .hero-seal {
             position: absolute; left: -70px; bottom: 36px; width: 210px; height: 210px;
@@ -1141,8 +1154,6 @@
         }
         @media (min-width: 900px) { .ba-grid { grid-template-columns: repeat(3, 1fr); gap: 20px; } }
         /* Each half centred on the eyes */
-        .ba-video-item img[src$="/ba-2-before.webp"] { object-position: 47% 50%; }
-        .ba-video-item img[src$="/ba-2-after.webp"] { object-position: 38% 50%; }
         .ba-video-item video[poster$="/ba-4-after-poster.webp"] { object-position: 62% 50%; }
 
         .ba-card {
@@ -1738,7 +1749,8 @@
             text-align: center; font-weight: 600; font-size: 1.05rem; color: var(--text-primary);
             margin: -8px 0 28px;
         }
-        /* Una sola fila que avanza sola; se detiene con el cursor, el foco o el dedo. Cada tarjeta abre Google. */
+        /* Una sola fila que avanza siempre hacia la izquierda, como un banner. Con el cursor va más despacio (no se detiene);
+           se detiene solo con el dedo, con el teclado o con el botón de pausa. Cada tarjeta abre Google. */
         .reviews-marquee {
             overflow-x: auto; scrollbar-width: none; padding: 12px 0 18px;
             -webkit-mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
@@ -1748,8 +1760,7 @@
         .reviews-marquee.is-ready { overflow: hidden; }
         .reviews-track { display: flex; gap: 20px; width: max-content; }
         .reviews-marquee.is-ready .reviews-track { animation: reviews-scroll var(--reviews-dur, 150s) linear infinite; }
-        .reviews-marquee.is-ready:hover .reviews-track,
-        .reviews-marquee.is-ready:focus-within .reviews-track,
+        .reviews-marquee.is-ready:has(:focus-visible) .reviews-track,
         .reviews-marquee.is-paused .reviews-track { animation-play-state: paused; }
         @keyframes reviews-scroll { to { transform: translateX(calc(-50% - 10px)); } }
         .reviews-track .testimonial-card {
@@ -1764,7 +1775,14 @@
         .reviews-track .testimonial-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
         .reviews-track .testimonial-location { color: var(--text-accent); font-weight: 600; }
         @media (max-width: 640px) { .reviews-track .testimonial-card { flex-basis: 78vw; max-width: 300px; padding: 22px 20px 18px; } }
-        @media (prefers-reduced-motion: reduce) { .reviews-marquee.is-ready .reviews-track { animation: none; } }
+        .reviews-marquee.is-stopped .reviews-track { animation-play-state: paused; }
+        .reviews-pause {
+            display: inline-flex; align-items: center; gap: 8px; background: none; border: 1px solid var(--border);
+            border-radius: 999px; padding: 8px 16px; font: inherit; font-size: 0.84rem; font-weight: 600;
+            color: var(--text-accent); cursor: pointer; transition: var(--transition);
+        }
+        .reviews-pause:hover { border-color: var(--accent); }
+        .reviews-pause:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
         .reviews-actions {
             display: flex; justify-content: center; align-items: center; flex-wrap: wrap;
             gap: 14px 28px; margin-top: 28px;
@@ -1927,6 +1945,17 @@
             .hero-seal img { inset: 19px; width: 74px; height: 74px; }
             .hero-visual { margin-bottom: 60px; }
             .hero-buttons .btn { max-width: 100%; justify-content: center; }
+        }
+        /* En celular y tablet la foto de la pestaña va arriba, antes del título, para que se vea sin bajar */
+        @media (max-width: 968px) {
+            .hero-grid { gap: 28px; }
+            .hero-visual { order: -1; }
+        }
+        @media (max-width: 640px) {
+            .hero { padding-top: 100px; }
+            .hero-visual { width: min(230px, 62%); margin-bottom: 34px; }
+            .hero-seal { left: -46px; bottom: -34px; width: 96px; height: 96px; }
+            .hero-seal img { inset: 16px; width: 64px; height: 64px; }
         }
         @media (max-width: 1100px) { .about-seal { left: -16px; } }
         @media (max-width: 360px) { .hero-buttons .btn { padding: 14px 18px; font-size: 0.82rem; gap: 8px; } }
@@ -2168,8 +2197,25 @@
                 <p class="section-subtitle" data-es="Transformaciones reales que hablan por s&iacute; mismas. Cada resultado refleja nuestro compromiso con la excelencia." data-en="Real transformations that speak for themselves. Each result reflects our commitment to excellence.">Transformaciones reales que hablan por s&iacute; mismas. Cada resultado refleja nuestro compromiso con la excelencia.</p>
             </div>
             <div class="mobile-scroller ba-grid">
-                <!-- Slider 1: Lash Extensions Close-up -->
+                <!-- 1: video antes | después (diseño de cejas y pestañas pelo a pelo) -->
                 <div class="animate-on-scroll delay-1">
+                    <div class="ba-video-pair">
+                        <div class="ba-video-item">
+                            <video src="images/ba-3-before.mp4#t=0.1" poster="images/ba-3-before-poster.webp" loop muted playsinline preload="none" aria-label="Antes: cejas y pesta&ntilde;as naturales"></video>
+                            <span class="ba-video-label" data-es="Antes" data-en="Before">Antes</span>
+                        </div>
+                        <div class="ba-video-item">
+                            <video src="images/ba-3-after.mp4#t=0.1" poster="images/ba-3-after-poster.webp" loop muted playsinline preload="none" aria-label="Despu&eacute;s: dise&ntilde;o de cejas y extensiones de pesta&ntilde;as pelo a pelo"></video>
+                            <span class="ba-video-label" data-es="Despu&eacute;s" data-en="After">Despu&eacute;s</span>
+                        </div>
+                    </div>
+                    <div class="ba-info" style="text-align:center;padding:16px">
+                        <h4 data-es="Dise&ntilde;o de Cejas y Pesta&ntilde;as Pelo a Pelo" data-en="Brow Design &amp; Hair-by-Hair Lashes">Dise&ntilde;o de Cejas y Pesta&ntilde;as Pelo a Pelo</h4>
+                        <p data-es="Resultado en video" data-en="Video result">Resultado en video</p>
+                    </div>
+                </div>
+                <!-- 2 (centro): foto con barra para comparar, entre los dos videos -->
+                <div class="animate-on-scroll delay-2">
                     <div class="ba-slider-container" data-slider>
                         <img src="images/ba-1-after.webp" srcset="images/ba-1-after-480.webp 480w, images/ba-1-after.webp 900w" sizes="(max-width: 640px) 92vw, 280px" alt="Despues de extensiones de pestanas en Armenia - Moritas" width="900" height="1200" loading="lazy">
                         <div class="ba-slider-after">
@@ -2185,24 +2231,7 @@
                         <p data-es="Arrastra la barra para comparar" data-en="Drag the bar to compare">Arrastra la barra para comparar</p>
                     </div>
                 </div>
-                <!-- 2: same client, before | after photos (eyes open in both) -->
-                <div class="animate-on-scroll delay-2">
-                    <div class="ba-video-pair">
-                        <div class="ba-video-item">
-                            <img src="images/ba-2-before.webp" srcset="images/ba-2-before-480.webp 480w, images/ba-2-before.webp 900w" sizes="(max-width: 640px) 46vw, 190px" alt="Antes: cejas y pesta&ntilde;as naturales, sin dise&ntilde;o ni extensiones" width="900" height="1200" loading="lazy">
-                            <span class="ba-video-label" data-es="Antes" data-en="Before">Antes</span>
-                        </div>
-                        <div class="ba-video-item">
-                            <img src="images/ba-2-after.webp" srcset="images/ba-2-after-480.webp 480w, images/ba-2-after.webp 738w" sizes="(max-width: 640px) 46vw, 190px" alt="Despu&eacute;s: dise&ntilde;o de cejas y extensiones de pesta&ntilde;as pelo a pelo en Moritas, Armenia" width="738" height="1304" loading="lazy">
-                            <span class="ba-video-label" data-es="Despu&eacute;s" data-en="After">Despu&eacute;s</span>
-                        </div>
-                    </div>
-                    <div class="ba-info" style="text-align:center;padding:16px">
-                        <h4 data-es="Dise&ntilde;o de Cejas y Pesta&ntilde;as Pelo a Pelo" data-en="Brow Design &amp; Hair-by-Hair Lashes">Dise&ntilde;o de Cejas y Pesta&ntilde;as Pelo a Pelo</h4>
-                        <p data-es="La misma clienta, antes y despu&eacute;s de su cita" data-en="Same client, before and after her appointment">La misma clienta, antes y despu&eacute;s de su cita</p>
-                    </div>
-                </div>
-                <!-- 3: video before | after -->
+                <!-- 3: video antes | después (efecto pestañina) -->
                 <div class="animate-on-scroll delay-3">
                     <div class="ba-video-pair">
                         <div class="ba-video-item">
@@ -3104,18 +3133,37 @@
         (function() {
             const box = document.getElementById('reviewsMarquee');
             const track = document.getElementById('reviewsGrid');
-            if (!box || !track || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+            if (!box || !track) return;
+            // Se mueve siempre, también si el equipo tiene las animaciones de Windows apagadas (lo pidió el estudio); hay botón de pausa
             Array.from(track.children).forEach(c => {
                 const k = c.cloneNode(true);
                 k.setAttribute('aria-hidden', 'true'); k.tabIndex = -1;
                 track.appendChild(k);
             });
-            const setSpeed = () => track.style.setProperty('--reviews-dur', Math.round(track.scrollWidth / 2 / 38) + 's');
+            const setSpeed = () => track.style.setProperty('--reviews-dur', Math.round(track.scrollWidth / 2 / 40) + 's');
             setSpeed(); window.addEventListener('resize', setSpeed);
             box.classList.add('is-ready');
+            // Con el cursor encima va a un tercio de la velocidad para poder leer, sin saltos
+            const rate = r => { const a = track.getAnimations ? track.getAnimations()[0] : null; if (a) (a.updatePlaybackRate ? a.updatePlaybackRate(r) : (a.playbackRate = r)); };
+            box.addEventListener('mouseenter', () => rate(0.35));
+            box.addEventListener('mouseleave', () => rate(1));
             let t;
             box.addEventListener('touchstart', () => { clearTimeout(t); box.classList.add('is-paused'); }, { passive: true });
             box.addEventListener('touchend', () => { t = setTimeout(() => box.classList.remove('is-paused'), 3000); }, { passive: true });
+            const actions = document.querySelector('.reviews-actions');
+            if (actions) {
+                const b = document.createElement('button');
+                b.type = 'button'; b.className = 'reviews-pause'; b.setAttribute('aria-controls', 'reviewsMarquee');
+                const label = () => {
+                    const off = box.classList.contains('is-stopped');
+                    b.setAttribute('aria-pressed', off ? 'true' : 'false');
+                    b.setAttribute('data-es', off ? '&#9654; Mover rese&ntilde;as' : '&#10074;&#10074; Pausar rese&ntilde;as');
+                    b.setAttribute('data-en', off ? '&#9654; Play reviews' : '&#10074;&#10074; Pause reviews');
+                    b.innerHTML = b.getAttribute('data-' + (typeof currentLang !== 'undefined' ? currentLang : 'es'));
+                };
+                b.addEventListener('click', () => { box.classList.toggle('is-stopped'); label(); });
+                label(); actions.prepend(b);
+            }
         })();
 
         // ===== DARK MODE =====
