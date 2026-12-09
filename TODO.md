@@ -14,27 +14,23 @@
 - **Reseñas destacadas:** la de "Mauricio Rodríguez" salió de las 8 destacadas y en su lugar quedó la de Alexandra Ospina (la de Mauricio sigue en "Ver las 18 reseñas").
 - **Velocidad:** las secciones de abajo de la home se diagraman solo cuando la clienta se acerca (`content-visibility`), las formas animadas de la portada ya no se repintan en cada cuadro, el pulso del botón de WhatsApp se quitó, las fotos de servicios en móvil bajan la versión pequeña y los videos de antes y después tienen imagen de portada.
 
-## Lo que se hizo el 8 de diciembre (decisiones de Nata)
+## Lo que se hizo el 8 de diciembre (respuestas de Nata)
 
-- **Abono y cambios.** Abono de $30.000 para separar la cita, que se descuenta del total; el saldo se paga al terminar. Avisando con mínimo 6 horas se cambia la cita para otro día y el abono pasa a la nueva fecha; con menos de 6 horas o sin aviso, el abono no se devuelve. Está en `/terminos/#citas`, en la pregunta frecuente de la home (también en inglés y en el JSON-LD), en los puntos del formulario de reserva, en `/novias-y-eventos/`, en la guía "Cómo prepararte" y en `llms.txt`.
-- **Abono por Nequi** al mismo número donde se agenda (302 838 6938). La cita cambiada debe quedar dentro del mismo mes; una fecha posterior solo si se acuerda con Natalia.
-- **Referidas.** La clienta que trae una amiga nueva (que dice su nombre al agendar y asiste) tiene 10 % en sus próximas 3 citas; no acumulable. En `/terminos/#referidas`, pregunta frecuente de la home, `llms.txt` y plantilla 5.
-- **Domicilio.** En Armenia y todo el Quindío, solo con reserva previa; el desplazamiento tiene un cargo extra que se acuerda directamente con Natalia. Nueva pregunta frecuente en la home y en Novias, sección en Novias y campo "¿Dónde?" en su formulario.
-- **Promo de enero de 2027 activada.** 10 % en todos los servicios de la lista para citas del 1 al 31 de enero de 2027; no acumulable y no aplica al desplazamiento. La franja sale sola en todas las páginas esas fechas (`js/moritas.js`, bloque `PROMO`) con enlace a `/terminos/#promociones`. Probada con fechas simuladas: no sale el 31 de diciembre ni el 1 de febrero.
-- **Términos y condiciones** reescritos para proteger al negocio y al desarrollador del sitio: abono, cambios, domicilio, promociones, salud (declaración de la clienta, menores con acudiente), datos (formulario y Google Analytics), responsabilidad (quienes hicieron el sitio no prestan los servicios) y, al final, "Página hecha con amor por FastLab".
+- **Abono y cambios.** Abono de $30.000 por transferencia a Bancolombia o Llave (Bre-B); los datos se envían por WhatsApp. Se descuenta del total y el saldo se paga al terminar (efectivo, Bancolombia o Llave; ya no se menciona Nequi ni Daviplata). Avisando con mínimo **12 horas**, la cita se pasa a otro día del mismo mes (o después si se acuerda con Natalia) y el abono sigue vigente; con menos de 12 horas o sin aviso, se pierde. Espera máxima: 10 minutos.
+- **Citas solo presenciales y una persona por cita.** No hay domicilio. Cejas: 30 min a 1 h 30; pestañas: 1 h 30 a 3 h (las extensiones ahora dicen "entre hora y media y tres horas"). Novias ya no pregunta cuántas personas ni dónde.
+- **Prueba de alergia** si la clienta la pide (pregunta de alergias de la home y términos).
+- **Referidas.** 1 amiga nueva que asiste = 10 % en las 2 citas siguientes; 2 amigas o más = 10 % en las 3 siguientes (máximo 3); 2 meses para usarlas; no acumulable. En `/terminos/#referidas`, pregunta frecuente de la home, `llms.txt` y plantilla 5.
+- **Sin promociones en la página.** Nata las anuncia en sus historias. El bloque `PROMO` de `js/moritas.js` quedó apagado y sin texto; los términos dicen que las promociones se anuncian en las historias.
+- **Términos y condiciones** que protegen al negocio y a quien hizo el sitio, con "Página hecha con amor por FastLab" al final.
+- **Portada en iPhone.** Con el texto agrandado de Safari el contenido se corría a la derecha y las cifras (500+, 1:1, 100%) se salían; ahora la columna no puede ser más ancha que la pantalla. El sello ya no tapa la foto en celular ni en tablet. Revisado de 300 a 1440 px en todas las páginas.
+- **Fotos reales de Nata** en cada servicio: laminado con color y con sombreado, extensiones efecto húmedo, anime, natural y pestañina, lifting con laminado, diseño con medición y sin color, y su foto nueva en "Sobre nosotras". La foto de la chica de blusa amarilla ya no aparece como laminado (era de extensiones). Galería de efectos reales en la guía de efectos.
+- **Sección "Nuestro espacio"** después de "Sobre nosotras": espacio limpio, herramientas desinfectadas e insumos de calidad, con el video del estudio (se reproduce sin sonido al llegar a él), Nata trabajando y la fachada. Los videos con gorro de Navidad no se usaron porque se ven viejos después de diciembre; están en la carpeta `dic 2026` del cliente.
 
 ## Datos que faltan de Nata (no se inventaron)
 
-Las preguntas abiertas están en `Preguntas para Nata.txt`, en la carpeta del cliente. La sección de equipo se deja para después.
-
-
 1. **Quién te atiende** (para después). Foto, nombre y formación o cursos, para una sección de equipo.
-2. **Prueba de sensibilidad.** ¿Hace prueba de parche antes de extensiones o lifting?
-3. **Puntualidad.** Cuántos minutos de tolerancia da si la clienta llega tarde.
-4. **Domicilio.** Qué servicios hace a domicilio.
-5. **Grupos.** Cuántas personas puede atender para un mismo evento.
-6. **Referidas.** Si se suman (2 amigas = 6 citas) y si tienen fecha límite.
-7. **Confirmar** lo que se escribió por ella: pérdida del abono con menos de 6 horas, condiciones de la promo de enero, menores con acudiente, y las respuestas sobre alergias y embarazo.
+2. **Preguntas de salud.** Que lea las respuestas sobre alergias y embarazo.
+3. **Medios de pago.** Confirmar si recibe Daviplata (se quitó por ahora).
 
 ## Para hacer una vez en Google Analytics 4
 

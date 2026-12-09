@@ -1910,7 +1910,7 @@
         .studio-item img, .studio-item video { width: 100%; height: 100%; object-fit: cover; display: block; }
         .studio-item figcaption { position: absolute; left: 12px; right: 12px; bottom: 12px; padding: 8px 12px; border-radius: 12px; background: rgba(255, 255, 255, 0.88); color: var(--text-primary); font-size: 0.8rem; font-weight: 600; text-align: center; }
         [data-theme="dark"] .studio-item figcaption { background: rgba(30, 16, 26, 0.85); }
-        @media (max-width: 640px) { .studio-grid.mobile-scroller > .studio-item { flex: 0 0 64%; scroll-snap-align: start; } }
+        @media (max-width: 640px) { .studio-grid.mobile-scroller { justify-content: flex-start; } .studio-grid.mobile-scroller > .studio-item { flex: 0 0 64%; scroll-snap-align: start; } }
         /* Portada centrada en Safari/iPhone: la columna no puede crecer más que la pantalla,
            las cifras se reparten en 3 columnas iguales y el sello ya no tapa la foto. */
         @media (max-width: 968px) {
