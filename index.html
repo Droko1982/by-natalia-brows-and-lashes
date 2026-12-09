@@ -1905,6 +1905,12 @@
         }
         @media (max-width: 480px) { .booking-row { grid-template-columns: 1fr; } }
         @media (max-width: 768px) { .scroll-top { display: none; } }
+        .studio-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 280px)); justify-content: center; gap: 22px; }
+        .studio-item { margin: 0; position: relative; aspect-ratio: 738 / 1304; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--border); background: var(--gradient-hero); box-shadow: var(--shadow); }
+        .studio-item img, .studio-item video { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .studio-item figcaption { position: absolute; left: 12px; right: 12px; bottom: 12px; padding: 8px 12px; border-radius: 12px; background: rgba(255, 255, 255, 0.88); color: var(--text-primary); font-size: 0.8rem; font-weight: 600; text-align: center; }
+        [data-theme="dark"] .studio-item figcaption { background: rgba(30, 16, 26, 0.85); }
+        @media (max-width: 640px) { .studio-grid.mobile-scroller > .studio-item { flex: 0 0 64%; scroll-snap-align: start; } }
         /* Portada centrada en Safari/iPhone: la columna no puede crecer más que la pantalla,
            las cifras se reparten en 3 columnas iguales y el sello ya no tapa la foto. */
         @media (max-width: 968px) {
@@ -2105,7 +2111,7 @@
             </div>
             <div class="services-grid">
                 <div class="service-card animate-on-scroll delay-1">
-                    <img src="images/gallery-1.webp" srcset="images/gallery-1-480.webp 480w, images/gallery-1.webp 738w" sizes="(max-width: 640px) 108px, 220px" alt="Laminado de cejas Armenia Quindio Moritas" class="service-img" width="738" height="1304" loading="lazy">
+                    <img src="images/laminado-color.webp" srcset="images/laminado-color-480.webp 480w, images/laminado-color.webp 738w" sizes="(max-width: 640px) 108px, 220px" alt="Laminado de cejas con color en Moritas, Armenia Quindío" class="service-img" width="738" height="1304" loading="lazy">
                     <h3 data-es="Laminado de Cejas" data-en="Brow Lamination">Laminado de Cejas</h3>
                     <p data-es="Laminado profesional que alisa y redirige el pelo de tus cejas para un look definido, peinado y con volumen natural. Dura hasta 6 semanas." data-en="Professional lamination that smooths and redirects brow hair for a defined, groomed look with natural volume. Lasts up to 6 weeks.">Laminado profesional que alisa y redirige el pelo de tus cejas para un look definido, peinado y con volumen natural. Dura hasta 6 semanas.</p>
                     <div class="service-price" data-es="Desde $45.000" data-en="From $45,000 COP">Desde $45.000</div>
@@ -2119,14 +2125,14 @@
                     <div class="service-actions" data-service="Lifting de pestañas"><a href="https://wa.me/573028386938?text=Hola%20Moritas%20%F0%9F%AB%90%20vi%20la%20p%C3%A1gina%20web%20y%20quiero%20agendar%3A%20Lifting%20de%20pesta%C3%B1as%20%28%2470.000%29." class="btn-book" target="_blank" rel="noopener noreferrer"><span data-es="Agendar" data-en="Book">Agendar</span><span class="sr-only"> lash lifting</span></a><a href="/lash-lifting-armenia/" class="service-link" data-es="Ver lash lifting &rarr;" data-en="Lash lifting details &rarr;">Ver lash lifting &rarr;</a></div>
                 </div>
                 <div class="service-card animate-on-scroll delay-3">
-                    <img src="images/gallery-2.webp" srcset="images/gallery-2-480.webp 480w, images/gallery-2.webp 738w" sizes="(max-width: 640px) 108px, 220px" alt="Extensiones pestanas pelo a pelo Armenia Moritas" class="service-img" width="738" height="1304" loading="lazy">
+                    <img src="images/extensiones-humedo.webp" srcset="images/extensiones-humedo-480.webp 480w, images/extensiones-humedo.webp 738w" sizes="(max-width: 640px) 108px, 220px" alt="Extensiones de pestañas efecto húmedo en Moritas, Armenia" class="service-img" width="738" height="1304" loading="lazy">
                     <h3 data-es="Extensiones de Pesta&ntilde;as" data-en="Lash Extensions">Extensiones de Pesta&ntilde;as</h3>
                     <p data-es="Cl&aacute;sicas con efectos natural, pesta&ntilde;ina o h&uacute;medo, y volumen con efectos foxy, anime, mu&ntilde;eca o wispy. Look personalizado para cada mirada." data-en="Classic with natural, mascara or wet effects, and volume with foxy, anime, doll or wispy effects. A custom look for every gaze.">Cl&aacute;sicas con efectos natural, pesta&ntilde;ina o h&uacute;medo, y volumen con efectos foxy, anime, mu&ntilde;eca o wispy. Look personalizado para cada mirada.</p>
                     <div class="service-price" data-es="Desde $90.000" data-en="From $90,000 COP">Desde $90.000</div>
                     <div class="service-actions" data-service="Extensiones de pestañas"><a href="https://wa.me/573028386938?text=Hola%20Moritas%20%F0%9F%AB%90%20vi%20la%20p%C3%A1gina%20web%20y%20quiero%20agendar%20extensiones%20de%20pesta%C3%B1as." class="btn-book" target="_blank" rel="noopener noreferrer"><span data-es="Agendar" data-en="Book">Agendar</span><span class="sr-only"> extensiones de pesta&ntilde;as</span></a><a href="/extensiones-de-pestanas-armenia/" class="service-link" data-es="Ver extensiones de pesta&ntilde;as &rarr;" data-en="Lash extension details &rarr;">Ver extensiones de pesta&ntilde;as &rarr;</a></div>
                 </div>
                 <div class="service-card animate-on-scroll delay-4">
-                    <img src="images/service-diseno.webp" srcset="images/service-diseno-480.webp 480w, images/service-diseno.webp 738w" sizes="(max-width: 640px) 108px, 220px" alt="Diseno de cejas profesional Armenia Quindio Moritas" class="service-img" width="738" height="1304" loading="lazy">
+                    <img src="images/diseno-medicion.webp" srcset="images/diseno-medicion-480.webp 480w, images/diseno-medicion.webp 738w" sizes="(max-width: 640px) 108px, 220px" alt="Diseño de cejas con medición de visagismo en Moritas, Armenia" class="service-img" width="738" height="1304" loading="lazy">
                     <h3 data-es="Dise&ntilde;o de Cejas" data-en="Brow Design">Dise&ntilde;o de Cejas</h3>
                     <p data-es="Depilaci&oacute;n con cera o hilo hind&uacute;, perfilado y sombreado con henna. Dise&ntilde;o basado en visagismo y morfolog&iacute;a facial para cejas perfectas." data-en="Wax or threading hair removal, shaping and henna shading. Design based on face morphology for perfect brows.">Depilaci&oacute;n con cera o hilo hind&uacute;, perfilado y sombreado con henna. Dise&ntilde;o basado en visagismo y morfolog&iacute;a facial para cejas perfectas.</p>
                     <div class="service-price" data-es="Desde $20.000" data-en="From $20,000 COP">Desde $20.000</div>
@@ -2584,6 +2590,31 @@
         </div>
     </section>
 
+    <!-- NUESTRO ESPACIO -->
+    <section class="studio" id="espacio">
+        <div class="container">
+            <div class="section-header animate-on-scroll">
+                <div class="section-tag" data-es="Nuestro espacio" data-en="Our studio">Nuestro espacio</div>
+                <h2 class="section-title" data-es="Un espacio limpio, con insumos de calidad" data-en="A clean space with quality products">Un espacio limpio, con insumos de calidad</h2>
+                <p class="section-subtitle" data-es="Te atendemos en nuestro estudio de la Carrera 15 # 2N-09, en La Nueva Cecilia: un lugar limpio y ordenado, con camillas c&oacute;modas, buena luz, herramientas desinfectadas e insumos de calidad para cuidar tus ojos y tu piel." data-en="We welcome you at our studio on Carrera 15 # 2N-09, La Nueva Cecilia: a clean, tidy space with comfortable beds, good lighting, disinfected tools and quality products to care for your eyes and skin.">Te atendemos en nuestro estudio de la Carrera 15 # 2N-09, en La Nueva Cecilia: un lugar limpio y ordenado, con camillas c&oacute;modas, buena luz, herramientas desinfectadas e insumos de calidad para cuidar tus ojos y tu piel.</p>
+            </div>
+            <div class="studio-grid mobile-scroller animate-on-scroll">
+                <figure class="studio-item studio-video">
+                    <video src="images/espacio.mp4#t=0.1" poster="images/espacio-poster.webp" loop muted playsinline preload="none" width="720" height="1280" aria-label="Recorrido por el estudio Moritas"></video>
+                    <figcaption data-es="As&iacute; es el estudio" data-en="Inside the studio">As&iacute; es el estudio</figcaption>
+                </figure>
+                <figure class="studio-item">
+                    <img src="images/espacio-nata.webp" srcset="images/espacio-nata-480.webp 480w, images/espacio-nata.webp 738w" sizes="(max-width: 640px) 64vw, 280px" alt="Natalia trabajando en una clienta en el estudio Moritas, Armenia" width="738" height="1304" loading="lazy">
+                    <figcaption data-es="Cada cita con calma y buena luz" data-en="Every appointment, calm and well lit">Cada cita con calma y buena luz</figcaption>
+                </figure>
+                <figure class="studio-item">
+                    <img src="images/espacio-fachada.webp" srcset="images/espacio-fachada-480.webp 480w, images/espacio-fachada.webp 738w" sizes="(max-width: 640px) 64vw, 280px" alt="Fachada del nuevo local de Moritas Cejas y Pesta&ntilde;as en la Carrera 15 # 2N-09, Armenia" width="738" height="1304" loading="lazy">
+                    <figcaption data-es="Nuevo local en La Nueva Cecilia" data-en="New studio in La Nueva Cecilia">Nuevo local en La Nueva Cecilia</figcaption>
+                </figure>
+            </div>
+        </div>
+    </section>
+
     <!-- PROCESS -->
     <section class="process" id="proceso">
         <div class="container">
@@ -2630,24 +2661,24 @@
             </div>
             <div class="mobile-scroller gallery-grid animate-on-scroll">
                 <div class="gallery-item">
-                    <img src="images/gallery-1.webp" srcset="images/gallery-1-480.webp 480w, images/gallery-1.webp 738w" sizes="(max-width: 640px) 60vw, 220px" alt="Laminado de cejas en Armenia Quindio - Moritas Estudio de Belleza" width="738" height="1304" loading="lazy">
-                    <div class="gallery-item-overlay"><span data-es="Laminado de Cejas" data-en="Brow Lamination">Laminado de Cejas</span></div>
+                    <img src="images/laminado-sombreado.webp" srcset="images/laminado-sombreado-480.webp 480w, images/laminado-sombreado.webp 738w" sizes="(max-width: 640px) 60vw, 220px" alt="Laminado de cejas con sombreado en Moritas, Armenia" width="738" height="1304" loading="lazy">
+                    <div class="gallery-item-overlay"><span data-es="Laminado con sombreado" data-en="Laminated brows with shading">Laminado con sombreado</span></div>
                 </div>
                 <div class="gallery-item">
-                    <img src="images/gallery-2.webp" srcset="images/gallery-2-480.webp 480w, images/gallery-2.webp 738w" sizes="(max-width: 640px) 60vw, 220px" alt="Extensiones de pestanas volumen tecnol&oacute;gico Armenia - Moritas Beauty Studio" width="738" height="1304" loading="lazy">
-                    <div class="gallery-item-overlay"><span data-es="Extensiones Volumen" data-en="Volume Extensions">Extensiones Volumen</span></div>
+                    <img src="images/extensiones-anime.webp" srcset="images/extensiones-anime-480.webp 480w, images/extensiones-anime.webp 738w" sizes="(max-width: 640px) 60vw, 220px" alt="Extensiones de pestañas efecto anime en Moritas, Armenia" width="738" height="1304" loading="lazy">
+                    <div class="gallery-item-overlay"><span data-es="Pesta&ntilde;as efecto anime" data-en="Anime-effect lashes">Pesta&ntilde;as efecto anime</span></div>
                 </div>
                 <div class="gallery-item">
-                    <img src="images/gallery-3.webp" srcset="images/gallery-3-480.webp 480w, images/gallery-3.webp 900w" sizes="(max-width: 640px) 60vw, 220px" alt="Lash Lifting pestanas Armenia Quindio - Moritas Estudio" width="900" height="1125" loading="lazy">
-                    <div class="gallery-item-overlay"><span>Lash Lifting</span></div>
+                    <img src="images/lifting-laminado.webp" srcset="images/lifting-laminado-480.webp 480w, images/lifting-laminado.webp 738w" sizes="(max-width: 640px) 60vw, 220px" alt="Lifting de pestañas y laminado de cejas con sombreado en Moritas, Armenia" width="738" height="1304" loading="lazy">
+                    <div class="gallery-item-overlay"><span data-es="Lifting y laminado" data-en="Lash lift + brow lamination">Lifting y laminado</span></div>
                 </div>
                 <div class="gallery-item">
-                    <img src="images/gallery-4.webp" srcset="images/gallery-4-480.webp 480w, images/gallery-4.webp 900w" sizes="(max-width: 640px) 60vw, 220px" alt="Diseno de cejas profesional Armenia - Moritas Beauty Studio" width="900" height="1200" loading="lazy">
-                    <div class="gallery-item-overlay"><span data-es="Dise&ntilde;o de Cejas" data-en="Brow Design">Dise&ntilde;o de Cejas</span></div>
+                    <img src="images/diseno-sin-color.webp" srcset="images/diseno-sin-color-480.webp 480w, images/diseno-sin-color.webp 738w" sizes="(max-width: 640px) 60vw, 220px" alt="Diseño y depilación de cejas sin color en Moritas, Armenia" width="738" height="1304" loading="lazy">
+                    <div class="gallery-item-overlay"><span data-es="Dise&ntilde;o de cejas sin color" data-en="Brow design, no tint">Dise&ntilde;o de cejas sin color</span></div>
                 </div>
                 <div class="gallery-item">
-                    <img src="images/gallery-5.webp" srcset="images/gallery-5-480.webp 480w, images/gallery-5.webp 738w" sizes="(max-width: 640px) 60vw, 220px" alt="Pestanas volumen tecnologico Armenia Quindio - Moritas Estudio de Belleza" width="738" height="1304" loading="lazy">
-                    <div class="gallery-item-overlay"><span data-es="Volumen Tecnol&oacute;gico" data-en="Tech Volume">Volumen Tecnol&oacute;gico</span></div>
+                    <img src="images/extensiones-humedo-2.webp" srcset="images/extensiones-humedo-2-480.webp 480w, images/extensiones-humedo-2.webp 738w" sizes="(max-width: 640px) 60vw, 220px" alt="Extensiones de pestañas efecto húmedo en Moritas, Armenia" width="738" height="1304" loading="lazy">
+                    <div class="gallery-item-overlay"><span data-es="Pesta&ntilde;as efecto h&uacute;medo" data-en="Wet-look lashes">Pesta&ntilde;as efecto h&uacute;medo</span></div>
                 </div>
             </div>
             <div class="instagram-cta animate-on-scroll">
@@ -2677,7 +2708,7 @@
                     </div>
                 </a>
                 <a class="guide-card animate-on-scroll delay-2" href="/blog/laminado-de-cejas-o-henna/">
-                    <img src="images/gallery-1.webp" srcset="images/gallery-1-480.webp 480w, images/gallery-1.webp 738w" sizes="(max-width: 640px) 92vw, 440px" alt="Laminado de cejas o henna: &iquest;cu&aacute;l elegir?" width="738" height="1304" loading="lazy">
+                    <img src="images/laminado-sombreado.webp" srcset="images/laminado-sombreado-480.webp 480w, images/laminado-sombreado.webp 738w" sizes="(max-width: 640px) 92vw, 440px" alt="Laminado de cejas o henna: &iquest;cu&aacute;l elegir?" width="738" height="1304" loading="lazy">
                     <div>
                         <h3>Laminado de cejas o henna: &iquest;cu&aacute;l elegir?</h3>
                         <p data-es="Qu&eacute; hace cada uno, cu&aacute;nto dura y cu&aacute;l conviene seg&uacute;n tus cejas." data-en="What each one does, how long it lasts and which suits your brows.">Qu&eacute; hace cada uno, cu&aacute;nto dura y cu&aacute;l conviene seg&uacute;n tus cejas.</p>
@@ -2701,7 +2732,7 @@
                     </div>
                 </a>
                 <a class="guide-card animate-on-scroll delay-2" href="/blog/cuidados-extensiones-de-pestanas/">
-                    <img src="images/ba-1-after.webp" srcset="images/ba-1-after-480.webp 480w, images/ba-1-after.webp 900w" sizes="(max-width: 640px) 92vw, 440px" alt="Cuidados de las extensiones de pesta&ntilde;as" width="900" height="1200" loading="lazy">
+                    <img src="images/extensiones-humedo-2.webp" srcset="images/extensiones-humedo-2-480.webp 480w, images/extensiones-humedo-2.webp 738w" sizes="(max-width: 640px) 92vw, 440px" alt="Cuidados de las extensiones de pesta&ntilde;as" width="738" height="1304" loading="lazy">
                     <div>
                         <h3>Cuidados de las extensiones de pesta&ntilde;as</h3>
                         <p data-es="Las primeras 48 horas, c&oacute;mo lavarlas, qu&eacute; evitar y cu&aacute;ndo volver al estudio." data-en="The first 48 hours, how to wash them, what to avoid and when to come back to the studio.">Las primeras 48 horas, c&oacute;mo lavarlas, qu&eacute; evitar y cu&aacute;ndo volver al estudio.</p>
@@ -3311,7 +3342,7 @@
             });
         }, { rootMargin: '600px 0px' });
 
-        document.querySelectorAll('.ba-video-item video').forEach(v => videoWarmup.observe(v));
+        document.querySelectorAll('.ba-video-item video, .studio-video video').forEach(v => videoWarmup.observe(v));
 
         const videoObserver = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
@@ -3324,7 +3355,7 @@
             });
         }, { threshold: 0.25 });
 
-        document.querySelectorAll('.ba-video-item video').forEach(v => videoObserver.observe(v));
+        document.querySelectorAll('.ba-video-item video, .studio-video video').forEach(v => videoObserver.observe(v));
 
         // ===== BARRA FIJA (móvil): aparece cuando los botones de la portada ya no se ven =====
         (function() {
