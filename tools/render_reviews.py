@@ -7,6 +7,10 @@ Uso:
 El HTML queda estático (visible para Google y sin JavaScript); el JSON es la única fuente de verdad.
 Para agregar una reseña: añádela a "reviews" en data/reviews.json (texto tal cual), actualiza
 "averageRating" si cambió en Google (el total ya no se muestra) y vuelve a ejecutar este script.
+
+En la página las reseñas van en una sola fila que se mueve sola y se detiene con el cursor
+(el JS de index.html la duplica para el loop). Cada tarjeta es un enlace a Google: a la reseña
+exacta si la reseña tiene "url" (enlace "Compartir reseña" de Google Maps) o, si no, al perfil.
 """
 import html
 import json
@@ -30,21 +34,22 @@ def initials(name):
     return (words[0][0] + (words[-1][0] if len(words) > 1 else "")).upper()
 
 
-def card(review, extra):
+def card(review, place_url):
     stars = "&#9733;" * int(review["rating"])
-    cls = "testimonial-card review-card" + (" review-extra" if extra else "")
+    url = html.escape(review.get("url") or place_url)
+    label = html.escape(f"Leer la reseña de {review['name']} en Google")
     return (
-        f'                <div class="{cls}">\n'
+        f'                <a class="testimonial-card review-card" href="{url}" target="_blank" rel="noopener noreferrer" aria-label="{label}">\n'
         f'                    <div class="testimonial-stars" role="img" aria-label="{review["rating"]} de 5 estrellas">{stars}</div>\n'
         f'                    <p class="testimonial-text" lang="es">{esc(review["text"])}</p>\n'
         f'                    <div class="testimonial-author">\n'
         f'                        <div class="testimonial-avatar" aria-hidden="true">{esc(initials(review["name"]))}</div>\n'
         f'                        <div>\n'
         f'                            <div class="testimonial-name">{esc(review["name"])}</div>\n'
-        f'                            <div class="testimonial-location" data-es="Rese&ntilde;a de Google" data-en="Rese&ntilde;a original de Google">Rese&ntilde;a de Google</div>\n'
+        f'                            <div class="testimonial-location" data-es="Ver en Google &#8599;" data-en="See it on Google &#8599;">Ver en Google &#8599;</div>\n'
         f'                        </div>\n'
         f'                    </div>\n'
-        f'                </div>'
+        f'                </a>'
     )
 
 
@@ -52,7 +57,6 @@ def render(data):
     reviews = data["reviews"]
     featured = [r for r in reviews if r.get("featured")]
     others = [r for r in reviews if not r.get("featured")]
-    total_texts = len(reviews)
     avg = data["averageRating"]
     avg_en = avg.replace(",", ".")
     # El número total de reseñas cambia cada semana y no se puede leer de Google sin API:
@@ -62,18 +66,13 @@ def render(data):
     lines = [
         START,
         f'            <p class="reviews-score" data-es="{score_es}" data-en="{score_en}">{score_es}</p>',
-        '            <div class="mobile-scroller testimonials-grid" id="reviewsGrid">',
-        *[card(r, False) for r in featured],
-        *[card(r, True) for r in others],
+        '            <div class="reviews-marquee" id="reviewsMarquee">',
+        '                <div class="reviews-track" id="reviewsGrid">',
+        *[card(r, data["placeUrl"]) for r in featured + others],
+        "                </div>",
         "            </div>",
         '            <div class="reviews-actions">',
     ]
-    if others:
-        lines.append(
-            f'                <button type="button" class="btn btn-secondary" id="reviewsToggle" aria-controls="reviewsGrid" aria-expanded="false" '
-            f'data-es="Ver las {total_texts} rese&ntilde;as" data-en="See all {total_texts} reviews" '
-            f'data-es-less="Ver menos rese&ntilde;as" data-en-less="Show fewer reviews">Ver las {total_texts} rese&ntilde;as</button>'
-        )
     lines += [
         f'                <a href="{html.escape(data["placeUrl"])}" class="reviews-google-link" target="_blank" rel="noopener noreferrer" data-es="Ver todas en Google &rarr;" data-en="See them all on Google &rarr;">Ver todas en Google &rarr;</a>',
         "            </div>",

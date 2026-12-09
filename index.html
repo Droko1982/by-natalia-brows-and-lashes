@@ -1054,9 +1054,6 @@
         /* ============ TESTIMONIALS ============ */
         .testimonials { background: var(--bg-secondary); }
 
-        .testimonials-grid {
-            display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px;
-        }
 
         .testimonial-card {
             background: var(--bg-card); border: 1px solid var(--border);
@@ -1142,6 +1139,11 @@
             display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 28px;
             max-width: 980px; margin: 0 auto;
         }
+        @media (min-width: 900px) { .ba-grid { grid-template-columns: repeat(3, 1fr); gap: 20px; } }
+        /* Each half centred on the eyes */
+        .ba-video-item img[src$="/ba-2-before.webp"] { object-position: 47% 50%; }
+        .ba-video-item img[src$="/ba-2-after.webp"] { object-position: 38% 50%; }
+        .ba-video-item video[poster$="/ba-4-after-poster.webp"] { object-position: 62% 50%; }
 
         .ba-card {
             background: var(--bg-card); border: 1px solid var(--border);
@@ -1182,30 +1184,6 @@
         .ba-info h4 { font-size: 1rem; margin-bottom: 4px; color: var(--text-primary); }
         .ba-info p { font-size: 0.82rem; color: var(--text-secondary); }
 
-        .ba-showcase {
-            display: grid; grid-template-columns: 1fr auto 1fr;
-            border-radius: var(--radius); overflow: hidden;
-            background: var(--bg-card); border: 1px solid var(--border);
-        }
-
-        .ba-showcase-item { overflow: hidden; }
-
-        .ba-showcase-item img {
-            width: 100%; height: 350px; object-fit: cover; display: block;
-        }
-
-        .ba-showcase-divider {
-            display: flex; align-items: center; justify-content: center;
-            background: var(--gradient-accent); width: 3px; position: relative;
-        }
-
-        .ba-showcase-divider span {
-            position: absolute; background: var(--gradient-accent); color: white;
-            padding: 8px 14px; border-radius: 20px; font-size: 0.7rem;
-            font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px;
-            white-space: nowrap;
-        }
-
         .ba-video-pair {
             display: grid; grid-template-columns: 1fr 1fr; gap: 4px;
             border-radius: var(--radius); overflow: hidden;
@@ -1216,13 +1194,13 @@
             position: relative; overflow: hidden;
         }
 
-        .ba-video-item video {
-            width: 100%; height: 300px; object-fit: cover; display: block;
+        .ba-video-item video, .ba-video-item img {
+            width: 100%; height: 350px; object-fit: cover; display: block;
         }
 
         .ba-video-label {
-            position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%);
-            background: rgba(0,0,0,0.6); color: white; padding: 4px 16px;
+            position: absolute; bottom: 12px; left: 50%; transform: translateX(-50%);
+            background: rgba(0,0,0,0.6); color: white; padding: 5px 14px;
             border-radius: 20px; font-size: 0.72rem; font-weight: 700;
             text-transform: uppercase; letter-spacing: 1.5px;
         }
@@ -1525,7 +1503,6 @@
             .hero-buttons { flex-direction: column; align-items: center; }
             .gallery-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
             .services-grid { grid-template-columns: 1fr; }
-            .testimonials-grid { grid-template-columns: 1fr; }
             .pricing-grid { grid-template-columns: 1fr; }
             .process-steps { grid-template-columns: 1fr 1fr; gap: 24px; }
             .trust-items { gap: 20px; }
@@ -1614,7 +1591,7 @@
             position: absolute; bottom: 12px; padding: 5px 14px;
             background: rgba(0,0,0,0.6); color: white; font-size: 0.72rem;
             font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px;
-            border-radius: 6px; z-index: 2;
+            border-radius: 20px; z-index: 2;
         }
 
         .ba-slider-label.before-label { left: 12px; }
@@ -1622,8 +1599,7 @@
 
         @media (max-width: 640px) {
             .ba-slider-container img, .ba-slider-after { height: 250px; }
-            .ba-showcase-item img { height: 250px; }
-            .ba-video-item video { height: 220px; }
+            .ba-video-item video, .ba-video-item img { height: 250px; }
         }
 
         /* ============ WHATSAPP POPUP ============ */
@@ -1762,8 +1738,33 @@
             text-align: center; font-weight: 600; font-size: 1.05rem; color: var(--text-primary);
             margin: -8px 0 28px;
         }
-        .testimonials-grid .review-extra { display: none; }
-        .testimonials-grid.expanded .review-extra { display: block; }
+        /* Una sola fila que avanza sola; se detiene con el cursor, el foco o el dedo. Cada tarjeta abre Google. */
+        .reviews-marquee {
+            overflow-x: auto; scrollbar-width: none; padding: 12px 0 18px;
+            -webkit-mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
+            mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
+        }
+        .reviews-marquee::-webkit-scrollbar { display: none; }
+        .reviews-marquee.is-ready { overflow: hidden; }
+        .reviews-track { display: flex; gap: 20px; width: max-content; }
+        .reviews-marquee.is-ready .reviews-track { animation: reviews-scroll var(--reviews-dur, 150s) linear infinite; }
+        .reviews-marquee.is-ready:hover .reviews-track,
+        .reviews-marquee.is-ready:focus-within .reviews-track,
+        .reviews-marquee.is-paused .reviews-track { animation-play-state: paused; }
+        @keyframes reviews-scroll { to { transform: translateX(calc(-50% - 10px)); } }
+        .reviews-track .testimonial-card {
+            flex: 0 0 330px; display: flex; flex-direction: column; padding: 26px 26px 22px;
+            color: inherit; text-decoration: none; cursor: pointer;
+        }
+        .reviews-track .testimonial-text {
+            flex: 1; display: -webkit-box; -webkit-line-clamp: 6; -webkit-box-orient: vertical; overflow: hidden;
+            margin-bottom: 18px;
+        }
+        .reviews-track .testimonial-card:hover { transform: translateY(-4px); border-color: var(--accent); }
+        .reviews-track .testimonial-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+        .reviews-track .testimonial-location { color: var(--text-accent); font-weight: 600; }
+        @media (max-width: 640px) { .reviews-track .testimonial-card { flex-basis: 78vw; max-width: 300px; padding: 22px 20px 18px; } }
+        @media (prefers-reduced-motion: reduce) { .reviews-marquee.is-ready .reviews-track { animation: none; } }
         .reviews-actions {
             display: flex; justify-content: center; align-items: center; flex-wrap: wrap;
             gap: 14px 28px; margin-top: 28px;
@@ -1773,8 +1774,6 @@
         .reviews-google-link:hover { text-decoration: underline; }
         .pricing-grid { max-width: 920px; margin: 0 auto; }
         @media (min-width: 1100px) {
-            .testimonials-grid { grid-template-columns: repeat(4, 1fr); }
-            .testimonials-grid .testimonial-card { padding: 26px; }
         }
 
         footer { padding: 44px 0 20px; }
@@ -1813,8 +1812,8 @@
         }
 
         @media (min-width: 1100px) {
-            .ba-grid { grid-template-columns: repeat(4, 1fr); max-width: none; gap: 20px; }
-            .ba-slider-container img, .ba-showcase-item img, .ba-video-item video { height: 320px; }
+            .ba-grid { max-width: 1120px; gap: 24px; }
+            .ba-slider-container img, .ba-video-item video, .ba-video-item img { height: 400px; }
         }
 
         @media (max-width: 968px) {
@@ -1855,7 +1854,7 @@
             .gr-actions { flex-direction: column; }
             .gr-actions .btn { width: 100%; justify-content: center; }
             .location-actions .btn { flex: 1; justify-content: center; }
-            .ba-slider-container img, .ba-slider-after, .ba-showcase-item img, .ba-video-item video { height: 300px; }
+            .ba-slider-container img, .ba-slider-after, .ba-video-item video, .ba-video-item img { height: 300px; }
             .footer-grid { grid-template-columns: 1fr 1fr; gap: 22px 16px; }
             .footer-brand { grid-column: 1 / -1; }
             .footer-bottom { flex-direction: column; text-align: center; align-items: center; }
@@ -2183,53 +2182,35 @@
                     </div>
                     <div class="ba-info" style="text-align:center;padding:16px">
                         <h4 data-es="Extensiones de Pesta&ntilde;as" data-en="Lash Extensions">Extensiones de Pesta&ntilde;as</h4>
-                        <p data-es="Arrastra para ver la transformaci&oacute;n" data-en="Drag to see the transformation">Arrastra para ver la transformaci&oacute;n</p>
+                        <p data-es="Arrastra la barra para comparar" data-en="Drag the bar to compare">Arrastra la barra para comparar</p>
                     </div>
                 </div>
-                <!-- Showcase 2: Full Face Lash Result - Two angles -->
+                <!-- 2: same client, before | after photos (eyes open in both) -->
                 <div class="animate-on-scroll delay-2">
-                    <div class="ba-showcase">
-                        <div class="ba-showcase-item">
-                            <img src="images/ba-2-before.webp" srcset="images/ba-2-before-480.webp 480w, images/ba-2-before.webp 900w" sizes="(max-width: 640px) 92vw, 280px" alt="Resultado extensiones volumen tecnol&oacute;gico Armenia Moritas" width="900" height="1200" loading="lazy">
-                        </div>
-                        <div class="ba-showcase-divider">
-                            <span data-es="Resultado" data-en="Result">Resultado</span>
-                        </div>
-                        <div class="ba-showcase-item">
-                            <img src="images/ba-2-after.webp" srcset="images/ba-2-after-480.webp 480w, images/ba-2-after.webp 738w" sizes="(max-width: 640px) 92vw, 280px" alt="Resultado extensiones volumen tecnol&oacute;gico Armenia Moritas angulo 2" width="738" height="1304" loading="lazy">
-                        </div>
-                    </div>
-                    <div class="ba-info" style="text-align:center;padding:16px">
-                        <h4 data-es="Cejas y Pesta&ntilde;as" data-en="Brows &amp; Lashes">Cejas y Pesta&ntilde;as</h4>
-                        <p data-es="Dos &aacute;ngulos del resultado" data-en="Two angles of the result">Dos &aacute;ngulos del resultado</p>
-                    </div>
-                </div>
-                <!-- Video 1: Before/After -->
-                <div class="animate-on-scroll delay-3">
                     <div class="ba-video-pair">
                         <div class="ba-video-item">
-                            <video src="images/ba-3-before.mp4#t=0.1" poster="images/ba-3-before-poster.webp" loop muted playsinline preload="none"></video>
+                            <img src="images/ba-2-before.webp" srcset="images/ba-2-before-480.webp 480w, images/ba-2-before.webp 900w" sizes="(max-width: 640px) 46vw, 190px" alt="Antes: cejas y pesta&ntilde;as naturales, sin dise&ntilde;o ni extensiones" width="900" height="1200" loading="lazy">
                             <span class="ba-video-label" data-es="Antes" data-en="Before">Antes</span>
                         </div>
                         <div class="ba-video-item">
-                            <video src="images/ba-3-after.mp4#t=0.1" poster="images/ba-3-after-poster.webp" loop muted playsinline preload="none"></video>
+                            <img src="images/ba-2-after.webp" srcset="images/ba-2-after-480.webp 480w, images/ba-2-after.webp 738w" sizes="(max-width: 640px) 46vw, 190px" alt="Despu&eacute;s: dise&ntilde;o de cejas y extensiones de pesta&ntilde;as pelo a pelo en Moritas, Armenia" width="738" height="1304" loading="lazy">
                             <span class="ba-video-label" data-es="Despu&eacute;s" data-en="After">Despu&eacute;s</span>
                         </div>
                     </div>
                     <div class="ba-info" style="text-align:center;padding:16px">
                         <h4 data-es="Dise&ntilde;o de Cejas y Pesta&ntilde;as Pelo a Pelo" data-en="Brow Design &amp; Hair-by-Hair Lashes">Dise&ntilde;o de Cejas y Pesta&ntilde;as Pelo a Pelo</h4>
-                        <p data-es="Resultado en video" data-en="Video result">Resultado en video</p>
+                        <p data-es="La misma clienta, antes y despu&eacute;s de su cita" data-en="Same client, before and after her appointment">La misma clienta, antes y despu&eacute;s de su cita</p>
                     </div>
                 </div>
-                <!-- Video 2: Before/After -->
-                <div class="animate-on-scroll delay-4">
+                <!-- 3: video before | after -->
+                <div class="animate-on-scroll delay-3">
                     <div class="ba-video-pair">
                         <div class="ba-video-item">
-                            <video src="images/ba-4-before.mp4#t=0.1" poster="images/ba-4-before-poster.webp" loop muted playsinline preload="none"></video>
+                            <video src="images/ba-4-before.mp4#t=0.1" poster="images/ba-4-before-poster.webp" loop muted playsinline preload="none" aria-label="Antes: pesta&ntilde;as naturales"></video>
                             <span class="ba-video-label" data-es="Antes" data-en="Before">Antes</span>
                         </div>
                         <div class="ba-video-item">
-                            <video src="images/ba-4-after.mp4#t=0.1" poster="images/ba-4-after-poster.webp" loop muted playsinline preload="none"></video>
+                            <video src="images/ba-4-after.mp4#t=0.1" poster="images/ba-4-after-poster.webp" loop muted playsinline preload="none" aria-label="Despu&eacute;s: extensiones de pesta&ntilde;as efecto pesta&ntilde;ina"></video>
                             <span class="ba-video-label" data-es="Despu&eacute;s" data-en="After">Despu&eacute;s</span>
                         </div>
                     </div>
@@ -2251,208 +2232,209 @@
             </div>
             <!-- REVIEWS:START -->
             <p class="reviews-score" data-es="5,0 ★ en Google" data-en="5.0 ★ on Google">5,0 ★ en Google</p>
-            <div class="mobile-scroller testimonials-grid" id="reviewsGrid">
-                <div class="testimonial-card review-card">
+            <div class="reviews-marquee" id="reviewsMarquee">
+                <div class="reviews-track" id="reviewsGrid">
+                <a class="testimonial-card review-card" href="https://www.google.com/maps/search/?api=1&amp;query=Moritas%20Estudio%20de%20Belleza&amp;query_place_id=ChIJT-CHQ1f1OI4RYqMkLMhXJBc" target="_blank" rel="noopener noreferrer" aria-label="Leer la reseña de Yina Lorena Bermúdez Angarita en Google">
                     <div class="testimonial-stars" role="img" aria-label="5 de 5 estrellas">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
                     <p class="testimonial-text" lang="es">✨ Me quedaron las cejas increíbles, ¡me encantó el resultado! 😍 Me sentí muy segura, cómoda y feliz durante todo el proceso. La atención fue excelente y el resultado superó mis expectativas. Gracias por resaltar mi belleza y hacerme sentir tan bonita. 💖 ¡Súper recomendado! 🌸</p>
                     <div class="testimonial-author">
                         <div class="testimonial-avatar" aria-hidden="true">YA</div>
                         <div>
                             <div class="testimonial-name">Yina Lorena Bermúdez Angarita</div>
-                            <div class="testimonial-location" data-es="Rese&ntilde;a de Google" data-en="Rese&ntilde;a original de Google">Rese&ntilde;a de Google</div>
+                            <div class="testimonial-location" data-es="Ver en Google &#8599;" data-en="See it on Google &#8599;">Ver en Google &#8599;</div>
                         </div>
                     </div>
-                </div>
-                <div class="testimonial-card review-card">
+                </a>
+                <a class="testimonial-card review-card" href="https://www.google.com/maps/search/?api=1&amp;query=Moritas%20Estudio%20de%20Belleza&amp;query_place_id=ChIJT-CHQ1f1OI4RYqMkLMhXJBc" target="_blank" rel="noopener noreferrer" aria-label="Leer la reseña de Diana Marcela Restrepo Castañeda en Google">
                     <div class="testimonial-stars" role="img" aria-label="5 de 5 estrellas">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
                     <p class="testimonial-text" lang="es">La atención de Morita es demasiado especial, te hacen sentir consentida desde que llegas. 🥰 El lugar es súper agradable y el proceso que hace Nathy es maravilloso. Se nota el amor, la dedicación y la calidad con la que trabaja, y sobre todo, lo bonito que es el trato que tiene con uno. ¡Me encanta la experiencia y siempre salgo feliz! 💖</p>
                     <div class="testimonial-author">
                         <div class="testimonial-avatar" aria-hidden="true">DC</div>
                         <div>
                             <div class="testimonial-name">Diana Marcela Restrepo Castañeda</div>
-                            <div class="testimonial-location" data-es="Rese&ntilde;a de Google" data-en="Rese&ntilde;a original de Google">Rese&ntilde;a de Google</div>
+                            <div class="testimonial-location" data-es="Ver en Google &#8599;" data-en="See it on Google &#8599;">Ver en Google &#8599;</div>
                         </div>
                     </div>
-                </div>
-                <div class="testimonial-card review-card">
+                </a>
+                <a class="testimonial-card review-card" href="https://www.google.com/maps/search/?api=1&amp;query=Moritas%20Estudio%20de%20Belleza&amp;query_place_id=ChIJT-CHQ1f1OI4RYqMkLMhXJBc" target="_blank" rel="noopener noreferrer" aria-label="Leer la reseña de Lina Marcela Sánchez Candil en Google">
                     <div class="testimonial-stars" role="img" aria-label="5 de 5 estrellas">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
                     <p class="testimonial-text" lang="es">En Moritas estudio, piensan más que en un servicio, lo hacen en nuestro bienestar, en que me sienta cómoda y confiada en sus manos y conmigo misma, realzan mi autoestima y amor propio.</p>
                     <div class="testimonial-author">
                         <div class="testimonial-avatar" aria-hidden="true">LC</div>
                         <div>
                             <div class="testimonial-name">Lina Marcela Sánchez Candil</div>
-                            <div class="testimonial-location" data-es="Rese&ntilde;a de Google" data-en="Rese&ntilde;a original de Google">Rese&ntilde;a de Google</div>
+                            <div class="testimonial-location" data-es="Ver en Google &#8599;" data-en="See it on Google &#8599;">Ver en Google &#8599;</div>
                         </div>
                     </div>
-                </div>
-                <div class="testimonial-card review-card">
+                </a>
+                <a class="testimonial-card review-card" href="https://www.google.com/maps/search/?api=1&amp;query=Moritas%20Estudio%20de%20Belleza&amp;query_place_id=ChIJT-CHQ1f1OI4RYqMkLMhXJBc" target="_blank" rel="noopener noreferrer" aria-label="Leer la reseña de Sandra Largo en Google">
                     <div class="testimonial-stars" role="img" aria-label="5 de 5 estrellas">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
                     <p class="testimonial-text" lang="es">La mejor atención que he recibido; super detallista e impecable. Un 10/10</p>
                     <div class="testimonial-author">
                         <div class="testimonial-avatar" aria-hidden="true">SL</div>
                         <div>
                             <div class="testimonial-name">Sandra Largo</div>
-                            <div class="testimonial-location" data-es="Rese&ntilde;a de Google" data-en="Rese&ntilde;a original de Google">Rese&ntilde;a de Google</div>
+                            <div class="testimonial-location" data-es="Ver en Google &#8599;" data-en="See it on Google &#8599;">Ver en Google &#8599;</div>
                         </div>
                     </div>
-                </div>
-                <div class="testimonial-card review-card">
+                </a>
+                <a class="testimonial-card review-card" href="https://www.google.com/maps/search/?api=1&amp;query=Moritas%20Estudio%20de%20Belleza&amp;query_place_id=ChIJT-CHQ1f1OI4RYqMkLMhXJBc" target="_blank" rel="noopener noreferrer" aria-label="Leer la reseña de Carolain Sánchez en Google">
                     <div class="testimonial-stars" role="img" aria-label="5 de 5 estrellas">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
                     <p class="testimonial-text" lang="es">Excelente atención, me encanta porque cuida muy bien mis pestañas naturales 💜</p>
                     <div class="testimonial-author">
                         <div class="testimonial-avatar" aria-hidden="true">CS</div>
                         <div>
                             <div class="testimonial-name">Carolain Sánchez</div>
-                            <div class="testimonial-location" data-es="Rese&ntilde;a de Google" data-en="Rese&ntilde;a original de Google">Rese&ntilde;a de Google</div>
+                            <div class="testimonial-location" data-es="Ver en Google &#8599;" data-en="See it on Google &#8599;">Ver en Google &#8599;</div>
                         </div>
                     </div>
-                </div>
-                <div class="testimonial-card review-card">
+                </a>
+                <a class="testimonial-card review-card" href="https://www.google.com/maps/search/?api=1&amp;query=Moritas%20Estudio%20de%20Belleza&amp;query_place_id=ChIJT-CHQ1f1OI4RYqMkLMhXJBc" target="_blank" rel="noopener noreferrer" aria-label="Leer la reseña de Luz Nidia Martinez en Google">
                     <div class="testimonial-stars" role="img" aria-label="5 de 5 estrellas">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
                     <p class="testimonial-text" lang="es">Me gusto mucho la atención y la asesoría personalizada.</p>
                     <div class="testimonial-author">
                         <div class="testimonial-avatar" aria-hidden="true">LM</div>
                         <div>
                             <div class="testimonial-name">Luz Nidia Martinez</div>
-                            <div class="testimonial-location" data-es="Rese&ntilde;a de Google" data-en="Rese&ntilde;a original de Google">Rese&ntilde;a de Google</div>
+                            <div class="testimonial-location" data-es="Ver en Google &#8599;" data-en="See it on Google &#8599;">Ver en Google &#8599;</div>
                         </div>
                     </div>
-                </div>
-                <div class="testimonial-card review-card">
+                </a>
+                <a class="testimonial-card review-card" href="https://www.google.com/maps/search/?api=1&amp;query=Moritas%20Estudio%20de%20Belleza&amp;query_place_id=ChIJT-CHQ1f1OI4RYqMkLMhXJBc" target="_blank" rel="noopener noreferrer" aria-label="Leer la reseña de Gloria Martinez en Google">
                     <div class="testimonial-stars" role="img" aria-label="5 de 5 estrellas">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
                     <p class="testimonial-text" lang="es">Me encantó el servicio, totalmente profesional.</p>
                     <div class="testimonial-author">
                         <div class="testimonial-avatar" aria-hidden="true">GM</div>
                         <div>
                             <div class="testimonial-name">Gloria Martinez</div>
-                            <div class="testimonial-location" data-es="Rese&ntilde;a de Google" data-en="Rese&ntilde;a original de Google">Rese&ntilde;a de Google</div>
+                            <div class="testimonial-location" data-es="Ver en Google &#8599;" data-en="See it on Google &#8599;">Ver en Google &#8599;</div>
                         </div>
                     </div>
-                </div>
-                <div class="testimonial-card review-card">
+                </a>
+                <a class="testimonial-card review-card" href="https://www.google.com/maps/search/?api=1&amp;query=Moritas%20Estudio%20de%20Belleza&amp;query_place_id=ChIJT-CHQ1f1OI4RYqMkLMhXJBc" target="_blank" rel="noopener noreferrer" aria-label="Leer la reseña de Alexandra Ospina en Google">
                     <div class="testimonial-stars" role="img" aria-label="5 de 5 estrellas">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
                     <p class="testimonial-text" lang="es">Súper delicada, paciente y se nota que ama lo que hace ,quedé enamorada😍🌸las pestañas me quedaron perfectas el resultado se ve espectacular ... Totalmente recomendada ....AMO AQUI... 🌈🏵️</p>
                     <div class="testimonial-author">
                         <div class="testimonial-avatar" aria-hidden="true">AO</div>
                         <div>
                             <div class="testimonial-name">Alexandra Ospina</div>
-                            <div class="testimonial-location" data-es="Rese&ntilde;a de Google" data-en="Rese&ntilde;a original de Google">Rese&ntilde;a de Google</div>
+                            <div class="testimonial-location" data-es="Ver en Google &#8599;" data-en="See it on Google &#8599;">Ver en Google &#8599;</div>
                         </div>
                     </div>
-                </div>
-                <div class="testimonial-card review-card review-extra">
+                </a>
+                <a class="testimonial-card review-card" href="https://www.google.com/maps/search/?api=1&amp;query=Moritas%20Estudio%20de%20Belleza&amp;query_place_id=ChIJT-CHQ1f1OI4RYqMkLMhXJBc" target="_blank" rel="noopener noreferrer" aria-label="Leer la reseña de Mauricio Rodríguez en Google">
                     <div class="testimonial-stars" role="img" aria-label="5 de 5 estrellas">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
                     <p class="testimonial-text" lang="es">Muy Buen servicio. La novia quedó feliz.. Gracias.</p>
                     <div class="testimonial-author">
                         <div class="testimonial-avatar" aria-hidden="true">MR</div>
                         <div>
                             <div class="testimonial-name">Mauricio Rodríguez</div>
-                            <div class="testimonial-location" data-es="Rese&ntilde;a de Google" data-en="Rese&ntilde;a original de Google">Rese&ntilde;a de Google</div>
+                            <div class="testimonial-location" data-es="Ver en Google &#8599;" data-en="See it on Google &#8599;">Ver en Google &#8599;</div>
                         </div>
                     </div>
-                </div>
-                <div class="testimonial-card review-card review-extra">
+                </a>
+                <a class="testimonial-card review-card" href="https://www.google.com/maps/search/?api=1&amp;query=Moritas%20Estudio%20de%20Belleza&amp;query_place_id=ChIJT-CHQ1f1OI4RYqMkLMhXJBc" target="_blank" rel="noopener noreferrer" aria-label="Leer la reseña de Yinneth Escobar en Google">
                     <div class="testimonial-stars" role="img" aria-label="5 de 5 estrellas">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
                     <p class="testimonial-text" lang="es">Con Morritas estudio me siento feliz , porque siempre cumplen mis expectativas, escuchan mis deseos y se preocupan porque quedé completamente satisfecha , además de su profesionalismo y compromiso</p>
                     <div class="testimonial-author">
                         <div class="testimonial-avatar" aria-hidden="true">YE</div>
                         <div>
                             <div class="testimonial-name">Yinneth Escobar</div>
-                            <div class="testimonial-location" data-es="Rese&ntilde;a de Google" data-en="Rese&ntilde;a original de Google">Rese&ntilde;a de Google</div>
+                            <div class="testimonial-location" data-es="Ver en Google &#8599;" data-en="See it on Google &#8599;">Ver en Google &#8599;</div>
                         </div>
                     </div>
-                </div>
-                <div class="testimonial-card review-card review-extra">
+                </a>
+                <a class="testimonial-card review-card" href="https://www.google.com/maps/search/?api=1&amp;query=Moritas%20Estudio%20de%20Belleza&amp;query_place_id=ChIJT-CHQ1f1OI4RYqMkLMhXJBc" target="_blank" rel="noopener noreferrer" aria-label="Leer la reseña de Magnolia Quintero Rendón en Google">
                     <div class="testimonial-stars" role="img" aria-label="5 de 5 estrellas">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
                     <p class="testimonial-text" lang="es">Excelente atención, lo recomiendo fue un trabajo impeca la señorita que atiende es muy profesional.</p>
                     <div class="testimonial-author">
                         <div class="testimonial-avatar" aria-hidden="true">MR</div>
                         <div>
                             <div class="testimonial-name">Magnolia Quintero Rendón</div>
-                            <div class="testimonial-location" data-es="Rese&ntilde;a de Google" data-en="Rese&ntilde;a original de Google">Rese&ntilde;a de Google</div>
+                            <div class="testimonial-location" data-es="Ver en Google &#8599;" data-en="See it on Google &#8599;">Ver en Google &#8599;</div>
                         </div>
                     </div>
-                </div>
-                <div class="testimonial-card review-card review-extra">
+                </a>
+                <a class="testimonial-card review-card" href="https://www.google.com/maps/search/?api=1&amp;query=Moritas%20Estudio%20de%20Belleza&amp;query_place_id=ChIJT-CHQ1f1OI4RYqMkLMhXJBc" target="_blank" rel="noopener noreferrer" aria-label="Leer la reseña de Natalia Ospina Martinez en Google">
                     <div class="testimonial-stars" role="img" aria-label="5 de 5 estrellas">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
                     <p class="testimonial-text" lang="es">Me gusta mucho el trabajo que hacen 🤍</p>
                     <div class="testimonial-author">
                         <div class="testimonial-avatar" aria-hidden="true">NM</div>
                         <div>
                             <div class="testimonial-name">Natalia Ospina Martinez</div>
-                            <div class="testimonial-location" data-es="Rese&ntilde;a de Google" data-en="Rese&ntilde;a original de Google">Rese&ntilde;a de Google</div>
+                            <div class="testimonial-location" data-es="Ver en Google &#8599;" data-en="See it on Google &#8599;">Ver en Google &#8599;</div>
                         </div>
                     </div>
-                </div>
-                <div class="testimonial-card review-card review-extra">
+                </a>
+                <a class="testimonial-card review-card" href="https://www.google.com/maps/search/?api=1&amp;query=Moritas%20Estudio%20de%20Belleza&amp;query_place_id=ChIJT-CHQ1f1OI4RYqMkLMhXJBc" target="_blank" rel="noopener noreferrer" aria-label="Leer la reseña de Alejandra Largo en Google">
                     <div class="testimonial-stars" role="img" aria-label="5 de 5 estrellas">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
                     <p class="testimonial-text" lang="es">Me encantó el resultado..💖✨</p>
                     <div class="testimonial-author">
                         <div class="testimonial-avatar" aria-hidden="true">AL</div>
                         <div>
                             <div class="testimonial-name">Alejandra Largo</div>
-                            <div class="testimonial-location" data-es="Rese&ntilde;a de Google" data-en="Rese&ntilde;a original de Google">Rese&ntilde;a de Google</div>
+                            <div class="testimonial-location" data-es="Ver en Google &#8599;" data-en="See it on Google &#8599;">Ver en Google &#8599;</div>
                         </div>
                     </div>
-                </div>
-                <div class="testimonial-card review-card review-extra">
+                </a>
+                <a class="testimonial-card review-card" href="https://www.google.com/maps/search/?api=1&amp;query=Moritas%20Estudio%20de%20Belleza&amp;query_place_id=ChIJT-CHQ1f1OI4RYqMkLMhXJBc" target="_blank" rel="noopener noreferrer" aria-label="Leer la reseña de Valeria Martinez Rojas en Google">
                     <div class="testimonial-stars" role="img" aria-label="5 de 5 estrellas">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
                     <p class="testimonial-text" lang="es">Hermosas, 100% recomendada</p>
                     <div class="testimonial-author">
                         <div class="testimonial-avatar" aria-hidden="true">VR</div>
                         <div>
                             <div class="testimonial-name">Valeria Martinez Rojas</div>
-                            <div class="testimonial-location" data-es="Rese&ntilde;a de Google" data-en="Rese&ntilde;a original de Google">Rese&ntilde;a de Google</div>
+                            <div class="testimonial-location" data-es="Ver en Google &#8599;" data-en="See it on Google &#8599;">Ver en Google &#8599;</div>
                         </div>
                     </div>
-                </div>
-                <div class="testimonial-card review-card review-extra">
+                </a>
+                <a class="testimonial-card review-card" href="https://www.google.com/maps/search/?api=1&amp;query=Moritas%20Estudio%20de%20Belleza&amp;query_place_id=ChIJT-CHQ1f1OI4RYqMkLMhXJBc" target="_blank" rel="noopener noreferrer" aria-label="Leer la reseña de Carolina Herrera Gómez en Google">
                     <div class="testimonial-stars" role="img" aria-label="5 de 5 estrellas">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
                     <p class="testimonial-text" lang="es">Super encantada 😍</p>
                     <div class="testimonial-author">
                         <div class="testimonial-avatar" aria-hidden="true">CG</div>
                         <div>
                             <div class="testimonial-name">Carolina Herrera Gómez</div>
-                            <div class="testimonial-location" data-es="Rese&ntilde;a de Google" data-en="Rese&ntilde;a original de Google">Rese&ntilde;a de Google</div>
+                            <div class="testimonial-location" data-es="Ver en Google &#8599;" data-en="See it on Google &#8599;">Ver en Google &#8599;</div>
                         </div>
                     </div>
-                </div>
-                <div class="testimonial-card review-card review-extra">
+                </a>
+                <a class="testimonial-card review-card" href="https://www.google.com/maps/search/?api=1&amp;query=Moritas%20Estudio%20de%20Belleza&amp;query_place_id=ChIJT-CHQ1f1OI4RYqMkLMhXJBc" target="_blank" rel="noopener noreferrer" aria-label="Leer la reseña de Maria Camila Ospina Martínez en Google">
                     <div class="testimonial-stars" role="img" aria-label="5 de 5 estrellas">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
                     <p class="testimonial-text" lang="es">Excelente trabajo</p>
                     <div class="testimonial-author">
                         <div class="testimonial-avatar" aria-hidden="true">MM</div>
                         <div>
                             <div class="testimonial-name">Maria Camila Ospina Martínez</div>
-                            <div class="testimonial-location" data-es="Rese&ntilde;a de Google" data-en="Rese&ntilde;a original de Google">Rese&ntilde;a de Google</div>
+                            <div class="testimonial-location" data-es="Ver en Google &#8599;" data-en="See it on Google &#8599;">Ver en Google &#8599;</div>
                         </div>
                     </div>
-                </div>
-                <div class="testimonial-card review-card review-extra">
+                </a>
+                <a class="testimonial-card review-card" href="https://www.google.com/maps/search/?api=1&amp;query=Moritas%20Estudio%20de%20Belleza&amp;query_place_id=ChIJT-CHQ1f1OI4RYqMkLMhXJBc" target="_blank" rel="noopener noreferrer" aria-label="Leer la reseña de Maria Ines Barrero en Google">
                     <div class="testimonial-stars" role="img" aria-label="5 de 5 estrellas">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
                     <p class="testimonial-text" lang="es">Muy bien</p>
                     <div class="testimonial-author">
                         <div class="testimonial-avatar" aria-hidden="true">MB</div>
                         <div>
                             <div class="testimonial-name">Maria Ines Barrero</div>
-                            <div class="testimonial-location" data-es="Rese&ntilde;a de Google" data-en="Rese&ntilde;a original de Google">Rese&ntilde;a de Google</div>
+                            <div class="testimonial-location" data-es="Ver en Google &#8599;" data-en="See it on Google &#8599;">Ver en Google &#8599;</div>
                         </div>
                     </div>
-                </div>
-                <div class="testimonial-card review-card review-extra">
+                </a>
+                <a class="testimonial-card review-card" href="https://www.google.com/maps/search/?api=1&amp;query=Moritas%20Estudio%20de%20Belleza&amp;query_place_id=ChIJT-CHQ1f1OI4RYqMkLMhXJBc" target="_blank" rel="noopener noreferrer" aria-label="Leer la reseña de Luz Nidia Martinez Betancurt en Google">
                     <div class="testimonial-stars" role="img" aria-label="5 de 5 estrellas">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
                     <p class="testimonial-text" lang="es">Excelente atención</p>
                     <div class="testimonial-author">
                         <div class="testimonial-avatar" aria-hidden="true">LB</div>
                         <div>
                             <div class="testimonial-name">Luz Nidia Martinez Betancurt</div>
-                            <div class="testimonial-location" data-es="Rese&ntilde;a de Google" data-en="Rese&ntilde;a original de Google">Rese&ntilde;a de Google</div>
+                            <div class="testimonial-location" data-es="Ver en Google &#8599;" data-en="See it on Google &#8599;">Ver en Google &#8599;</div>
                         </div>
                     </div>
+                </a>
                 </div>
             </div>
             <div class="reviews-actions">
-                <button type="button" class="btn btn-secondary" id="reviewsToggle" aria-controls="reviewsGrid" aria-expanded="false" data-es="Ver las 18 rese&ntilde;as" data-en="See all 18 reviews" data-es-less="Ver menos rese&ntilde;as" data-en-less="Show fewer reviews">Ver las 18 rese&ntilde;as</button>
                 <a href="https://www.google.com/maps/search/?api=1&amp;query=Moritas%20Estudio%20de%20Belleza&amp;query_place_id=ChIJT-CHQ1f1OI4RYqMkLMhXJBc" class="reviews-google-link" target="_blank" rel="noopener noreferrer" data-es="Ver todas en Google &rarr;" data-en="See them all on Google &rarr;">Ver todas en Google &rarr;</a>
             </div>
             <!-- REVIEWS:END -->
@@ -3118,22 +3100,22 @@
             });
         }
 
-        // ===== RESEÑAS: mostrar / ocultar las que no están destacadas =====
+        // ===== RESEÑAS: fila continua. Se clona una vez para que el loop no tenga cortes; los clones no se leen ni se enfocan =====
         (function() {
-            const btn = document.getElementById('reviewsToggle');
-            const grid = document.getElementById('reviewsGrid');
-            if (!btn || !grid) return;
-            btn.addEventListener('click', () => {
-                const open = grid.classList.toggle('expanded');
-                btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-                ['es', 'en'].forEach(l => {
-                    const label = btn.getAttribute('data-' + l);
-                    btn.setAttribute('data-' + l, btn.getAttribute('data-' + l + '-less'));
-                    btn.setAttribute('data-' + l + '-less', label);
-                });
-                btn.innerHTML = btn.getAttribute('data-' + currentLang);
-                if (!open) document.getElementById('testimonios').scrollIntoView({ behavior: 'smooth' });
+            const box = document.getElementById('reviewsMarquee');
+            const track = document.getElementById('reviewsGrid');
+            if (!box || !track || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+            Array.from(track.children).forEach(c => {
+                const k = c.cloneNode(true);
+                k.setAttribute('aria-hidden', 'true'); k.tabIndex = -1;
+                track.appendChild(k);
             });
+            const setSpeed = () => track.style.setProperty('--reviews-dur', Math.round(track.scrollWidth / 2 / 38) + 's');
+            setSpeed(); window.addEventListener('resize', setSpeed);
+            box.classList.add('is-ready');
+            let t;
+            box.addEventListener('touchstart', () => { clearTimeout(t); box.classList.add('is-paused'); }, { passive: true });
+            box.addEventListener('touchend', () => { t = setTimeout(() => box.classList.remove('is-paused'), 3000); }, { passive: true });
         })();
 
         // ===== DARK MODE =====

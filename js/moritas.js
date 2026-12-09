@@ -86,6 +86,7 @@
         var h = a.href;
         if (h.indexOf('wa.me/') > -1) track('generate_lead', a, { method: 'whatsapp' });
         else if (h.indexOf('writereview') > -1 || /\/resena\/?$/.test(a.pathname)) track('review_click', a);
+        else if (a.closest('.review-card, .reviews-google-link')) track('review_read', a);
         else if (h.indexOf('/maps/dir/') > -1 || h.indexOf('/maps/search/') > -1) track('directions_click', a, { map: 'google' });
         else if (h.indexOf('waze.com/') > -1) track('directions_click', a, { map: 'waze' });
         else if (h.indexOf('instagram.com') > -1) track('instagram_click', a);
