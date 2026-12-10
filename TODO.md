@@ -40,7 +40,7 @@ Además, en todo el sitio:
 - **Portada.** Bloque «Zona de atención» en Ubicación, textos de la introducción ampliados (en español y en inglés) y enlaces nuevos en la introducción y en el pie de página.
 - **Pie de página** de todas las subpáginas, **sitemap** y **llms.txt** actualizados con las dos páginas nuevas.
 
-Pendiente: enviar por IndexNow las URL nuevas y las cambiadas después del despliegue, y pedir en Search Console la indexación de las dos páginas nuevas.
+Publicado el 10 de diciembre y revisado en vivo (sin errores en celular ni en escritorio). Las URL nuevas y las cambiadas ya se enviaron por IndexNow. Pendiente: pedir en Search Console (Inspección de URL → Solicitar indexación) las dos páginas nuevas.
 
 ## Datos que faltan de Nata (no se inventaron)
 
