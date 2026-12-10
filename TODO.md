@@ -44,9 +44,9 @@ Publicado el 10 de diciembre y revisado en vivo (sin errores en celular ni en es
 
 ## Datos que faltan de Nata (no se inventaron)
 
-1. **Quién te atiende** (para después). Foto, nombre y formación o cursos, para una sección de equipo.
-2. **Preguntas de salud.** Que lea las respuestas sobre alergias y embarazo.
-3. **Medios de pago.** Confirmar si recibe Daviplata (se quitó por ahora).
+1. **Quién te atiende** (se discute después). Foto, nombre y formación o cursos, para una sección de equipo.
+
+Resuelto el 10 de diciembre: se hacen pruebas de alergia antes del servicio (la clienta la pide al agendar); si está en embarazo debe informarlo para ajustar los materiales y hacer pruebas adicionales (pregunta de la home en español e inglés, términos, lash lifting, guía "Cómo prepararte", Novias y `llms.txt`). Daviplata no, por ahora.
 
 ## Para hacer una vez en Google Analytics 4
 
