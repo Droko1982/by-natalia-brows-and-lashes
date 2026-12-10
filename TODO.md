@@ -26,6 +26,22 @@
 - **Fotos reales de Nata** en cada servicio: laminado con color y con sombreado, extensiones efecto húmedo, anime, natural y pestañina, lifting con laminado, diseño con medición y sin color, y su foto nueva en "Sobre nosotras". La foto de la chica de blusa amarilla ya no aparece como laminado (era de extensiones). Galería de efectos reales en la guía de efectos.
 - **Sección "Nuestro espacio"** después de "Sobre nosotras": espacio limpio, herramientas desinfectadas e insumos de calidad, con el video del estudio (se reproduce sin sonido al llegar a él), Nata trabajando y la fachada. Los videos con gorro de Navidad no se usaron porque se ven viejos después de diciembre; están en la carpeta `dic 2026` del cliente.
 
+## Lo que se hizo el 10 de diciembre: SEO por anillos
+
+El sitio ahora apunta a tres niveles de búsqueda, en este orden de importancia:
+
+1. **Armenia y todo el Quindío (lo principal).** `/cejas-y-pestanas-quindio/` ahora tiene una sección «Municipio por municipio» con los 12 municipios, barrios del norte, centro y sur de Armenia, los corregimientos (El Caimo, Barcelona, La Virginia, Quebrada Negra, Pueblo Tapao) y un enlace «Ver ruta» de Google Maps para cada uno. Además, 4 preguntas frecuentes nuevas, entre ellas la de que no hay domicilio. El título nombra «los 12 municipios».
+2. **Eje Cafetero (segundo nivel).** Página nueva `/cejas-y-pestanas-eje-cafetero/` para Pereira, Dosquebradas, Santa Rosa de Cabal, Cartago, Alcalá, Ulloa, Caicedonia, Sevilla, Cajamarca, Ibagué y Manizales. Dice claramente que solo hay un estudio, en Armenia. Los tiempos son rangos aproximados, porque las fuentes no coinciden, y cada ciudad tiene «Ver ruta» con el tiempo real.
+3. **Personas de visita desde todo el país (tercer nivel).** Página nueva `/de-visita-en-el-quindio/` para turistas y para quienes visitan a su familia: qué servicio dura todo el viaje, cómo agendar antes de llegar, tiempos desde el terminal, Salento, Filandia y los parques, cuidados con piscina y termales, precios y un resumen en inglés.
+
+Además, en todo el sitio:
+- **Datos estructurados.** La zona de atención (`areaServed`) ahora es la misma en todas las páginas: los 12 municipios del Quindío, Risaralda, el norte del Valle, Cajamarca, el Eje Cafetero y Colombia.
+- **Preguntas frecuentes.** En las 4 páginas de servicio, la pregunta de otros municipios nombra los 12 municipios, el Eje Cafetero y a las visitantes, con enlaces. La portada tiene una pregunta nueva sobre clientas de otros municipios y ciudades.
+- **Portada.** Bloque «Zona de atención» en Ubicación, textos de la introducción ampliados (en español y en inglés) y enlaces nuevos en la introducción y en el pie de página.
+- **Pie de página** de todas las subpáginas, **sitemap** y **llms.txt** actualizados con las dos páginas nuevas.
+
+Pendiente: enviar por IndexNow las URL nuevas y las cambiadas después del despliegue, y pedir en Search Console la indexación de las dos páginas nuevas.
+
 ## Datos que faltan de Nata (no se inventaron)
 
 1. **Quién te atiende** (para después). Foto, nombre y formación o cursos, para una sección de equipo.
@@ -51,7 +67,7 @@
 ## Mantenimiento del sitio
 
 - **Promo.** Para cambiar la de enero o crear otra: bloque `PROMO` de `js/moritas.js` (texto y fechas) y sección 4 de `/terminos/`. Siempre las dos.
-- **Precios.** Aparecen en `index.html` (tarjetas, filas, formulario y JSON-LD), en cada subpágina, en `/blog/precios-cejas-y-pestanas-armenia/`, en la tabla y el formulario de `/novias-y-eventos/` y en `llms.txt`. Si cambian, hay que cambiarlos en todos.
+- **Precios.** Aparecen en `index.html` (tarjetas, filas, formulario y JSON-LD), en cada subpágina, en `/blog/precios-cejas-y-pestanas-armenia/`, en la tabla y el formulario de `/novias-y-eventos/`, en la tabla de precios y el resumen en inglés de `/de-visita-en-el-quindio/`, en las tarjetas y textos de `/cejas-y-pestanas-quindio/` y `/cejas-y-pestanas-eje-cafetero/` y en `llms.txt`. Si cambian, hay que cambiarlos en todos.
 - **Reseñas.** Para agregar reseñas nuevas, se copian tal cual en `data/reviews.json` y se ejecuta `python tools/render_reviews.py` (con `--check` solo verifica). Si la calificación deja de ser 5,0, se cambia `averageRating`. Mostrar las reseñas automáticamente necesitaría una clave de la API de Google Places con facturación; por ahora no vale la pena.
 - **IndexNow.** Después de cada despliegue con páginas nuevas o cambiadas, enviar las URL (clave en la raíz del sitio).
 - **Archivos públicos.** GitHub Pages publica todo el repositorio, así que este `TODO.md`, `data/`, `js/` y `tools/` también quedan accesibles por URL.

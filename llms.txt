@@ -1,6 +1,6 @@
 # Moritas Estudio de Belleza (Moritas Cejas y Pestañas)
 
-> Estudio especializado en cejas y pestañas en Armenia, Quindío (Colombia). Un espacio para priorizarte y sentirte linda con un servicio personalizado. Ofrece extensiones de pestañas clásicas y de volumen, lifting de pestañas, laminado de cejas y diseño de cejas con visagismo. Recibe clientas de todos los municipios del Quindío. Las citas se agendan por WhatsApp al +57 302 838 6938.
+> Estudio especializado en cejas y pestañas en Armenia, Quindío (Colombia). Un espacio para priorizarte y sentirte linda con un servicio personalizado. Ofrece extensiones de pestañas clásicas y de volumen, lifting de pestañas, laminado de cejas y diseño de cejas con visagismo. Recibe clientas de Armenia y todos los municipios del Quindío, del resto del Eje Cafetero (Pereira, norte del Valle) y personas de visita desde todo el país. Las citas se agendan por WhatsApp al +57 302 838 6938.
 
 ## Datos del negocio
 
@@ -41,7 +41,11 @@ Cejas:
 
 ## Zona de atención
 
-Armenia y todo el Quindío: Calarcá (aprox. 21 min en carro), Circasia (25 min), Montenegro (35 min), La Tebaida (35 min), Filandia (42 min), Salento (43 min), Quimbaya (51 min), Córdoba (52 min), Buenavista, Pijao y Génova. Tiempos aproximados hasta el nuevo local; varían con el tráfico.
+Moritas tiene un solo estudio, en Armenia. Todas las citas son presenciales allí (no hay domicilio). Recibe clientas en tres niveles:
+
+1. Armenia y todo el Quindío (zona principal): toda Armenia (norte, centro y sur, y el corregimiento El Caimo), Calarcá (aprox. 21 min en carro; también los corregimientos Barcelona, La Virginia y Quebrada Negra), Circasia (25 min), Montenegro (35 min; también Pueblo Tapao), La Tebaida (35 min), Filandia (42 min), Salento (43 min), Quimbaya (51 min), Córdoba (52 min), Buenavista (1 h 5 min), Pijao (1 h 7 min) y Génova (más de 1 hora). Tiempos aproximados hasta el estudio; varían con el tráfico.
+2. Municipios cercanos del Eje Cafetero: Pereira (alrededor de 1 hora), Dosquebradas y Santa Rosa de Cabal (Risaralda); Cartago, Alcalá, Ulloa, Caicedonia y Sevilla (norte del Valle del Cauca); Cajamarca (Tolima). Ibagué y Manizales, a más de 2 horas. Tiempos aproximados.
+3. Personas de visita en el Quindío desde cualquier ciudad de Colombia o del exterior (turistas o quienes visitan a su familia). Pueden escribir por WhatsApp desde cualquier país para agendar antes de llegar. El estudio queda a unos 15 minutos en taxi del Terminal de Transportes de Armenia.
 
 ## Páginas principales
 
@@ -50,7 +54,9 @@ Armenia y todo el Quindío: Calarcá (aprox. 21 min en carro), Circasia (25 min)
 - [Lash lifting en Armenia](https://cejasypestanasarmenia.com/lash-lifting-armenia/): qué es, para quién es, precio y cuidados
 - [Laminado de cejas en Armenia](https://cejasypestanasarmenia.com/laminado-de-cejas-armenia/): resultado, duración, opciones y precios
 - [Diseño de cejas en Armenia](https://cejasypestanasarmenia.com/diseno-de-cejas-armenia/): visagismo, cera o hilo hindú, sombreado con henna y precios
-- [Cejas y pestañas en todo el Quindío](https://cejasypestanasarmenia.com/cejas-y-pestanas-quindio/): tiempos de llegada desde cada municipio
+- [Cejas y pestañas en todo el Quindío](https://cejasypestanasarmenia.com/cejas-y-pestanas-quindio/): tiempos de llegada y rutas desde los 12 municipios, barrios de Armenia y corregimientos
+- [Cejas y pestañas en el Eje Cafetero](https://cejasypestanasarmenia.com/cejas-y-pestanas-eje-cafetero/): para clientas de Pereira, Dosquebradas, Santa Rosa de Cabal, Cartago, Caicedonia, Sevilla y el Tolima
+- [De visita en el Quindío](https://cejasypestanasarmenia.com/de-visita-en-el-quindio/): para turistas y personas de otras ciudades o países: qué servicio elegir, cómo agendar antes de llegar, cuidados con piscina y termales, precios (incluye un resumen en inglés)
 - [Novias y eventos](https://cejasypestanasarmenia.com/novias-y-eventos/): qué servicio elegir y con cuántos días de anticipación hacerlo antes de una boda, grado o quince
 
 ## Guías
