@@ -52,7 +52,7 @@ Publicado el 10 de diciembre y revisado en vivo (sin errores en celular ni en es
 - **Imagen para compartir** (`twitter:image`) en todas las subpáginas, **sitemap** con las 7 URL nuevas (24 en total) y **llms.txt** con las guías nuevas, la página en inglés y una sección de sinónimos (pelo a pelo = clásicas, lifting = lash lifting, etc.).
 - **Revisión de errores:** sin enlaces ni imágenes rotas, sin anclas rotas, HTML bien cerrado, 76 scripts sin errores de sintaxis, datos estructurados válidos, reseñas iguales a `data/reviews.json`, sin errores de consola en Chrome. En el sitio publicado: todas las URL del sitemap responden 200, `http` y `www` redirigen bien y el 404 funciona.
 
-Pendiente después de publicar: enviar las URL nuevas y cambiadas por IndexNow y pedir indexación en Search Console (las 7 nuevas y las dos del 10 de diciembre).
+Publicado el 18 de diciembre y revisado en vivo (las 24 URL del sitemap responden 200); las 24 se enviaron por IndexNow. Pendiente: pedir indexación en Search Console (las 7 nuevas y las dos del 10 de diciembre).
 
 ## Datos que faltan de Nata (no se inventaron)
 
