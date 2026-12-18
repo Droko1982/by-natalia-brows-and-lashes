@@ -1,4 +1,4 @@
-# Pendientes del sitio (actualizado el 8 de diciembre de 2026)
+# Pendientes del sitio (actualizado el 18 de diciembre de 2026)
 
 ## Lo que se hizo el 6 de diciembre para conseguir más citas
 
@@ -42,6 +42,18 @@ Además, en todo el sitio:
 
 Publicado el 10 de diciembre y revisado en vivo (sin errores en celular ni en escritorio). Las URL nuevas y las cambiadas ya se enviaron por IndexNow. Pendiente: pedir en Search Console (Inspección de URL → Solicitar indexación) las dos páginas nuevas.
 
+## Lo que se hizo el 18 de diciembre: ampliación de SEO y revisión de errores
+
+- **6 guías nuevas** (en `/blog/`): pestañas pelo a pelo o volumen, depilación de cejas con hilo o cera, cuidados del lash lifting y del laminado, henna para cejas, forma de cejas según tu rostro y glosario de cejas y pestañas. Solo usan datos que ya estaban en el sitio (precios, duraciones y cuidados).
+- **Página en inglés** `/en/`: servicios, precios, cómo agendar, ubicación, tiempos desde Salento y Filandia y preguntas frecuentes. La portada y `/en/` se enlazan entre sí con `hreflang`.
+- **Portada:** título más corto (el anterior tenía 104 caracteres y Google lo cortaba), preguntas frecuentes de los datos estructurados con tildes y signos (antes decían «Cuanto», «pestanas», «danan») e iguales a las que se ven, fila «Más guías» y enlace «English» en el pie. Se quitaron de `keywords` las dos frases con «mejor».
+- **Descripciones** de Quindío, Eje Cafetero, De visita, Precios y Términos recortadas a menos de 160 caracteres para que Google no las corte.
+- **Enlaces internos:** cada página de servicio enlaza sus guías nuevas; el pie de las 4 páginas de servicio ahora enlaza Eje Cafetero y De visita (no lo hacía); todos los pies enlazan «English»; el blog tiene la sección «Más guías» y datos estructurados con la lista de guías.
+- **Imagen para compartir** (`twitter:image`) en todas las subpáginas, **sitemap** con las 7 URL nuevas (24 en total) y **llms.txt** con las guías nuevas, la página en inglés y una sección de sinónimos (pelo a pelo = clásicas, lifting = lash lifting, etc.).
+- **Revisión de errores:** sin enlaces ni imágenes rotas, sin anclas rotas, HTML bien cerrado, 76 scripts sin errores de sintaxis, datos estructurados válidos, reseñas iguales a `data/reviews.json`, sin errores de consola en Chrome. En el sitio publicado: todas las URL del sitemap responden 200, `http` y `www` redirigen bien y el 404 funciona.
+
+Pendiente después de publicar: enviar las URL nuevas y cambiadas por IndexNow y pedir indexación en Search Console (las 7 nuevas y las dos del 10 de diciembre).
+
 ## Datos que faltan de Nata (no se inventaron)
 
 1. **Quién te atiende** (se discute después). Foto, nombre y formación o cursos, para una sección de equipo.
@@ -67,11 +79,11 @@ Resuelto el 10 de diciembre: se hacen pruebas de alergia antes del servicio (la 
 ## Mantenimiento del sitio
 
 - **Promo.** Para cambiar la de enero o crear otra: bloque `PROMO` de `js/moritas.js` (texto y fechas) y sección 4 de `/terminos/`. Siempre las dos.
-- **Precios.** Aparecen en `index.html` (tarjetas, filas, formulario y JSON-LD), en cada subpágina, en `/blog/precios-cejas-y-pestanas-armenia/`, en la tabla y el formulario de `/novias-y-eventos/`, en la tabla de precios y el resumen en inglés de `/de-visita-en-el-quindio/`, en las tarjetas y textos de `/cejas-y-pestanas-quindio/` y `/cejas-y-pestanas-eje-cafetero/` y en `llms.txt`. Si cambian, hay que cambiarlos en todos.
+- **Precios.** Aparecen en `index.html` (tarjetas, filas, formulario y JSON-LD), en cada subpágina, en `/blog/precios-cejas-y-pestanas-armenia/`, en la tabla y el formulario de `/novias-y-eventos/`, en la tabla de precios y el resumen en inglés de `/de-visita-en-el-quindio/`, en las tarjetas y textos de `/cejas-y-pestanas-quindio/` y `/cejas-y-pestanas-eje-cafetero/` en `/en/`, en las guías nuevas del blog (pelo a pelo o volumen, hilo o cera, cuidados del lifting y el laminado, henna, cejas según tu rostro y glosario) y en `llms.txt`. Si cambian, hay que cambiarlos en todos.
 - **Reseñas.** Para agregar reseñas nuevas, se copian tal cual en `data/reviews.json` y se ejecuta `python tools/render_reviews.py` (con `--check` solo verifica). Si la calificación deja de ser 5,0, se cambia `averageRating`. Mostrar las reseñas automáticamente necesitaría una clave de la API de Google Places con facturación; por ahora no vale la pena.
 - **IndexNow.** Después de cada despliegue con páginas nuevas o cambiadas, enviar las URL (clave en la raíz del sitio).
 - **Archivos públicos.** GitHub Pages publica todo el repositorio, así que este `TODO.md`, `data/`, `js/` y `tools/` también quedan accesibles por URL.
-- **Inglés.** Solo existe en la home (botón ES/EN). Las subpáginas y el blog están solo en español.
+- **Inglés.** La home tiene el botón ES/EN y existe la página `/en/` (resumen completo en inglés, con precios, horario y dirección: si cambian, hay que cambiarlos allí también). Las demás subpáginas y el blog están solo en español.
 
 ## Ya resuelto antes (1 de diciembre)
 

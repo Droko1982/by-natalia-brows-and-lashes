@@ -322,3 +322,8 @@ img[src$="/gallery-5.webp"] { object-position: 26% 27%; }
 img[src$="/service-diseno.webp"] { object-position: 74% 42%; }
 img[src$="/diseno-medicion.webp"] { object-position: 100% 42%; }
 img[src$="/diseno-sin-color.webp"] { object-position: 50% 45%; }
+
+/* Glosario y listas de definiciones */
+.prose dl { margin: 0 0 24px; }
+.prose dt { margin-top: 16px; color: var(--text-primary); }
+.prose dd { margin: 4px 0 0; color: var(--text-secondary); }
