@@ -57,6 +57,7 @@
       "name": "Mauricio Rodríguez",
       "rating": 5,
       "featured": false,
+      "hidden": true,
       "text": "Muy Buen servicio. La novia quedó feliz.. Gracias."
     },
     {

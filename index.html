@@ -2014,6 +2014,187 @@
         img[src$="/service-diseno.webp"] { object-position: 74% 42%; }
         img[src$="/diseno-medicion.webp"] { object-position: 100% 42%; }
         img[src$="/diseno-sin-color.webp"] { object-position: 50% 45%; }
+
+        /* ============ PREGUNTAS FRECUENTES con <details> (misma apariencia de antes) ============ */
+        .faq-item summary { list-style: none; line-height: normal; }
+        .faq-item summary::-webkit-details-marker { display: none; }
+        .faq-item[open] .faq-icon { transform: rotate(45deg); }
+        .faq-answer { max-height: none; overflow: visible; }
+        .faq-item summary:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+        /* Elementos que solo existen en celular */
+        .hero-rating, .m-more-btn { display: none; }
+
+        /* ============ MÓVIL COMPACTO (hasta 768px): primera pantalla con el botón de agendar y portada más corta.
+           El escritorio no cambia: todo lo de aquí vive dentro de este bloque. ============ */
+        @media (max-width: 768px) {
+            /* Orden de las secciones en celular: inicio, servicios, precios, resultados, reseñas, reserva, ubicación y luego el resto */
+            body { display: flex; flex-direction: column; }
+            body > * { min-width: 0; }
+            .services { order: 1; } .pricing { order: 2; } .before-after { order: 3; } .testimonials { order: 4; }
+            .booking { order: 5; } .location { order: 6; } .about { order: 7; } .studio { order: 8; } .process { order: 9; }
+            .instagram-section { order: 10; } .guides { order: 11; } .faq { order: 12; } .intro-seo { order: 13; }
+            .cta { order: 14; } body > footer { order: 15; }
+
+            section { padding: 28px 0; }
+            .section-header { margin-bottom: 16px; }
+            .section-tag { margin-bottom: 8px; }
+            .section-title { margin-bottom: 8px; }
+            .section-subtitle { font-size: 1rem; line-height: 1.55; }
+            /* Frases de apoyo bajo los títulos: siguen en el HTML, pero en celular no ocupan pantalla */
+            .services .section-subtitle, .pricing .section-subtitle, .before-after .section-subtitle, .process .section-subtitle,
+            .guides .section-subtitle, .location .section-subtitle { display: none; }
+
+            /* --- Primera pantalla: título, frase, calificación, botón y después la foto --- */
+            .hero { padding: 90px 0 26px; min-height: 0; }
+            .hero-grid { display: flex; flex-direction: column; align-items: center; gap: 0; text-align: center; }
+            .hero-content { display: contents; }
+            .hero-badge { order: 1; margin-bottom: 12px; }
+            .hero h1 { order: 2; margin-bottom: 8px; }
+            .hero-subtitle { order: 3; margin: 0 auto 8px; font-size: 1rem; line-height: 1.55; font-weight: 400; }
+            .hero-sub-more { display: none; }
+            .hero-rating {
+                order: 4; display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; justify-content: center;
+                margin-bottom: 12px; padding: 4px 6px; font-size: 1rem; font-weight: 500; color: var(--text-primary); text-decoration: none;
+            }
+            .hero-rating-stars { color: var(--star); letter-spacing: 1px; }
+            .hero-rating span:last-child { color: var(--text-accent); text-decoration: underline; text-underline-offset: 3px; }
+            .hero-buttons { order: 5; flex-direction: column; align-items: center; gap: 4px; width: 100%; }
+            .hero-buttons .btn-primary { width: min(100%, 340px); justify-content: center; padding: 16px 24px; font-size: 1rem; }
+            .hero-buttons .btn-instagram {
+                background: none; box-shadow: none; color: var(--text-accent); padding: 10px 12px; font-size: 0.9rem; font-weight: 600;
+            }
+            .hero-buttons .btn-instagram:hover { transform: none; box-shadow: none; text-decoration: underline; }
+            .hero-visual { order: 6; margin: 14px 0 38px; }
+            .hero-stats { order: 7; width: 100%; margin-top: 0; padding-top: 12px; gap: 8px; }
+            .hero-stats .stat-number { font-size: 1.35rem; line-height: 1.2; }
+            .hero-stats .stat-label { margin-top: 0; }
+
+            /* --- Sellos de confianza: una sola fila que se desliza --- */
+            .trust-bar { padding: 10px 0; }
+            .trust-items { flex-wrap: nowrap; justify-content: flex-start; gap: 18px; overflow-x: auto; margin: 0 -24px; padding: 2px 24px; scrollbar-width: none; }
+            .trust-items::-webkit-scrollbar { display: none; }
+            .trust-item { flex: 0 0 auto; gap: 8px; }
+            .trust-icon { width: 32px; height: 32px; border-radius: 10px; }
+
+            /* --- Carruseles horizontales --- */
+            .mobile-scroller, .services-grid, .process-steps {
+                display: flex !important; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px;
+                margin: 0 -24px; padding: 4px 24px 10px; scroll-padding: 0 24px; max-width: none;
+                scrollbar-width: none; -webkit-overflow-scrolling: touch;
+            }
+            .mobile-scroller::-webkit-scrollbar, .services-grid::-webkit-scrollbar, .process-steps::-webkit-scrollbar { display: none; }
+            .mobile-scroller > *, .services-grid > * { flex: 0 0 min(84%, 330px); scroll-snap-align: start; }
+            .gallery-grid.mobile-scroller > * { flex-basis: min(46%, 220px); }
+            .studio-grid.mobile-scroller { justify-content: flex-start; }
+            .studio-grid.mobile-scroller > .studio-item { flex: 0 0 min(45%, 230px); scroll-snap-align: start; }
+            .guides-grid.mobile-scroller > * { flex-basis: min(68%, 280px); }
+            .process-steps > * { flex: 0 0 min(46%, 200px); scroll-snap-align: start; }
+
+            /* --- Servicios: tarjeta compacta (foto a la izquierda), en carrusel --- */
+            .service-card { display: grid; grid-template-columns: 96px 1fr; column-gap: 12px; padding: 12px; text-align: left; align-items: start; }
+            .service-card > * { grid-column: 2; }
+            .service-card .service-img { grid-column: 1; grid-row: 1 / span 5; width: 96px; height: 100%; min-height: 150px; margin: 0; border-radius: 12px; }
+            .service-card h3 { font-size: 1.05rem; margin: 2px 0 4px; }
+            .service-card p { font-size: 0.8rem; line-height: 1.5; margin-bottom: 6px; }
+            .service-price { justify-self: start; padding: 4px 12px; font-size: 0.74rem; }
+            .service-actions { justify-content: flex-start; gap: 10px; margin-top: 6px; }
+            .service-card:hover { transform: none; }
+
+            /* --- Precios: una fila por servicio con su botón --- */
+            .pricing-grid { grid-template-columns: 1fr; gap: 12px; }
+            .pricing-card { padding: 16px 16px 12px; }
+            .pricing-card:hover { transform: none; }
+            .pricing-card h3 { font-size: 1.2rem; margin-bottom: 2px; }
+            .pricing-card > p { display: none; }
+            .pricing-list { margin: 4px 0 6px; }
+            .pricing-list li { padding: 7px 0; gap: 8px; font-size: 0.9rem; line-height: 1.3; }
+            .pricing-list li::before { display: none; }
+            .pl-end { flex-direction: row; align-items: center; gap: 8px; }
+            .pl-book { padding: 8px 14px; font-size: 0.78rem; }
+            .pricing-card > .btn { margin-top: 6px !important; padding: 12px 16px; }
+            .pricing-card:first-child > .btn { display: none; }
+            .pricing-badge { top: -11px; }
+
+            /* --- Resultados y reseñas --- */
+            .ba-slider-container img, .ba-slider-after, .ba-video-item video, .ba-video-item img { height: 240px; }
+            .reviews-score { margin-bottom: 8px; }
+            .reviews-actions { margin-top: 8px; }
+            .google-reviews { margin-top: 12px; padding: 12px 14px; gap: 8px; flex-direction: column; align-items: stretch; }
+            .gr-icon, .gr-label { display: none; }
+            .gr-actions { flex-direction: row; gap: 8px; }
+            .gr-actions .btn { flex: 1; width: auto; justify-content: center; padding: 11px 8px; font-size: 0.82rem; }
+
+            /* --- Reserva --- */
+            .booking-grid { gap: 14px; }
+            .booking-points { margin-top: 8px; gap: 4px; }
+            /* Horario y dirección están en «Ubicación», que en celular va justo debajo */
+            .booking-points li:nth-child(-n+3) { display: none; }
+            .booking-form { padding: 14px 16px; gap: 6px; }
+            .booking-row { grid-template-columns: 1fr 1fr; gap: 10px; }
+            .booking-form input, .booking-form select { min-width: 0; }
+            .booking-row input, .booking-row select { padding-left: 10px; padding-right: 4px; }
+
+            /* --- Ubicación --- */
+            .location-grid { gap: 14px; }
+            .location-info h3 { display: none; }
+            .location-detail { padding: 9px 0; gap: 12px; }
+            .location-icon { width: 36px; height: 36px; border-radius: 11px; }
+            .location-actions { margin-top: 10px; gap: 8px; }
+            .location-actions .btn { padding: 12px 10px; }
+            .location-actions .btn:last-child { display: none; }
+            .location-map { aspect-ratio: 16 / 9; }
+            /* El enlace a Instagram ya está en la portada, la galería y el pie */
+            .location-info > .location-detail:nth-of-type(3) { display: none; }
+
+            /* --- Sobre nosotras e introducción: resumen de 3 líneas con «Leer más» --- */
+            .about-grid { gap: 16px; }
+            .about-image-placeholder { max-height: 230px; }
+            .about-float-card { display: none; }
+            .about-seal { top: -14px; left: -6px; width: 84px; height: 84px; }
+            .about-content h2 { margin-bottom: 8px; }
+            .m-more { position: relative; max-height: 4.95em; overflow: hidden; font-size: 1rem; line-height: 1.65; }
+            .m-more p { font-size: inherit !important; line-height: inherit !important; }
+            .m-more:not(.open)::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1.65em; background: linear-gradient(to bottom, transparent, var(--bg-secondary)); pointer-events: none; }
+            .m-more.open { max-height: none; }
+            .m-more-btn {
+                display: inline-block; background: none; border: 0; padding: 8px 4px; margin: 2px 0 6px; cursor: pointer;
+                font: inherit; font-size: 1rem; font-weight: 600; color: var(--text-accent); text-decoration: underline; text-underline-offset: 3px;
+            }
+            .m-more-btn[hidden] { display: none; }
+            .about-features { margin: 12px 0; }
+            .intro-seo { padding: 26px 0 !important; }
+            .intro-seo h2 { margin-bottom: 8px !important; }
+
+            /* --- Proceso, galería y guías --- */
+            .process-step { padding: 0 4px; }
+            .step-number { margin-bottom: 10px; }
+            .instagram-handle { display: none; }
+            .instagram-cta { margin-top: 12px; }
+            .guides-grid { max-width: none; }
+            .guide-card img { height: 130px; }
+            .guide-card > div { padding: 12px 14px 14px; }
+            .guide-card h3 { font-size: 1.02rem; margin-bottom: 4px; }
+            .guide-more { margin-top: 8px; }
+            .guides-more { margin-top: 10px !important; }
+
+            /* --- Preguntas frecuentes: 5 a la vista y el resto con un toque --- */
+            .faq-item { margin-bottom: 8px; }
+            .faq-question { padding: 13px 14px; font-size: 1rem; line-height: 1.35; gap: 10px; }
+            .faq-answer p { padding: 0 14px 14px; font-size: 1rem; line-height: 1.6; }
+            .faq-grid:not(.show-all) .faq-extra { display: none; }
+            .faq-more-btn { display: block; margin: 6px auto 0; }
+
+            /* --- Cierre y pie --- */
+            .cta { padding: 30px 0; }
+            .cta-seal { display: none; }
+            .cta p { margin-bottom: 16px; }
+            .cta-buttons { gap: 6px; }
+            .btn-cta-outline { border: 0; background: none; padding: 8px 12px; }
+            footer { padding: 26px 0 24px; }
+            .footer-grid { gap: 16px; margin-bottom: 14px; }
+            .footer-grid > .footer-links:last-child { grid-column: 1 / -1; }
+            .footer-grid > .footer-links:last-child ul { display: flex; flex-wrap: wrap; gap: 4px 18px; }
+        }
     </style>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-8YPLM0EDCZ');(function(){var d=0;function l(){if(d)return;d=1;var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-8YPLM0EDCZ';document.head.appendChild(s);}['pointerdown','keydown','scroll','touchstart'].forEach(function(t){addEventListener(t,l,{once:true,passive:true});});addEventListener('load',function(){setTimeout(l,3500);});})();</script><script src="/js/moritas.js" defer></script></head>
 <body>
@@ -2096,9 +2277,8 @@
                     <span data-es="Cejas y Pesta&ntilde;as" data-en="Brows &amp; Lashes">Cejas y Pesta&ntilde;as</span><br>
                     <em data-es="en Armenia, Quind&iacute;o" data-en="in Armenia, Quind&iacute;o">en Armenia, Quind&iacute;o</em>
                 </h1>
-                <p class="hero-subtitle" data-es="Un espacio para priorizarte y sentirte linda con un servicio personalizado. Extensiones de pesta&ntilde;as, lash lifting, laminado y dise&ntilde;o de cejas en Moritas Estudio de Belleza." data-en="A space to prioritize yourself and feel beautiful with personalized service. Lash extensions, lash lifting, brow lamination and brow design at Moritas Beauty Studio.">
-                    Un espacio para priorizarte y sentirte linda con un servicio personalizado. Extensiones de pesta&ntilde;as, lash lifting, laminado y dise&ntilde;o de cejas en Moritas Estudio de Belleza.
-                </p>
+                <p class="hero-subtitle"><span data-es="Un espacio para priorizarte y sentirte linda con un servicio personalizado." data-en="A space to prioritize yourself and feel beautiful with personalized service.">Un espacio para priorizarte y sentirte linda con un servicio personalizado.</span> <span class="hero-sub-more" data-es="Extensiones de pesta&ntilde;as, lash lifting, laminado y dise&ntilde;o de cejas en Moritas Estudio de Belleza." data-en="Lash extensions, lash lifting, brow lamination and brow design at Moritas Beauty Studio.">Extensiones de pesta&ntilde;as, lash lifting, laminado y dise&ntilde;o de cejas en Moritas Estudio de Belleza.</span></p>
+                <a class="hero-rating reviews-google-link" href="https://www.google.com/maps/search/?api=1&amp;query=Moritas%20Estudio%20de%20Belleza&amp;query_place_id=ChIJT-CHQ1f1OI4RYqMkLMhXJBc" target="_blank" rel="noopener noreferrer"><span class="hero-rating-stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span> <strong>5,0</strong> <span data-es="en Google &middot; Ver rese&ntilde;as" data-en="on Google &middot; See reviews">en Google &middot; Ver rese&ntilde;as</span></a>
                 <div class="hero-buttons">
                     <a href="https://wa.me/573028386938?text=Hola%20Moritas%20%F0%9F%AB%90%E2%9C%A8%20quiero%20agendar%20una%20cita" class="btn btn-primary" target="_blank" rel="noopener noreferrer">
                         <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
@@ -2169,12 +2349,15 @@
     </div>
 
     <!-- INTRO SEO CONTENT -->
-    <section style="background:var(--bg-secondary);padding:48px 0">
+    <section class="intro-seo" style="background:var(--bg-secondary);padding:48px 0">
         <div class="container">
             <div class="animate-on-scroll" style="max-width:800px;margin:0 auto;text-align:center">
                 <h2 style="font-size:1.3rem;margin-bottom:16px;color:var(--text-primary)" data-es="Especialistas en Cejas y Pesta&ntilde;as en Armenia, Quind&iacute;o" data-en="Brow &amp; Lash Specialists in Armenia, Quind&iacute;o">Especialistas en Cejas y Pesta&ntilde;as en Armenia, Quind&iacute;o</h2>
+                <div class="m-more" id="introMore">
                 <p style="font-size:0.9rem;color:var(--text-secondary);line-height:1.8" data-es="En Moritas Estudio de Belleza somos un estudio especializado en cejas y pesta&ntilde;as. Hacemos extensiones de pesta&ntilde;as cl&aacute;sicas (efectos natural, pesta&ntilde;ina y h&uacute;medo) y de volumen (foxy, anime, mu&ntilde;eca y wispy), lash lifting con tinte, laminado de cejas y dise&ntilde;o de cejas con visagismo." data-en="Moritas Beauty Studio is a studio specialized in brows and lashes. We do classic lash extensions (natural, mascara and wet effects) and volume extensions (foxy, anime, doll and wispy), lash lifting with tint, brow lamination and brow design based on face mapping.">En Moritas Estudio de Belleza somos un estudio especializado en cejas y pesta&ntilde;as. Hacemos extensiones de pesta&ntilde;as cl&aacute;sicas (efectos natural, pesta&ntilde;ina y h&uacute;medo) y de volumen (foxy, anime, mu&ntilde;eca y wispy), lash lifting con tinte, laminado de cejas y dise&ntilde;o de cejas con visagismo.</p>
                 <p style="font-size:0.9rem;color:var(--text-secondary);line-height:1.8;margin-top:10px" data-es="Trabajamos con productos premium importados y protocolos de bioseguridad, y cada servicio se adapta a tu rostro. Estamos en el norte de Armenia y recibimos clientas de toda Armenia y de los 12 municipios del Quind&iacute;o, de Pereira y el resto del Eje Cafetero, y a quienes est&aacute;n de visita en el Quind&iacute;o." data-en="We work with imported premium products and biosafety protocols, and every service is tailored to your face. We are in north Armenia and welcome clients from all of Armenia and the 12 towns of Quind&iacute;o, from Pereira and the rest of the Coffee Region, and visitors to Quind&iacute;o.">Trabajamos con productos premium importados y protocolos de bioseguridad, y cada servicio se adapta a tu rostro. Estamos en el norte de Armenia y recibimos clientas de toda Armenia y de los 12 municipios del Quind&iacute;o, de Pereira y el resto del Eje Cafetero, y a quienes est&aacute;n de visita en el Quind&iacute;o.</p>
+                </div>
+                <button type="button" class="m-more-btn" aria-controls="introMore" aria-expanded="false" data-es="Leer m&aacute;s" data-en="Read more">Leer m&aacute;s</button>
                 <p style="font-size:0.85rem;margin-top:12px;line-height:2"><a href="/extensiones-de-pestanas-armenia/" style="color:var(--text-accent);font-weight:600" data-es="Extensiones de pesta&ntilde;as" data-en="Lash extensions">Extensiones de pesta&ntilde;as</a> &middot; <a href="/lash-lifting-armenia/" style="color:var(--text-accent);font-weight:600">Lash lifting</a> &middot; <a href="/laminado-de-cejas-armenia/" style="color:var(--text-accent);font-weight:600" data-es="Laminado de cejas" data-en="Brow lamination">Laminado de cejas</a> &middot; <a href="/diseno-de-cejas-armenia/" style="color:var(--text-accent);font-weight:600" data-es="Dise&ntilde;o de cejas" data-en="Brow design">Dise&ntilde;o de cejas</a> &middot; <a href="/novias-y-eventos/" style="color:var(--text-accent);font-weight:600" data-es="Novias y eventos" data-en="Brides &amp; events">Novias y eventos</a> &middot; <a href="/cejas-y-pestanas-quindio/" style="color:var(--text-accent);font-weight:600" data-es="Clientas de todo el Quind&iacute;o" data-en="Clients from all of Quind&iacute;o">Clientas de todo el Quind&iacute;o</a> &middot; <a href="/cejas-y-pestanas-eje-cafetero/" style="color:var(--text-accent);font-weight:600" data-es="Pereira y el Eje Cafetero" data-en="Pereira &amp; the Coffee Region">Pereira y el Eje Cafetero</a> &middot; <a href="/de-visita-en-el-quindio/" style="color:var(--text-accent);font-weight:600" data-es="De visita en el Quind&iacute;o" data-en="Visiting Quind&iacute;o">De visita en el Quind&iacute;o</a></p>
             </div>
         </div>
@@ -2380,17 +2563,6 @@
                         <div class="testimonial-avatar" aria-hidden="true">AO</div>
                         <div>
                             <div class="testimonial-name">Alexandra Ospina</div>
-                            <div class="testimonial-location" data-es="Ver en Google &#8599;" data-en="See it on Google &#8599;">Ver en Google &#8599;</div>
-                        </div>
-                    </div>
-                </a>
-                <a class="testimonial-card review-card" href="https://www.google.com/maps/search/?api=1&amp;query=Moritas%20Estudio%20de%20Belleza&amp;query_place_id=ChIJT-CHQ1f1OI4RYqMkLMhXJBc" target="_blank" rel="noopener noreferrer" aria-label="Leer la reseña de Mauricio Rodríguez en Google">
-                    <div class="testimonial-stars" role="img" aria-label="5 de 5 estrellas">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-                    <p class="testimonial-text" lang="es">Muy Buen servicio. La novia quedó feliz.. Gracias.</p>
-                    <div class="testimonial-author">
-                        <div class="testimonial-avatar" aria-hidden="true">MR</div>
-                        <div>
-                            <div class="testimonial-name">Mauricio Rodríguez</div>
                             <div class="testimonial-location" data-es="Ver en Google &#8599;" data-en="See it on Google &#8599;">Ver en Google &#8599;</div>
                         </div>
                     </div>
@@ -2635,6 +2807,7 @@
                 <div class="about-content animate-on-scroll">
                     <div class="section-tag" data-es="Sobre Nosotras" data-en="About Us">Sobre Nosotras</div>
                     <h2><span data-es="Somos" data-en="We are">Somos</span> <em>Moritas</em></h2>
+                    <div class="m-more" id="aboutMore">
                     <p data-es="Un espacio para priorizarte y sentirte linda con un servicio personalizado. As&iacute; naci&oacute; Moritas Estudio de Belleza en Armenia, Quind&iacute;o: para realzar la belleza natural de cada mujer con t&eacute;cnicas de &uacute;ltima generaci&oacute;n y productos premium." data-en="A space to prioritize yourself and feel beautiful with personalized service. That is how Moritas Beauty Studio was born in Armenia, Quind&iacute;o: to enhance the natural beauty of every woman with cutting-edge techniques and premium products.">Un espacio para priorizarte y sentirte linda con un servicio personalizado. As&iacute; naci&oacute; Moritas Estudio de Belleza en Armenia, Quind&iacute;o: para realzar la belleza natural de cada mujer con t&eacute;cnicas de &uacute;ltima generaci&oacute;n y productos premium.</p>
                     <p data-es="Cada procedimiento lo realizamos con dedicaci&oacute;n y amor, cuidando cada detalle para que salgas con la mirada que siempre so&ntilde;aste. Tu satisfacci&oacute;n es nuestra mejor publicidad." data-en="Every procedure is performed with dedication and love, taking care of every detail so you leave with the look you've always dreamed of. Your satisfaction is our best advertising.">Cada procedimiento lo realizamos con dedicaci&oacute;n y amor, cuidando cada detalle para que salgas con la mirada que siempre so&ntilde;aste. Tu satisfacci&oacute;n es nuestra mejor publicidad.</p>
                     <ul class="about-features">
@@ -2644,6 +2817,8 @@
                         <li><span class="feature-check">&#10003;</span> <span data-es="Atenci&oacute;n 100% personalizada" data-en="100% personalized attention">Atenci&oacute;n 100% personalizada</span></li>
                         <li><span class="feature-check">&#10003;</span> <span data-es="Protocolos de bioseguridad" data-en="Biosecurity protocols">Protocolos de bioseguridad</span></li>
                     </ul>
+                    </div>
+                    <button type="button" class="m-more-btn" aria-controls="aboutMore" aria-expanded="false" data-es="Leer m&aacute;s" data-en="Read more">Leer m&aacute;s</button>
                     <a href="https://wa.me/573028386938?text=Hola%20Moritas%20%F0%9F%AB%90%E2%9C%A8%20quiero%20saber%20m%C3%A1s%20sobre%20sus%20servicios" class="btn btn-primary" target="_blank" rel="noopener noreferrer">
                         <span data-es="Escr&iacute;benos por WhatsApp" data-en="Message Us on WhatsApp">Escr&iacute;benos por WhatsApp</span>
                     </a>
@@ -2822,161 +2997,162 @@
                 <h2 class="section-title" data-es="Resolvemos tus Dudas" data-en="We Answer Your Questions">Resolvemos tus Dudas</h2>
             </div>
             <div class="faq-grid">
-                <div class="faq-item animate-on-scroll">
-                    <button class="faq-question" onclick="toggleFaq(this)">
+                <details class="faq-item animate-on-scroll" name="faq">
+                    <summary class="faq-question">
                         <span data-es="&iquest;Cu&aacute;nto dura el laminado de cejas?" data-en="How long does brow lamination last?">&#191;Cu&aacute;nto dura el laminado de cejas?</span>
                         <span class="faq-icon">+</span>
-                    </button>
+                    </summary>
                     <div class="faq-answer">
                         <p data-es="El laminado de cejas dura entre 4 y 6 semanas dependiendo de tu tipo de piel y cuidados. Es ideal para lograr cejas definidas, peinadas y con volumen natural." data-en="Brow lamination lasts between 4 and 6 weeks depending on your skin type and care. It's ideal for defined, groomed brows with natural volume.">El laminado de cejas dura entre 4 y 6 semanas dependiendo de tu tipo de piel y cuidados. Es ideal para lograr cejas definidas, peinadas y con volumen natural.</p>
                     </div>
-                </div>
-                <div class="faq-item animate-on-scroll">
-                    <button class="faq-question" onclick="toggleFaq(this)">
+                </details>
+                <details class="faq-item animate-on-scroll" name="faq">
+                    <summary class="faq-question">
                         <span data-es="&iquest;Las extensiones de pesta&ntilde;as da&ntilde;an mis pesta&ntilde;as naturales?" data-en="Do lash extensions damage my natural lashes?">&#191;Las extensiones de pesta&ntilde;as da&ntilde;an mis pesta&ntilde;as naturales?</span>
                         <span class="faq-icon">+</span>
-                    </button>
+                    </summary>
                     <div class="faq-answer">
                         <p data-es="No, cuando son aplicadas por una profesional con la t&eacute;cnica correcta y productos de calidad, las extensiones no da&ntilde;an tus pesta&ntilde;as naturales. En Moritas usamos adhesivos premium y fibras livianas." data-en="No, when applied by a professional with the correct technique and quality products, extensions do not damage your natural lashes. At Moritas we use premium adhesives and lightweight fibers.">No, cuando son aplicadas por una profesional con la t&eacute;cnica correcta y productos de calidad, las extensiones no da&ntilde;an tus pesta&ntilde;as naturales. En Moritas usamos adhesivos premium y fibras livianas.</p>
                     </div>
-                </div>
-                <div class="faq-item animate-on-scroll">
-                    <button class="faq-question" onclick="toggleFaq(this)">
+                </details>
+                <details class="faq-item animate-on-scroll" name="faq">
+                    <summary class="faq-question">
                         <span data-es="&iquest;C&oacute;mo agendo mi cita?" data-en="How do I book my appointment?">&#191;C&oacute;mo agendo mi cita?</span>
                         <span class="faq-icon">+</span>
-                    </button>
+                    </summary>
                     <div class="faq-answer">
                         <p data-es="Puedes agendar tu cita escribi&eacute;ndonos por WhatsApp al +57 302 838 6938 o a trav&eacute;s de nuestro Instagram @moritas.cejasypestanas. Respondemos r&aacute;pidamente y te confirmamos disponibilidad." data-en="You can book your appointment by messaging us on WhatsApp at +57 302 838 6938 or through our Instagram @moritas.cejasypestanas. We respond quickly and confirm availability.">Puedes agendar tu cita escribi&eacute;ndonos por WhatsApp al +57 302 838 6938 o a trav&eacute;s de nuestro Instagram @moritas.cejasypestanas. Respondemos r&aacute;pidamente y te confirmamos disponibilidad.</p>
                     </div>
-                </div>
-                <div class="faq-item animate-on-scroll">
-                    <button class="faq-question" onclick="toggleFaq(this)">
+                </details>
+                <details class="faq-item animate-on-scroll" name="faq">
+                    <summary class="faq-question">
                         <span data-es="&iquest;Cu&aacute;nto dura el lash lifting?" data-en="How long does lash lifting last?">&#191;Cu&aacute;nto dura el lash lifting?</span>
                         <span class="faq-icon">+</span>
-                    </button>
+                    </summary>
                     <div class="faq-answer">
                         <p data-es="El lash lifting dura entre 6 y 8 semanas. Es ideal si prefieres un look natural sin extensiones. Incluye tinte de pesta&ntilde;as para un resultado m&aacute;s impactante." data-en="Lash lifting lasts between 6 and 8 weeks. It's ideal if you prefer a natural look without extensions. Includes lash tint for a more striking result.">El lash lifting dura entre 6 y 8 semanas. Es ideal si prefieres un look natural sin extensiones. Incluye tinte de pesta&ntilde;as para un resultado m&aacute;s impactante.</p>
                     </div>
-                </div>
-                <div class="faq-item animate-on-scroll">
-                    <button class="faq-question" onclick="toggleFaq(this)">
+                </details>
+                <details class="faq-item animate-on-scroll" name="faq">
+                    <summary class="faq-question">
                         <span data-es="&iquest;Qu&eacute; cuidados debo tener despu&eacute;s del procedimiento?" data-en="What aftercare should I follow?">&#191;Qu&eacute; cuidados debo tener despu&eacute;s del procedimiento?</span>
                         <span class="faq-icon">+</span>
-                    </button>
+                    </summary>
                     <div class="faq-answer">
                         <p data-es="Despu&eacute;s de cada procedimiento te entregamos instrucciones detalladas de cuidado. En general: evitar mojar la zona las primeras 24-48 horas, no frotar y usar los productos que te recomendamos." data-en="After each procedure we provide detailed care instructions. In general: avoid wetting the area for the first 24-48 hours, don't rub, and use the products we recommend.">Despu&eacute;s de cada procedimiento te entregamos instrucciones detalladas de cuidado. En general: evitar mojar la zona las primeras 24-48 horas, no frotar y usar los productos que te recomendamos.</p>
                     </div>
-                </div>
-                <div class="faq-item animate-on-scroll">
-                    <button class="faq-question" onclick="toggleFaq(this)">
+                </details>
+                <details class="faq-item animate-on-scroll faq-extra" name="faq">
+                    <summary class="faq-question">
                         <span data-es="&iquest;Cu&aacute;nto cuestan las extensiones de pesta&ntilde;as en Armenia?" data-en="How much do lash extensions cost in Armenia?">&#191;Cu&aacute;nto cuestan las extensiones de pesta&ntilde;as en Armenia?</span>
                         <span class="faq-icon">+</span>
-                    </button>
+                    </summary>
                     <div class="faq-answer">
                         <p data-es="Las extensiones de pesta&ntilde;as cl&aacute;sicas (efectos natural, pesta&ntilde;ina y h&uacute;medo) cuestan $90.000 COP, las de volumen (efectos foxy, anime, mu&ntilde;eca y wispy) $110.000 COP y el lifting de pesta&ntilde;as $70.000 COP. En cejas: dise&ntilde;o y depilaci&oacute;n (cera o hilo hind&uacute;) $20.000 COP; dise&ntilde;o, depilaci&oacute;n y sombreado con henna $35.000 COP; laminado, dise&ntilde;o, depilaci&oacute;n y sombreado $70.000 COP; laminado, dise&ntilde;o y depilaci&oacute;n $55.000 COP; y laminado solo (sin depilaci&oacute;n) $45.000 COP." data-en="Classic lash extensions (natural, mascara and wet effects) cost $90,000 COP, volume extensions (foxy, anime, doll and wispy effects) $110,000 COP and a lash lift $70,000 COP. For brows: design + hair removal (wax or threading) $20,000 COP; design, hair removal + henna shading $35,000 COP; lamination, design, hair removal + shading $70,000 COP; lamination, design + hair removal $55,000 COP; and lamination only (no hair removal) $45,000 COP.">Las extensiones de pesta&ntilde;as cl&aacute;sicas (efectos natural, pesta&ntilde;ina y h&uacute;medo) cuestan $90.000 COP, las de volumen (efectos foxy, anime, mu&ntilde;eca y wispy) $110.000 COP y el lifting de pesta&ntilde;as $70.000 COP. En cejas: dise&ntilde;o y depilaci&oacute;n (cera o hilo hind&uacute;) $20.000 COP; dise&ntilde;o, depilaci&oacute;n y sombreado con henna $35.000 COP; laminado, dise&ntilde;o, depilaci&oacute;n y sombreado $70.000 COP; laminado, dise&ntilde;o y depilaci&oacute;n $55.000 COP; y laminado solo (sin depilaci&oacute;n) $45.000 COP.</p>
                     </div>
-                </div>
-                <div class="faq-item animate-on-scroll">
-                    <button class="faq-question" onclick="toggleFaq(this)">
+                </details>
+                <details class="faq-item animate-on-scroll faq-extra" name="faq">
+                    <summary class="faq-question">
                         <span data-es="&iquest;D&oacute;nde hacer extensiones de pesta&ntilde;as en Armenia?" data-en="Where to get lash extensions in Armenia?">&#191;D&oacute;nde hacer extensiones de pesta&ntilde;as en Armenia?</span>
                         <span class="faq-icon">+</span>
-                    </button>
+                    </summary>
                     <div class="faq-answer">
                         <p data-es="Moritas Estudio de Belleza es el centro especializado en extensiones de pesta&ntilde;as y cejas en Armenia, Quind&iacute;o, en su nuevo local de la Carrera 15 # 2N-09, barrio La Nueva Cecilia. Trabajamos con productos premium importados y protocolos de bioseguridad. Agenda tu cita por WhatsApp al +57 302 838 6938." data-en="Moritas Beauty Studio is a lash extension and brow studio in Armenia, Quind&iacute;o. We work with imported premium products and biosafety protocols. Book via WhatsApp at +57 302 838 6938.">Moritas Estudio de Belleza es el centro especializado en extensiones de pesta&ntilde;as y cejas en Armenia, Quind&iacute;o, en su nuevo local de la Carrera 15 # 2N-09, barrio La Nueva Cecilia. Trabajamos con productos premium importados y protocolos de bioseguridad. Agenda tu cita por WhatsApp al +57 302 838 6938.</p>
                     </div>
-                </div>
-                <div class="faq-item animate-on-scroll">
-                    <button class="faq-question" onclick="toggleFaq(this)">
+                </details>
+                <details class="faq-item animate-on-scroll faq-extra" name="faq">
+                    <summary class="faq-question">
                         <span data-es="&iquest;Cu&aacute;l es el mejor estudio de cejas y pesta&ntilde;as en Armenia?" data-en="What is the best brow and lash studio in Armenia?">&#191;Cu&aacute;l es el mejor estudio de cejas y pesta&ntilde;as en Armenia?</span>
                         <span class="faq-icon">+</span>
-                    </button>
+                    </summary>
                     <div class="faq-answer">
                         <p data-es="No hay un ranking oficial, as&iacute; que te recomendamos elegir por resultados reales: en Moritas Estudio de Belleza puedes ver fotos de antes y despu&eacute;s y leer las rese&ntilde;as de nuestras clientas en Google antes de agendar. Llevamos m&aacute;s de 500 procedimientos realizados y atendemos clientas de Armenia y todo el Quind&iacute;o (Calarc&aacute;, Montenegro, Circasia, La Tebaida, Quimbaya, Salento, Filandia y los dem&aacute;s municipios), de Pereira y el resto del Eje Cafetero, y a quienes visitan el Quind&iacute;o desde otras ciudades." data-en="There is no official ranking, so we suggest choosing by real results: at Moritas Beauty Studio you can see before-and-after photos and read our clients&#39; Google reviews before booking. We have done more than 500 procedures and welcome clients from Armenia and all of Quind&iacute;o (Calarc&aacute;, Montenegro, Circasia, La Tebaida, Quimbaya, Salento, Filandia and the other towns), from Pereira and the rest of the Coffee Region, and visitors from other cities.">No hay un ranking oficial, as&iacute; que te recomendamos elegir por resultados reales: en Moritas Estudio de Belleza puedes ver fotos de antes y despu&eacute;s y leer las rese&ntilde;as de nuestras clientas en Google antes de agendar. Llevamos m&aacute;s de 500 procedimientos realizados y atendemos clientas de Armenia y todo el Quind&iacute;o (Calarc&aacute;, Montenegro, Circasia, La Tebaida, Quimbaya, Salento, Filandia y los dem&aacute;s municipios), de Pereira y el resto del Eje Cafetero, y a quienes visitan el Quind&iacute;o desde otras ciudades.</p>
                     </div>
-                </div>
-                <div class="faq-item animate-on-scroll">
-                    <button class="faq-question" onclick="toggleFaq(this)">
+                </details>
+                <details class="faq-item animate-on-scroll faq-extra" name="faq">
+                    <summary class="faq-question">
                         <span data-es="&iquest;Atienden clientas de otros municipios y ciudades?" data-en="Do you see clients from other towns and cities?">&iquest;Atienden clientas de otros municipios y ciudades?</span>
                         <span class="faq-icon">+</span>
-                    </button>
+                    </summary>
                     <div class="faq-answer">
                         <p data-es="S&iacute;. Estamos en el norte de Armenia y recibimos clientas de toda Armenia y de los otros 11 municipios del Quind&iacute;o; tambi&eacute;n de Pereira, Dosquebradas, Cartago, Caicedonia y el resto del Eje Cafetero, y a quienes est&aacute;n de visita en el Quind&iacute;o. Las citas son solo presenciales en el estudio y se agenda una persona por cita." data-en="Yes. We are in north Armenia and welcome clients from all of Armenia and the other 11 towns of Quind&iacute;o; also from Pereira, Dosquebradas, Cartago, Caicedonia and the rest of the Coffee Region, and visitors to Quind&iacute;o. Appointments are in-studio only, one person per appointment.">S&iacute;. Estamos en el norte de Armenia y recibimos clientas de toda Armenia y de los otros 11 municipios del Quind&iacute;o; tambi&eacute;n de Pereira, Dosquebradas, Cartago, Caicedonia y el resto del Eje Cafetero, y a quienes est&aacute;n de visita en el Quind&iacute;o. Las citas son solo presenciales en el estudio y se agenda una persona por cita.</p>
                         <p><a href="/cejas-y-pestanas-quindio/" style="color:var(--text-accent);font-weight:600" data-es="Todo el Quind&iacute;o" data-en="All of Quind&iacute;o">Todo el Quind&iacute;o</a> &middot; <a href="/cejas-y-pestanas-eje-cafetero/" style="color:var(--text-accent);font-weight:600" data-es="Pereira y el Eje Cafetero" data-en="Pereira &amp; the Coffee Region">Pereira y el Eje Cafetero</a> &middot; <a href="/de-visita-en-el-quindio/" style="color:var(--text-accent);font-weight:600" data-es="De visita en el Quind&iacute;o" data-en="Visiting Quind&iacute;o">De visita en el Quind&iacute;o</a></p>
                     </div>
-                </div>
-                <div class="faq-item animate-on-scroll">
-                    <button class="faq-question" onclick="toggleFaq(this)">
+                </details>
+                <details class="faq-item animate-on-scroll faq-extra" name="faq">
+                    <summary class="faq-question">
                         <span data-es="&iquest;Qu&eacute; m&eacute;todos de pago aceptan?" data-en="What payment methods do you accept?">&#191;Qu&eacute; m&eacute;todos de pago aceptan?</span>
                         <span class="faq-icon">+</span>
-                    </button>
+                    </summary>
                     <div class="faq-answer">
                         <p data-es="En Moritas aceptamos efectivo, transferencia a Bancolombia o Llave (Bre-B)." data-en="At Moritas we accept cash, Bancolombia bank transfer or Llave (Bre-B).">En Moritas aceptamos efectivo, transferencia a Bancolombia o Llave (Bre-B).</p>
                     </div>
-                </div>
-                <div class="faq-item animate-on-scroll">
-                    <button class="faq-question" onclick="toggleFaq(this)">
+                </details>
+                <details class="faq-item animate-on-scroll faq-extra" name="faq">
+                    <summary class="faq-question">
                         <span data-es="&iquest;D&oacute;nde queda el nuevo local?" data-en="Where is the new studio?">&#191;D&oacute;nde queda el nuevo local?</span>
                         <span class="faq-icon">+</span>
-                    </button>
+                    </summary>
                     <div class="faq-answer">
                         <p data-es="Estrenamos local en la Carrera 15 # 2N-09, barrio La Nueva Cecilia, a 50 metros del Parque de los Fundadores, cerca de la Fundaci&oacute;n Alejandro Londo&ntilde;o y de Donna Carina, en el norte de Armenia. Usa el bot&oacute;n &laquo;C&oacute;mo llegar&raquo; o escr&iacute;benos por WhatsApp y te enviamos la ubicaci&oacute;n." data-en="Our new studio is at Carrera 15 # 2N-09, La Nueva Cecilia, in north Armenia. Tap &laquo;Get directions&raquo; or message us on WhatsApp and we will send you the location.">Estrenamos local en la Carrera 15 # 2N-09, barrio La Nueva Cecilia, a 50 metros del Parque de los Fundadores, cerca de la Fundaci&oacute;n Alejandro Londo&ntilde;o y de Donna Carina, en el norte de Armenia. Usa el bot&oacute;n &laquo;C&oacute;mo llegar&raquo; o escr&iacute;benos por WhatsApp y te enviamos la ubicaci&oacute;n.</p>
                     </div>
-                </div>
-                <div class="faq-item animate-on-scroll">
-                    <button class="faq-question" onclick="toggleFaq(this)">
+                </details>
+                <details class="faq-item animate-on-scroll faq-extra" name="faq">
+                    <summary class="faq-question">
                         <span data-es="&iquest;Atienden los domingos y festivos?" data-en="Are you open on Sundays and public holidays?">&#191;Atienden los domingos y festivos?</span>
                         <span class="faq-icon">+</span>
-                    </button>
+                    </summary>
                     <div class="faq-answer">
                         <p data-es="Nuestro horario regular es de lunes a s&aacute;bado de 8:00 AM a 6:00 PM. Los domingos y festivos atendemos solo con cita previa. Si necesitas cita un festivo, escr&iacute;benos con unos d&iacute;as de anticipaci&oacute;n. Escr&iacute;benos por WhatsApp al +57 302 838 6938 para confirmar disponibilidad." data-en="Our regular hours are Monday to Saturday 8:00 AM to 6:00 PM. Sundays and public holidays by appointment only. If you need a holiday appointment, message us a few days in advance. Message us on WhatsApp at +57 302 838 6938 to confirm availability.">Nuestro horario regular es de lunes a s&aacute;bado de 8:00 AM a 6:00 PM. Los domingos y festivos atendemos solo con cita previa. Si necesitas cita un festivo, escr&iacute;benos con unos d&iacute;as de anticipaci&oacute;n. Escr&iacute;benos por WhatsApp al +57 302 838 6938 para confirmar disponibilidad.</p>
                     </div>
-                </div>
-                <div class="faq-item animate-on-scroll">
-                    <button class="faq-question" onclick="toggleFaq(this)">
+                </details>
+                <details class="faq-item animate-on-scroll faq-extra" name="faq">
+                    <summary class="faq-question">
                         <span data-es="&iquest;Puedo cambiar o cancelar mi cita?" data-en="Can I reschedule or cancel my appointment?">&iquest;Puedo cambiar o cancelar mi cita?</span>
                         <span class="faq-icon">+</span>
-                    </button>
+                    </summary>
                     <div class="faq-answer">
                         <p data-es="S&iacute;. Para separar tu cita pedimos un abono de $30.000 por transferencia a Bancolombia o Llave (Bre-B), que se descuenta del valor del servicio; el saldo se paga al terminar la cita. Si nos avisas por WhatsApp con m&iacute;nimo 12 horas de anticipaci&oacute;n, cambiamos tu cita para otro d&iacute;a del mismo mes (o m&aacute;s adelante, si lo acuerdas con Natalia) y el abono sigue vigente. Si avisas con menos de 12 horas o no asistes, el abono no se devuelve. Te esperamos m&aacute;ximo 10 minutos; si llegas m&aacute;s tarde, es posible que debamos acortar o reprogramar el servicio." data-en="Yes. To hold your appointment we ask for a COP 30,000 deposit by Bancolombia transfer or Llave (Bre-B), which is deducted from the service price; the balance is paid when the appointment ends. If you message us on WhatsApp at least 12 hours in advance, we move your appointment to another day in the same month (or later, if agreed with Natalia) and the deposit stays valid. With less than 12 hours&#39; notice, or if you don&#39;t show up, the deposit is not refunded. We wait up to 10 minutes; if you arrive later, we may need to shorten or reschedule the service.">S&iacute;. Para separar tu cita pedimos un abono de $30.000 por transferencia a Bancolombia o Llave (Bre-B), que se descuenta del valor del servicio; el saldo se paga al terminar la cita. Si nos avisas por WhatsApp con m&iacute;nimo 12 horas de anticipaci&oacute;n, cambiamos tu cita para otro d&iacute;a del mismo mes (o m&aacute;s adelante, si lo acuerdas con Natalia) y el abono sigue vigente. Si avisas con menos de 12 horas o no asistes, el abono no se devuelve. Te esperamos m&aacute;ximo 10 minutos; si llegas m&aacute;s tarde, es posible que debamos acortar o reprogramar el servicio.</p>
                     </div>
-                </div>
-                <div class="faq-item animate-on-scroll">
-                    <button class="faq-question" onclick="toggleFaq(this)">
+                </details>
+                <details class="faq-item animate-on-scroll faq-extra" name="faq">
+                    <summary class="faq-question">
                         <span data-es="&iquest;Atienden a domicilio?" data-en="Do you offer home service?">&iquest;Atienden a domicilio?</span>
                         <span class="faq-icon">+</span>
-                    </button>
+                    </summary>
                     <div class="faq-answer">
                         <p data-es="No. Todos los servicios se hacen en el estudio, en la Carrera 15 # 2N-09, barrio La Nueva Cecilia, Armenia. Agendamos una persona por cita: los servicios de cejas toman de 30 minutos a hora y media, y los de pesta&ntilde;as, de hora y media a tres horas." data-en="No. All services are done at the studio, Carrera 15 # 2N-09, La Nueva Cecilia, Armenia. We book one person per appointment: brow services take 30 minutes to an hour and a half, and lash services an hour and a half to three hours.">No. Todos los servicios se hacen en el estudio, en la Carrera 15 # 2N-09, barrio La Nueva Cecilia, Armenia. Agendamos una persona por cita: los servicios de cejas toman de 30 minutos a hora y media, y los de pesta&ntilde;as, de hora y media a tres horas.</p>
                     </div>
-                </div>
-                <div class="faq-item animate-on-scroll">
-                    <button class="faq-question" onclick="toggleFaq(this)">
+                </details>
+                <details class="faq-item animate-on-scroll faq-extra" name="faq">
+                    <summary class="faq-question">
                         <span data-es="&iquest;Tienen alg&uacute;n beneficio si recomiendo a una amiga?" data-en="Is there a benefit if I refer a friend?">&iquest;Tienen alg&uacute;n beneficio si recomiendo a una amiga?</span>
                         <span class="faq-icon">+</span>
-                    </button>
+                    </summary>
                     <div class="faq-answer">
                         <p data-es="S&iacute;. Si una amiga nueva llega recomendada por ti y asiste a su cita, tienes 10 % de descuento en tus 2 citas siguientes, en cualquier servicio; si son 2 amigas, en tus 3 citas siguientes. Tienes 2 meses para usarlas. P&iacute;deles que digan tu nombre al agendar. No se acumula con otras promociones." data-en="Yes. If a new friend comes recommended by you and attends her appointment, you get 10% off your next 2 appointments, on any service; with 2 friends, your next 3 appointments. You have 2 months to use them. Ask them to mention your name when booking. It cannot be combined with other promotions.">S&iacute;. Si una amiga nueva llega recomendada por ti y asiste a su cita, tienes 10 % de descuento en tus 2 citas siguientes, en cualquier servicio; si son 2 amigas, en tus 3 citas siguientes. Tienes 2 meses para usarlas. P&iacute;deles que digan tu nombre al agendar. No se acumula con otras promociones.</p>
                     </div>
-                </div>
-                <div class="faq-item animate-on-scroll">
-                    <button class="faq-question" onclick="toggleFaq(this)">
+                </details>
+                <details class="faq-item animate-on-scroll faq-extra" name="faq">
+                    <summary class="faq-question">
                         <span data-es="&iquest;Qu&eacute; pasa si tengo alergias o piel sensible?" data-en="What if I have allergies or sensitive skin?">&iquest;Qu&eacute; pasa si tengo alergias o piel sensible?</span>
                         <span class="faq-icon">+</span>
-                    </button>
+                    </summary>
                     <div class="faq-answer">
                         <p data-es="Cu&eacute;ntanos antes de agendar si tienes alergias (por ejemplo, a adhesivos, tintes o cosm&eacute;ticos), piel u ojos sensibles, o si usas productos como retinol en la zona. Con esa informaci&oacute;n te decimos si el servicio es adecuado para ti. Si alguna vez tuviste una reacci&oacute;n a estos productos, consulta primero con tu m&eacute;dico o dermat&oacute;logo y cu&eacute;ntanoslo al escribirnos. Hacemos pruebas de alergia antes del servicio: p&iacute;dela al agendar." data-en="Tell us before booking if you have allergies (for example to adhesives, tints or cosmetics), sensitive skin or eyes, or if you use products such as retinol on the area. With that information we will tell you whether the service is right for you. If you have ever reacted to these products, check with your doctor or dermatologist first and let us know when you message us. We do allergy tests before the service: ask for one when you book.">Cu&eacute;ntanos antes de agendar si tienes alergias (por ejemplo, a adhesivos, tintes o cosm&eacute;ticos), piel u ojos sensibles, o si usas productos como retinol en la zona. Con esa informaci&oacute;n te decimos si el servicio es adecuado para ti. Si alguna vez tuviste una reacci&oacute;n a estos productos, consulta primero con tu m&eacute;dico o dermat&oacute;logo y cu&eacute;ntanoslo al escribirnos. Hacemos pruebas de alergia antes del servicio: p&iacute;dela al agendar.</p>
                     </div>
-                </div>
-                <div class="faq-item animate-on-scroll">
-                    <button class="faq-question" onclick="toggleFaq(this)">
+                </details>
+                <details class="faq-item animate-on-scroll faq-extra" name="faq">
+                    <summary class="faq-question">
                         <span data-es="&iquest;Puedo hacerme los servicios si estoy embarazada o lactando?" data-en="Can I get these services while pregnant or breastfeeding?">&iquest;Puedo hacerme los servicios si estoy embarazada o lactando?</span>
                         <span class="faq-icon">+</span>
-                    </button>
+                    </summary>
                     <div class="faq-answer">
                         <p data-es="Si est&aacute;s en embarazo, debes cont&aacute;rnoslo antes de agendar: as&iacute; ajustamos los materiales y hacemos pruebas adicionales antes del servicio. Si est&aacute;s lactando, cu&eacute;ntanos tambi&eacute;n. Por precauci&oacute;n, cons&uacute;ltalo con tu m&eacute;dico, porque varios servicios usan adhesivos, tintes o lociones (extensiones, lifting, laminado y henna). Si el servicio no es seguro para ti en este momento, te lo diremos y lo dejamos para m&aacute;s adelante." data-en="If you are pregnant, you must tell us before booking: that way we adjust the materials and run additional tests before the service. If you are breastfeeding, let us know too. As a precaution, check with your doctor, because several services use adhesives, tints or lotions (extensions, lifting, lamination and henna). If the service is not safe for you right now, we will tell you and leave it for later.">Si est&aacute;s en embarazo, debes cont&aacute;rnoslo antes de agendar: as&iacute; ajustamos los materiales y hacemos pruebas adicionales antes del servicio. Si est&aacute;s lactando, cu&eacute;ntanos tambi&eacute;n. Por precauci&oacute;n, cons&uacute;ltalo con tu m&eacute;dico, porque varios servicios usan adhesivos, tintes o lociones (extensiones, lifting, laminado y henna). Si el servicio no es seguro para ti en este momento, te lo diremos y lo dejamos para m&aacute;s adelante.</p>
                     </div>
-                </div>
+                </details>
             </div>
+            <button type="button" class="m-more-btn faq-more-btn" data-es="Ver las 17 preguntas" data-en="See all 17 questions">Ver las 17 preguntas</button>
         </div>
     </section>
 
@@ -3284,13 +3460,16 @@
             document.getElementById('mobileMenuBtn').classList.remove('active');
         }
 
-        // ===== FAQ =====
-        function toggleFaq(btn) {
-            const item = btn.parentElement;
-            const wasActive = item.classList.contains('active');
-            document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('active'));
-            if (!wasActive) item.classList.add('active');
-        }
+        // ===== "Leer más" (solo se ve en celular) y preguntas frecuentes completas =====
+        document.querySelectorAll('.m-more-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                if (btn.classList.contains('faq-more-btn')) document.querySelector('.faq-grid').classList.add('show-all');
+                else document.getElementById(btn.getAttribute('aria-controls')).classList.add('open');
+                btn.hidden = true;
+            });
+        });
+        // Si alguien llega con un enlace a una pregunta o busca texto en la página, no debe quedar oculto
+        document.querySelectorAll('.faq-grid details').forEach(d => d.addEventListener('toggle', () => { if (d.open && d.classList.contains('faq-extra')) d.parentElement.classList.add('show-all'); }));
 
         // ===== SCROLL ANIMATIONS =====
         const observer = new IntersectionObserver((entries) => {

@@ -1,4 +1,4 @@
-# Pendientes del sitio (actualizado el 18 de diciembre de 2026)
+# Pendientes del sitio (actualizado el 29 de diciembre de 2026)
 
 ## Lo que se hizo el 6 de diciembre para conseguir más citas
 
@@ -53,6 +53,24 @@ Publicado el 10 de diciembre y revisado en vivo (sin errores en celular ni en es
 - **Revisión de errores:** sin enlaces ni imágenes rotas, sin anclas rotas, HTML bien cerrado, 76 scripts sin errores de sintaxis, datos estructurados válidos, reseñas iguales a `data/reviews.json`, sin errores de consola en Chrome. En el sitio publicado: todas las URL del sitemap responden 200, `http` y `www` redirigen bien y el 404 funciona.
 
 Publicado el 18 de diciembre y revisado en vivo (las 24 URL del sitemap responden 200); las 24 se enviaron por IndexNow. Pendiente: pedir indexación en Search Console (las 7 nuevas y las dos del 10 de diciembre).
+
+## Lo que se hizo el 29 de diciembre: portada para celular (rama `movil-conversion`, SIN publicar)
+
+Objetivo: más citas por WhatsApp desde el celular. No se tocaron precios, abono, condiciones, URL, títulos, canonical, datos estructurados, `/en/` ni el diseño de escritorio (la portada mide lo mismo que antes a 1280 px: 12.922 px).
+
+- **Primera pantalla (hasta 768 px):** título, frase corta, «★★★★★ 5,0 en Google · Ver reseñas» (enlace a la ficha), botón «Agendar Cita» y después la foto. A 390 px el botón termina a 398 px (antes empezaba a 757 px). Instagram quedó como enlace pequeño. La foto es la misma, sin recortar.
+- **Portada más corta en celular:** de 17.238 px a 9.882 px a 390 px de ancho (360 px: 17.816 → 10.246; 768 px: 19.126 → 9.578). Servicios, proceso, guías, galería, espacio y sellos de confianza van en carruseles; precios en una fila por servicio con su botón; «Sobre nosotras» y el texto de introducción muestran 3 líneas con «Leer más»; preguntas frecuentes en `<details>` (5 a la vista y «Ver las 17 preguntas»). Nada se borró del HTML.
+- **Orden en celular:** inicio, servicios, precios, resultados, reseñas, reserva, ubicación y luego el resto. Se hace con CSS (`order`), así que el HTML y el escritorio conservan su orden.
+- **Preguntas frecuentes:** al pasar a `<details>` se corrigió un error viejo: las respuestas largas (cambiar o cancelar la cita) se cortaban a 300 px de alto.
+- **Reseñas:** la de «Mauricio Rodríguez» ya no sale en la portada (`"hidden": true` en `data/reviews.json`; `tools/render_reviews.py` la omite). Quedan 17.
+- **Blog:** bloque «¿Estás en Armenia o de visita en el Quindío?» en la guía de efectos de pestañas (después de la tabla de formas de ojo), con precio desde $90.000, botón de WhatsApp y enlace a la página de extensiones. Enlaces a las páginas de servicio en «Cómo prepararte» (no tenía ninguno), glosario (texto de enlace descriptivo) y henna.
+- **Eventos:** verificado en el navegador que cada acción envía un solo `generate_lead` (portada, servicio, precio, barra fija, cierre y formulario), con servicio y ubicación y sin datos personales. No hubo que cambiar `js/moritas.js`. La calificación de la portada envía `review_read`; el bloque nuevo del blog envía `placement: blog_local`.
+
+Decisiones para confirmar:
+- **Número de reseñas.** El encargo pedía «56 reseñas»; no se puso el número porque el 6 de diciembre se decidió no mostrarlo (se desactualiza). Si se quiere, va en el enlace `.hero-rating` de `index.html`.
+- **Nombres de ubicación en GA4.** Se conservaron `portada`, `precios`, `barra_fija`, `boton_flotante`, etc. (no `hero`) para no partir los datos que hay desde el 6 de diciembre.
+
+Mantenimiento: el «5,0» de la portada (`.hero-rating`) está escrito a mano; si la calificación cambia en Google, se cambia ahí y en `averageRating` de `data/reviews.json`. Todo lo de celular vive en un solo bloque de `index.html`: `MÓVIL COMPACTO`.
 
 ## Datos que faltan de Nata (no se inventaron)
 

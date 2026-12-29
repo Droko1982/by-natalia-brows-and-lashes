@@ -11,6 +11,8 @@ Para agregar una reseña: añádela a "reviews" en data/reviews.json (texto tal 
 En la página las reseñas van en una sola fila que se mueve sola y se detiene con el cursor
 (el JS de index.html la duplica para el loop). Cada tarjeta es un enlace a Google: a la reseña
 exacta si la reseña tiene "url" (enlace "Compartir reseña" de Google Maps) o, si no, al perfil.
+
+Una reseña con "hidden": true se queda en el JSON pero no se muestra en la página.
 """
 import html
 import json
@@ -53,10 +55,13 @@ def card(review, place_url):
     )
 
 
+def shown(data):
+    """Reseñas que se muestran, en orden: primero las destacadas. Las marcadas con "hidden" no salen."""
+    reviews = [r for r in data["reviews"] if not r.get("hidden")]
+    return [r for r in reviews if r.get("featured")] + [r for r in reviews if not r.get("featured")]
+
+
 def render(data):
-    reviews = data["reviews"]
-    featured = [r for r in reviews if r.get("featured")]
-    others = [r for r in reviews if not r.get("featured")]
     avg = data["averageRating"]
     avg_en = avg.replace(",", ".")
     # El número total de reseñas cambia cada semana y no se puede leer de Google sin API:
@@ -68,7 +73,7 @@ def render(data):
         f'            <p class="reviews-score" data-es="{score_es}" data-en="{score_en}">{score_es}</p>',
         '            <div class="reviews-marquee" id="reviewsMarquee">',
         '                <div class="reviews-track" id="reviewsGrid">',
-        *[card(r, data["placeUrl"]) for r in featured + others],
+        *[card(r, data["placeUrl"]) for r in shown(data)],
         "                </div>",
         "            </div>",
         '            <div class="reviews-actions">',
@@ -85,7 +90,7 @@ def check(page_html, data):
     block = page_html.split(START, 1)[1].split(END, 1)[0]
     texts = [html.unescape(t) for t in re.findall(r'<p class="testimonial-text" lang="es">(.*?)</p>', block, re.S)]
     names = [html.unescape(n) for n in re.findall(r'<div class="testimonial-name">(.*?)</div>', block, re.S)]
-    expected = [r for r in data["reviews"] if r.get("featured")] + [r for r in data["reviews"] if not r.get("featured")]
+    expected = shown(data)
     problems = []
     if len(texts) != len(expected):
         problems.append(f"HTML tiene {len(texts)} reseñas y el JSON {len(expected)}")
@@ -107,12 +112,12 @@ def main():
         _, after = rest.split(END, 1)
         page = before + render(data) + after
         PAGE.write_text(page, encoding="utf-8", newline="\n")
-        print(f"index.html actualizado con {len(data['reviews'])} reseñas")
+        print(f"index.html actualizado con {len(shown(data))} reseñas")
     problems = check(page, data)
     if problems:
         print("\n".join(problems))
         sys.exit(1)
-    print(f"OK: las {len(data['reviews'])} reseñas del HTML coinciden letra por letra con data/reviews.json")
+    print(f"OK: las {len(shown(data))} reseñas del HTML coinciden letra por letra con data/reviews.json")
 
 
 if __name__ == "__main__":
