@@ -66,6 +66,8 @@ Objetivo: más citas por WhatsApp desde el celular. No se tocaron precios, abono
 - **Blog:** bloque «¿Estás en Armenia o de visita en el Quindío?» en la guía de efectos de pestañas (después de la tabla de formas de ojo), con precio desde $90.000, botón de WhatsApp y enlace a la página de extensiones. Enlaces a las páginas de servicio en «Cómo prepararte» (no tenía ninguno), glosario (texto de enlace descriptivo) y henna.
 - **Eventos:** verificado en el navegador que cada acción envía un solo `generate_lead` (portada, servicio, precio, barra fija, cierre y formulario), con servicio y ubicación y sin datos personales. No hubo que cambiar `js/moritas.js`. La calificación de la portada envía `review_read`; el bloque nuevo del blog envía `placement: blog_local`.
 
+Publicado el 29 de diciembre y revisado en vivo: a 390 px la portada mide 9.867 px y el botón «Agendar Cita» termina a 398 px; a 1280 px mide 12.922 px, igual que antes; las 24 URL del sitemap responden 200 y no hay errores de consola. La portada y las 4 guías que cambiaron se enviaron por IndexNow.
+
 Decisiones para confirmar:
 - **Número de reseñas.** El encargo pedía «56 reseñas»; no se puso el número porque el 6 de diciembre se decidió no mostrarlo (se desactualiza). Si se quiere, va en el enlace `.hero-rating` de `index.html`.
 - **Nombres de ubicación en GA4.** Se conservaron `portada`, `precios`, `barra_fija`, `boton_flotante`, etc. (no `hero`) para no partir los datos que hay desde el 6 de diciembre.
