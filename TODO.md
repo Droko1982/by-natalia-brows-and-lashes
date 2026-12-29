@@ -54,7 +54,7 @@ Publicado el 10 de diciembre y revisado en vivo (sin errores en celular ni en es
 
 Publicado el 18 de diciembre y revisado en vivo (las 24 URL del sitemap responden 200); las 24 se enviaron por IndexNow. Pendiente: pedir indexación en Search Console (las 7 nuevas y las dos del 10 de diciembre).
 
-## Lo que se hizo el 29 de diciembre: portada para celular (rama `movil-conversion`, SIN publicar)
+## Lo que se hizo el 29 de diciembre: portada para celular
 
 Objetivo: más citas por WhatsApp desde el celular. No se tocaron precios, abono, condiciones, URL, títulos, canonical, datos estructurados, `/en/` ni el diseño de escritorio (la portada mide lo mismo que antes a 1280 px: 12.922 px).
 
