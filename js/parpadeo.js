@@ -1,35 +1,37 @@
-/* Portada: el ojo parpadea al hacer scroll, con cuadros reales de un video del estudio (images/ba-3-after.mp4).
-   La primera imagen (<img>) es el cuadro con el ojo abierto. Encima va un <canvas> que recorre los cuadros
-   de images/parpadeo/ según el scroll. Si algo falla, queda la imagen fija. */
+/* Portada: el ojo parpadea cuando se hace scroll, con cuadros reales de un video del estudio (images/ba-4-after.mp4).
+   La primera imagen (<img>) es el ojo abierto. Encima va un <canvas> con los cuadros de images/parpadeo/:
+   00 = ojo abierto, 01-08 = se cierra, 09 = ojo cerrado, 10-16 = se abre, y vuelve a 00.
+   El scroll dispara un parpadeo completo a velocidad natural: así nunca queda detenido a medias.
+   Si algo falla, queda la imagen fija. */
 (function () {
     'use strict';
     var arch = document.querySelector('.hero-arch');
     var img = arch && arch.querySelector('img');
     if (!img) return;
 
-    var N = 33, SHUT0 = 14, SHUT1 = 18;      // total de cuadros; entre SHUT0 y SHUT1 el ojo está cerrado
+    var N = 17;
+    // [milisegundos, cuadro]: se cierra, asienta, se queda cerrado un instante y se abre
+    var KEYS = [[0, 0], [130, 2], [230, 3], [480, 8], [540, 9], [800, 9], [880, 10], [1300, 16], [1560, 17]];
+    var END = KEYS[KEYS.length - 1][0], TRAVEL = 70, REST = 900;   // px de scroll que lo disparan y pausa entre parpadeos
     var BASE = '/images/parpadeo/';
-    var frames = new Array(N), canvas, ctx, ready = false;
-    var value = 0, target = 0, forced = null, raf = 0, last = 0, s0 = 0, s1 = 1;
+    var frames = new Array(N), canvas, ctx, ready = false, loaded = 0;
+    var value = 0, forced = null, raf = 0, t0 = 0, playing = false, ended = -1e9, lastY = window.scrollY, travel = 0;
 
-    // tramo de scroll en el que parpadea: mientras el ojo cruza la parte media de la pantalla
-    function measure() {
-        var r = arch.getBoundingClientRect(), vh = window.innerHeight;
-        var eyeY = r.top + window.scrollY + r.height * .47;
-        s0 = Math.max(0, eyeY - vh * .64);
-        s1 = Math.max(s0 + 260, eyeY - vh * .2);
+    function at(ms) {
+        for (var k = 1; k < KEYS.length; k++) if (ms <= KEYS[k][0]) {
+            var a = KEYS[k - 1], b = KEYS[k];
+            return a[1] + (b[1] - a[1]) * (ms - a[0]) / (b[0] - a[0]);
+        }
+        return N;
     }
-    function ease(x) { x = Math.min(1, Math.max(0, x)); return x * x * (3 - 2 * x); }
-    function wanted() {
-        if (forced !== null) return forced;
-        var p = Math.min(1, Math.max(0, (window.scrollY - s0) / (s1 - s0)));
-        if (p < .42) return ease(p / .42) * SHUT0;                              // se cierra
-        if (p < .58) return SHUT0 + (p - .42) / .16 * (SHUT1 - SHUT0);           // se queda cerrado un momento
-        return SHUT1 + ease((p - .58) / .42) * (N - 1 - SHUT1);                  // se abre
+    function visible() {
+        var r = arch.getBoundingClientRect(), y = r.top + r.height * .45;
+        return y > 90 && y < window.innerHeight - 40;
     }
 
     // el cuadro pedido o, si aún no ha llegado, el más cercano que sí
     function near(i) {
+        i = i % N;                       // después del último vuelve al ojo abierto
         for (var d = 0; d < N; d++) {
             if (frames[i - d]) return frames[i - d];
             if (frames[i + d]) return frames[i + d];
@@ -38,28 +40,32 @@
     }
     function draw() {
         if (!ready) return;
-        var i = Math.min(N - 1, Math.floor(value)), t = value - i, a = near(i), b = near(Math.min(N - 1, i + 1));
+        var i = Math.floor(value), t = value - i, a = near(i), b = near(i + 1);
         if (!a) return;
         ctx.globalAlpha = 1; ctx.drawImage(a, 0, 0, canvas.width, canvas.height);
         if (t > .01 && b !== a) { ctx.globalAlpha = t; ctx.drawImage(b, 0, 0, canvas.width, canvas.height); }
     }
     function tick(now) {
         raf = 0;
-        var dt = Math.min(.05, (now - last) / 1000 || .016); last = now;
-        target = wanted();
-        value += (target - value) * (1 - Math.exp(-dt * 10));   // inercia, como un scroll suave
-        if (Math.abs(target - value) < .01) value = target;
-        draw();
-        if (value !== target) raf = requestAnimationFrame(tick);
+        if (!playing) return;
+        var ms = now - t0;
+        if (ms >= END) { playing = false; ended = now; value = 0; travel = 0; draw(); return; }
+        value = at(Math.max(0, ms)); draw();
+        raf = requestAnimationFrame(tick);
     }
-    function kick() { if (ready && !raf) { last = performance.now(); raf = requestAnimationFrame(tick); } }
+    function onScroll() {
+        var y = window.scrollY; travel += Math.abs(y - lastY); lastY = y;
+        if (playing || forced !== null || travel < TRAVEL || loaded < N - 1 || !visible()) return;
+        if (performance.now() - ended < REST) return;
+        playing = true; t0 = performance.now(); raf = requestAnimationFrame(tick);
+    }
 
     function fit() {
         var w = img.clientWidth, h = img.clientHeight, dpr = Math.min(window.devicePixelRatio || 1, 2);
         if (!w || !h) return;
-        w = Math.round(Math.min(w * dpr, 640)); h = Math.round(w * 1.25);
+        w = Math.round(Math.min(w * dpr, 960)); h = Math.round(w * 1.25);
         if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; ctx.imageSmoothingQuality = 'high'; }
-        measure(); draw(); kick();
+        draw();
     }
 
     function start() {
@@ -68,21 +74,20 @@
         ctx = canvas.getContext('2d');
         if (!ctx) return;
         frames[0] = img; arch.appendChild(canvas); ready = true; fit();
-        window.addEventListener('scroll', kick, { passive: true });
+        window.addEventListener('scroll', onScroll, { passive: true });
         window.addEventListener('resize', fit);
         if (window.ResizeObserver) new ResizeObserver(fit).observe(arch);
         load();
     }
-    // primero uno de cada cuatro (el movimiento ya se entiende) y luego los intermedios, de a cuatro a la vez
+    // baja los cuadros de a cuatro; hasta tenerlos todos no parpadea, para que no salte
     function load() {
-        var q = [], i, step;
-        for (step = 4; step >= 1; step /= 2) for (i = 1; i < N; i++) if (i % step === 0 && q.indexOf(i) < 0) q.push(i);
+        var n = 0;
         function next() {
-            if (!q.length) return;
-            var n = q.shift(), im = new Image();
-            im.src = BASE + (n < 10 ? '0' : '') + n + '.webp';
+            if (++n >= N) return;
+            var k = n, im = new Image();
+            im.src = BASE + (k < 10 ? '0' : '') + k + '.webp';
             (im.decode ? im.decode() : new Promise(function (ok, no) { im.onload = ok; im.onerror = no; }))
-                .then(function () { frames[n] = im; draw(); }, function () { }).then(next);
+                .then(function () { frames[k] = im; loaded++; }, function () { }).then(next);
         }
         next(); next(); next(); next();
     }
@@ -93,10 +98,9 @@
     // no compite con la carga de la página: empieza cuando el navegador tiene un respiro
     if (window.requestIdleCallback) requestIdleCallback(boot, { timeout: 1200 }); else setTimeout(boot, 300);
 
-    // para revisarlo a mano: moritasParpadeo(0..1) fija el momento del parpadeo; moritasParpadeo(null) vuelve al scroll
+    // para revisarlo a mano: moritasParpadeo(9) fija un cuadro; moritasParpadeo() vuelve a lo normal
     window.moritasParpadeo = function (c) {
-        forced = (c === null || c === undefined) ? null : c * (N - 1);
-        if (forced !== null) value = forced;
-        draw(); kick();
+        playing = false; forced = c === undefined ? null : +c; value = forced || 0; draw();
+        return loaded;
     };
 })();
