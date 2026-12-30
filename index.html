@@ -451,7 +451,7 @@
     <link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48">
     <link rel="icon" href="/favicon-96.png" type="image/png" sizes="96x96">
     <link rel="manifest" href="/site.webmanifest">
-    <link rel="preload" as="image" href="images/gallery-3.webp" imagesrcset="images/gallery-3-480.webp 480w, images/gallery-3.webp 900w" imagesizes="(max-width: 640px) 270px, (max-width: 968px) 340px, 430px" fetchpriority="high">
+    <link rel="preload" as="image" href="images/parpadeo/00.webp" fetchpriority="high">
 
     <style>
         :root {
@@ -667,12 +667,17 @@
             box-shadow: var(--shadow-hover);
         }
 
-        /* Portada: la foto de pestañas de siempre, sin recortar ni acercar.
+        /* Portada: ojo de una clienta, cuadro del video del estudio.
            Solo un destello de luz que pasa por encima cada pocos segundos (siempre, como lo pidió el estudio). */
         .hero-arch { position: relative; isolation: isolate; }
         .hero-arch img { width: 100%; height: 100%; object-fit: cover; display: block; }
-        /* Parpadeo al hacer scroll (js/parpadeo.js): lienzo encima de la foto, transparente con el ojo abierto */
-        .hero-blink { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; opacity: 0; pointer-events: none; }
+        /* El sello y la etiqueta van abajo, sobre la mejilla, para no tapar ceja ni pestañas */
+        .hero-visual .hero-seal { bottom: -22px; }
+        .hero-visual .hero-chip { top: auto; bottom: 74px; }
+        @media (max-width: 968px) { .hero-visual .hero-chip { bottom: 52px; } }
+        @media (max-width: 768px) { .hero-visual .hero-seal { bottom: -26px; } .hero-visual .hero-chip { bottom: 30px; right: -44px; } }
+        /* Parpadeo al hacer scroll (js/parpadeo.js): cuadros del video sobre la primera imagen */
+        .hero-blink { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 1; pointer-events: none; }
         .hero-arch::after {
             content: ""; position: absolute; inset: -20%; z-index: 2; pointer-events: none;
             background: linear-gradient(115deg, transparent 40%, rgba(255, 236, 246, 0.10) 45%, rgba(255, 255, 255, 0.30) 50%, rgba(255, 236, 246, 0.10) 55%, transparent 60%);
@@ -2316,7 +2321,7 @@
             </div>
             <div class="hero-visual">
                 <div class="hero-arch">
-                    <img src="images/gallery-3.webp" srcset="images/gallery-3-480.webp 480w, images/gallery-3.webp 900w" sizes="(max-width: 640px) 270px, (max-width: 968px) 340px, 430px" alt="Extensiones de pesta&ntilde;as realizadas en Moritas Cejas y Pesta&ntilde;as, Armenia Quind&iacute;o" width="900" height="1125" fetchpriority="high">
+                    <img src="images/parpadeo/00.webp" alt="Extensiones de pesta&ntilde;as realizadas en Moritas Cejas y Pesta&ntilde;as, Armenia Quind&iacute;o" width="640" height="800" fetchpriority="high">
                 </div>
                 <div class="hero-seal" aria-hidden="true">
                     <svg viewBox="0 0 200 200"><defs><path id="sealPath" d="M100,100 m-80,0 a80,80 0 1,1 160,0 a80,80 0 1,1 -160,0"/></defs><text><textPath href="#sealPath" textLength="498" lengthAdjust="spacing">MORITAS &#183; CEJAS Y PESTA&Ntilde;AS &#183; ARMENIA &#183; QUIND&Iacute;O &#183;</textPath></text></svg>
