@@ -81,6 +81,14 @@ Mantenimiento: el «5,0» de la portada (`.hero-rating`) está escrito a mano; s
 - **Volver a la foto fija:** la portada anterior es el commit `289c1a7` (foto `images/gallery-3.webp`). Quitar el script `parpadeo.js` y devolver las rutas de la imagen y del `preload`; la descripción para Google se queda.
 - La descripción de la portada vuelve a nombrar los servicios y el teléfono.
 
+## SEO del 30 de diciembre
+
+- 6 preguntas nuevas (visibles y en datos estructurados) con los nombres que usa la gente: volumen ruso, hawaiano, 3D, lifting y levantamiento de pestañas, cejas laminadas, alisado, planchado, perfilado, quinceañeras y grados.
+- Las 6 guías nuevas quedaron en el pie de 23 páginas (antes tenían entre 5 y 8 enlaces internos).
+- `sitemap.xml` incluye las fotos propias de cada página. Si se cambia una foto, se cambia también ahí.
+- 6 preguntas de la portada igualadas con sus datos estructurados.
+- **Pendiente:** la guía de precios dice «2026» en el título. Cuando Nata confirme los precios de 2027, actualizar título, descripción, H1 y fecha.
+
 ## Datos que faltan de Nata (no se inventaron)
 
 1. **Quién te atiende** (se discute después). Foto, nombre y formación o cursos, para una sección de equipo.
@@ -99,7 +107,7 @@ Resuelto el 10 de diciembre: se hacen pruebas de alergia antes del servicio (la 
 ## Google Business Profile (solo Nata puede cambiarlo)
 
 - Cargar los precios nuevos y el horario "domingos y festivos solo con cita previa".
-- Mover el pin al nuevo local (Carrera 15 # 2N-09).
+- Pin en el nuevo local (Carrera 15 # 2N-09): ya aparece bien en la ficha pública (revisado el 30 de diciembre).
 - Poner como sitio web el enlace con UTM de arriba.
 - Pedir reseñas después de cada cita con el enlace corto o con el QR impreso.
 
