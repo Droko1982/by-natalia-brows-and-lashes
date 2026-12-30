@@ -1,8 +1,9 @@
-/* Portada: el ojo parpadea cuando se hace scroll, con cuadros reales de un video del estudio (images/ba-4-after.mp4).
+/* Portada: el ojo parpadea cuando se hace scroll.
+   Todos los cuadros salen de la misma foto nítida (el ojo abierto), así el ojo no se mueve ni se deforma: solo baja el párpado.
+   El movimiento del párpado y la piel del ojo cerrado se tomaron de un video del estudio (images/ba-4-after.mp4).
    La primera imagen (<img>) es el ojo abierto. Encima va un <canvas> con los cuadros de images/parpadeo/:
-   00 = ojo abierto, 01-08 = se cierra, 09 = ojo cerrado, 10-16 = se abre, y vuelve a 00.
-   El scroll dispara un parpadeo completo a velocidad natural: así nunca queda detenido a medias.
-   Si algo falla, queda la imagen fija. */
+   00 = ojo abierto, 01-15 = el párpado baja, 16 = ojo cerrado. Para abrir se recorren al revés.
+   El scroll dispara un parpadeo completo: así nunca queda detenido a medias. Si algo falla, queda la imagen fija. */
 (function () {
     'use strict';
     var arch = document.querySelector('.hero-arch');
@@ -10,19 +11,17 @@
     if (!img) return;
 
     var N = 17;
-    // [milisegundos, cuadro]: se cierra, asienta, se queda cerrado un instante y se abre
-    var KEYS = [[0, 0], [130, 2], [230, 3], [480, 8], [540, 9], [800, 9], [880, 10], [1300, 16], [1560, 17]];
-    var END = KEYS[KEYS.length - 1][0], TRAVEL = 70, REST = 900;   // px de scroll que lo disparan y pausa entre parpadeos
+    // milisegundos: se cierra, se queda cerrado un instante y se abre un poco más despacio
+    var CLOSE = 360, HOLD = 200, OPEN = 520, END = CLOSE + HOLD + OPEN, TRAVEL = 70, REST = 900;   // px de scroll que lo disparan y pausa entre parpadeos
     var BASE = '/images/parpadeo/';
     var frames = new Array(N), canvas, ctx, ready = false, loaded = 0;
     var value = 0, forced = null, raf = 0, t0 = 0, playing = false, ended = -1e9, lastY = window.scrollY, travel = 0;
 
+    function ease(x) { return x * x * (3 - 2 * x); }
+    // qué tan cerrado va (0 a 1) y a qué cuadro corresponde: los últimos cuadros van más juntos, donde bajan las pestañas
     function at(ms) {
-        for (var k = 1; k < KEYS.length; k++) if (ms <= KEYS[k][0]) {
-            var a = KEYS[k - 1], b = KEYS[k];
-            return a[1] + (b[1] - a[1]) * (ms - a[0]) / (b[0] - a[0]);
-        }
-        return N;
+        var c = ms < CLOSE ? ease(ms / CLOSE) : ms < CLOSE + HOLD ? 1 : 1 - ease((ms - CLOSE - HOLD) / OPEN);
+        return (N - 1) * (1 - Math.pow(1 - Math.max(0, Math.min(1, c)), .8));
     }
     function visible() {
         var r = arch.getBoundingClientRect(), y = r.top + r.height * .45;
@@ -31,7 +30,7 @@
 
     // el cuadro pedido o, si aún no ha llegado, el más cercano que sí
     function near(i) {
-        i = i % N;                       // después del último vuelve al ojo abierto
+        i = Math.min(i, N - 1);
         for (var d = 0; d < N; d++) {
             if (frames[i - d]) return frames[i - d];
             if (frames[i + d]) return frames[i + d];
@@ -98,7 +97,7 @@
     // no compite con la carga de la página: empieza cuando el navegador tiene un respiro
     if (window.requestIdleCallback) requestIdleCallback(boot, { timeout: 1200 }); else setTimeout(boot, 300);
 
-    // para revisarlo a mano: moritasParpadeo(9) fija un cuadro; moritasParpadeo() vuelve a lo normal
+    // para revisarlo a mano: moritasParpadeo(16) fija un cuadro; moritasParpadeo() vuelve a lo normal
     window.moritasParpadeo = function (c) {
         playing = false; forced = c === undefined ? null : +c; value = forced || 0; draw();
         return loaded;
