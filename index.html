@@ -671,6 +671,8 @@
            Solo un destello de luz que pasa por encima cada pocos segundos (siempre, como lo pidió el estudio). */
         .hero-arch { position: relative; isolation: isolate; }
         .hero-arch img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        /* Parpadeo al hacer scroll (js/parpadeo.js): lienzo encima de la foto, transparente con el ojo abierto */
+        .hero-blink { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; opacity: 0; pointer-events: none; }
         .hero-arch::after {
             content: ""; position: absolute; inset: -20%; z-index: 2; pointer-events: none;
             background: linear-gradient(115deg, transparent 40%, rgba(255, 236, 246, 0.10) 45%, rgba(255, 255, 255, 0.30) 50%, rgba(255, 236, 246, 0.10) 55%, transparent 60%);
@@ -2196,7 +2198,7 @@
             .footer-grid > .footer-links:last-child ul { display: flex; flex-wrap: wrap; gap: 4px 18px; }
         }
     </style>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-8YPLM0EDCZ');(function(){var d=0;function l(){if(d)return;d=1;var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-8YPLM0EDCZ';document.head.appendChild(s);}['pointerdown','keydown','scroll','touchstart'].forEach(function(t){addEventListener(t,l,{once:true,passive:true});});addEventListener('load',function(){setTimeout(l,3500);});})();</script><script src="/js/moritas.js" defer></script></head>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-8YPLM0EDCZ');(function(){var d=0;function l(){if(d)return;d=1;var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-8YPLM0EDCZ';document.head.appendChild(s);}['pointerdown','keydown','scroll','touchstart'].forEach(function(t){addEventListener(t,l,{once:true,passive:true});});addEventListener('load',function(){setTimeout(l,3500);});})();</script><script src="/js/moritas.js" defer></script><script src="/js/parpadeo.js" defer></script></head>
 <body>
 
     <!-- ICON SPRITE -->
