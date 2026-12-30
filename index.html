@@ -1858,6 +1858,12 @@
 
         .cta { padding: 68px 0; }
         .about-image-placeholder { max-height: 560px; }
+        /* Foto de Natalia: siempre con el rostro completo y un poco de aire arriba (1 cm aprox.) */
+        .about-image-placeholder img { object-position: 50% 35%; }
+        @media (max-width: 968px) {
+            .about-image { width: 100%; max-width: 460px; margin-inline: auto; }
+            .about-image-placeholder img { object-position: 50% 60%; }
+        }
         @media (min-width: 969px) {
             .faq-grid { max-width: 1120px; display: grid; grid-template-columns: 1fr 1fr; gap: 0 20px; align-items: start; }
         }
@@ -2148,7 +2154,9 @@
 
             /* --- Sobre nosotras e introducción: resumen de 3 líneas con «Leer más» --- */
             .about-grid { gap: 16px; }
-            .about-image-placeholder { max-height: 230px; }
+            .about-image { max-width: 420px; }
+            .about-image-placeholder { max-height: 260px; }
+            .about-image-placeholder img { object-position: 50% 18%; }
             .about-float-card { display: none; }
             .about-seal { top: -14px; left: -6px; width: 84px; height: 84px; }
             .about-content h2 { margin-bottom: 8px; }
