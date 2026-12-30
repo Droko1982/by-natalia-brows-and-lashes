@@ -74,6 +74,13 @@ Decisiones para confirmar:
 
 Mantenimiento: el «5,0» de la portada (`.hero-rating`) está escrito a mano; si la calificación cambia en Google, se cambia ahí y en `averageRating` de `data/reviews.json`. Todo lo de celular vive en un solo bloque de `index.html`: `MÓVIL COMPACTO`.
 
+## Portada con parpadeo (30 de diciembre)
+
+- La primera imagen es un cuadro del video del estudio (`images/parpadeo/`) y `js/parpadeo.js` hace un parpadeo completo con el scroll.
+- La ceja y las pestañas con el ojo cerrado llevan retoque: usarla como portada, no como foto de antes y después.
+- **Volver a la foto fija:** la portada anterior es el commit `289c1a7` (foto `images/gallery-3.webp`). Quitar el script `parpadeo.js` y devolver las rutas de la imagen y del `preload`; la descripción para Google se queda.
+- La descripción de la portada vuelve a nombrar los servicios y el teléfono.
+
 ## Datos que faltan de Nata (no se inventaron)
 
 1. **Quién te atiende** (se discute después). Foto, nombre y formación o cursos, para una sección de equipo.
