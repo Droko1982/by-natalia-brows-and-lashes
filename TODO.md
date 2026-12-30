@@ -124,3 +124,9 @@ Resuelto el 10 de diciembre: se hacen pruebas de alergia antes del servicio (la 
 
 - Los 8 precios oficiales, sin combos ni retoque; la frase de marca; festivos con cita previa; reseñas reales en lugar del banner de consulta gratis; sin promo en diciembre ni día de puertas abiertas.
 - Mantenimiento de extensiones: no se ofrece con precio; el texto dice "cuando notes espacios, escríbenos y te asesoramos".
+
+## Parpadeo rehecho y revisión del 30 de diciembre (tarde)
+
+- **Parpadeo nuevo, aprobado y publicado:** los 17 cuadros salen de la misma foto nítida (el ojo ya no se corre ni se deforma), con ritmo de parpadeo real y desenfoque de movimiento. Los programas para rehacerlo están en la carpeta del cliente, `herramientas parpadeo`.
+- **Revisión:** 26 páginas, 0 errores en la auditoría y 0 problemas al cargarlas en vivo a 390 y 1280 px. Portada reenviada por IndexNow.
+- **Gemini y otras IA:** el sitio está abierto y completo; lo que falta está fuera del sitio (perfil de Google, reseñas, fichas en directorios). El paso a paso está en `Fichas para IA y directorios.txt` (secciones 7 y 8) en la carpeta del cliente.
