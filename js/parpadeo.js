@@ -11,16 +11,18 @@
     if (!img) return;
 
     var N = 17;
-    // milisegundos: se cierra, se queda cerrado un instante y se abre un poco más despacio
-    var CLOSE = 360, HOLD = 200, OPEN = 520, END = CLOSE + HOLD + OPEN, TRAVEL = 70, REST = 900;   // px de scroll que lo disparan y pausa entre parpadeos
+    // milisegundos, con el ritmo de un parpadeo real: baja acelerando, casi no se detiene y abre más suave
+    var CLOSE = 260, HOLD = 90, OPEN = 400, END = CLOSE + HOLD + OPEN, TRAVEL = 70, REST = 900;   // px de scroll que lo disparan y pausa entre parpadeos
     var BASE = '/images/parpadeo/';
     var frames = new Array(N), canvas, ctx, ready = false, loaded = 0;
     var value = 0, forced = null, raf = 0, t0 = 0, playing = false, ended = -1e9, lastY = window.scrollY, travel = 0;
 
-    function ease(x) { return x * x * (3 - 2 * x); }
-    // qué tan cerrado va (0 a 1) y a qué cuadro corresponde: los últimos cuadros van más juntos, donde bajan las pestañas
+    // qué tan cerrado va (0 a 1): al cerrar arranca suave y cae rápido; al abrir sale rápido y se asienta despacio
+    function closing(x) { x = Math.pow(x, 1.5); return x * x * (3 - 2 * x); }
+    function opening(x) { return Math.pow(1 - Math.pow(x, 1.4), 2.2); }
+    // a qué cuadro corresponde: los últimos cuadros van más juntos, donde bajan las pestañas
     function at(ms) {
-        var c = ms < CLOSE ? ease(ms / CLOSE) : ms < CLOSE + HOLD ? 1 : 1 - ease((ms - CLOSE - HOLD) / OPEN);
+        var c = ms < CLOSE ? closing(ms / CLOSE) : ms < CLOSE + HOLD ? 1 : opening((ms - CLOSE - HOLD) / OPEN);
         return (N - 1) * (1 - Math.pow(1 - Math.max(0, Math.min(1, c)), .8));
     }
     function visible() {
